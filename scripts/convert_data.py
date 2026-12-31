@@ -813,6 +813,21 @@ def assign_stable_emperor_ids(
         dynasty["emperors"] = [[ids[id], label] for id, label in dynasty["emperors"]]
 
 
+def assign_stable_dynasty_ids(emperors: list[dict], dynasties: list[dict]):
+    """
+    Replaces the dynasty numbers used while processing with the displayed names,
+    which do not change when another dynasty is added. Links to the site include them.
+    """
+    ids = {d["id"]: d.get("display_name") or d["name"] for d in dynasties}
+    if len(set(ids.values())) != len(dynasties):
+        raise ValueError("The displayed names of the dynasties must be unique")
+
+    for dynasty in dynasties:
+        dynasty["id"] = ids[dynasty["id"]]
+    for emperor in emperors:
+        emperor["dynasty_id"] = ids[emperor["dynasty_id"]]
+
+
 def make_emperor_labels_unique(
     emperors: list[dict], eras: list[dict], dynasties: list[dict]
 ):
@@ -911,6 +926,7 @@ def main():
 
     assign_stable_emperor_ids(emperors, eras, dynasties)
     make_emperor_labels_unique(emperors, eras, dynasties)
+    assign_stable_dynasty_ids(emperors, dynasties)
 
     files_to_save = {
         output_dir / "emperors.json": emperors,

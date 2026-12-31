@@ -17,7 +17,7 @@ const submit = () => userEvent.click(screen.getByRole('button', { name: '搜索'
 describe('DateRangeSearchForm', () => {
   it('submits BC years as negative numbers', async () => {
     const onSubmit = vi.fn();
-    render(<DateRangeSearchForm onSubmit={onSubmit} />);
+    render(<DateRangeSearchForm search={null} onSubmit={onSubmit} />);
     await userEvent.click(screen.getAllByRole('button', { name: '公元' })[0]);
     await setYear('起始年份', '140');
     await setYear('終止年份', '25');
@@ -27,7 +27,7 @@ describe('DateRangeSearchForm', () => {
 
   it('rejects a reversed range until it is corrected', async () => {
     const onSubmit = vi.fn();
-    render(<DateRangeSearchForm onSubmit={onSubmit} />);
+    render(<DateRangeSearchForm search={null} onSubmit={onSubmit} />);
     await setYear('起始年份', '700');
     await setYear('終止年份', '600');
     await submit();
@@ -42,7 +42,7 @@ describe('DateRangeSearchForm', () => {
 
   it('rejects an empty year', async () => {
     const onSubmit = vi.fn();
-    render(<DateRangeSearchForm onSubmit={onSubmit} />);
+    render(<DateRangeSearchForm search={null} onSubmit={onSubmit} />);
     await setYear('終止年份', '');
     await submit();
     expect(screen.getByText('請輸入年份')).toBeInTheDocument();

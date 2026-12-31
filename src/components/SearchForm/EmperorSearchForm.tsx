@@ -2,13 +2,14 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Select, Group, Box } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import SearchButton from './SearchButton';
-import { Dynasty } from '@/types';
+import { Dynasty, Search } from '@/types';
 
 interface EmperorSearchProps {
+  search: Search | null;
   onSubmit: (dynasty: string, emperor: string) => void;
 }
 
-const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
+const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ search, onSubmit }) => {
   const [dynastiesData, setDynastiesData] = useState<Dynasty[]>([]);
   const [error, setError] = useState<string | null>(null);
   const form = useForm({
@@ -37,6 +38,12 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
     fetchDynastiesData();
   }, []);
 
+  useEffect(() => {
+    if (search?.type === 'emperor') {
+      form.setValues({ dynasty: search.dynasty, emperor: search.emperor });
+    }
+  }, [search]);
+
   const handleSubmit = (values: typeof form.values) => {
     onSubmit(values.dynasty, values.emperor);
   };
@@ -45,7 +52,7 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
     const result = dynastiesData.reduce(
       (acc, dynasty) => {
         const group = acc.find((g) => g.group === dynasty.group);
-        const item = { value: String(dynasty.id), label: dynasty.display_name || dynasty.name };
+        const item = { value: dynasty.id, label: dynasty.display_name || dynasty.name };
         if (group) {
           group.items.push(item);
         } else {
@@ -62,9 +69,7 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
   }, [dynastiesData]);
 
   // Dynamic options for the emperor select based on selected dynasty
-  const emperorOptions = (
-    dynastiesData.find((d) => String(d.id) === form.values.dynasty)?.emperors || []
-  )
+  const emperorOptions = (dynastiesData.find((d) => d.id === form.values.dynasty)?.emperors || [])
     .filter(([, label]) => label !== '？')
     .map(([value, label]) => ({ value, label }));
 
@@ -78,7 +83,7 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
         <Group justify="center" mt="md" gap="xl" wrap="nowrap">
           <Select
             label="朝代"
-            value={form.values.dynasty}
+            value={form.values.dynasty || null}
             onChange={(value) => {
               form.setFieldValue('dynasty', value || '');
               form.setFieldValue('emperor', ''); // Reset the emperor value
@@ -95,7 +100,7 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
             <Select
               key={form.values.dynasty}
               label="君主"
-              value={form.values.emperor}
+              value={form.values.emperor || null}
               onChange={(value) => form.setFieldValue('emperor', value || '')}
               placeholder="全部"
               data={emperorOptions}

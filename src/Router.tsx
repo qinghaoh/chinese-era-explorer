@@ -9,7 +9,8 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: '/chinese-era-explorer',
+    // The slash at the end is kept in the links of the searches, which avoids a redirect
+    basename: '/chinese-era-explorer/',
   }
 );
 

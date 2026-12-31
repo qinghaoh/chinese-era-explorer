@@ -32,19 +32,37 @@ describe('findErasByName', () => {
     ['大历', '大曆'],
     [' 貞觀 ', '貞觀'],
   ])('finds %s as %s', (input, expected) => {
-    const found = names(findErasByName(allEras, input));
-    expect(found.length).toBeGreaterThan(0);
-    expect(new Set(found)).toEqual(new Set([expected]));
+    expect(names(findErasByName(allEras, input))[0]).toBe(expected);
   });
 
   it('finds every era by its Traditional and Simplified name', () => {
     const toSimplified = Converter({ from: 't', to: 'cn' });
     const uniqueNames = [...new Set(names(allEras))];
     const missed = uniqueNames.filter((name) => {
-      const expected = allEras.filter((era) => era.name === name).length;
-      return [name, toSimplified(name)].some(
-        (input) => findErasByName(allEras, input).length !== expected
-      );
+      const expected = allEras.filter((era) => era.name === name);
+      return [name, toSimplified(name)].some((input) => {
+        const found = findErasByName(allEras, input);
+        return expected.some((era, index) => found[index] !== era);
+      });
+    });
+    expect(missed).toEqual([]);
+  }, 30000);
+
+  it('finds eras containing the text, with exact matches first', () => {
+    const eras = ['永樂', '建元', '樂', '天啟'].map((name, id) => makeEra(id, name, '1年', '2年'));
+    expect(names(findErasByName(eras, '乐'))).toEqual(['樂', '永樂']);
+    expect(names(findErasByName(eras, '启'))).toEqual(['天啟']);
+  });
+
+  it('finds every era by each of its characters', () => {
+    const toSimplified = Converter({ from: 't', to: 'cn' });
+    const characters = [...new Set(names(allEras).join(''))];
+    const missed = characters.filter((character) => {
+      const expected = allEras.filter((era) => era.name.includes(character));
+      return [character, toSimplified(character)].some((input) => {
+        const found = new Set(findErasByName(allEras, input));
+        return expected.some((era) => !found.has(era));
+      });
     });
     expect(missed).toEqual([]);
   }, 30000);
@@ -80,9 +98,9 @@ describe('findErasByYears', () => {
 
 describe('findErasByEmperor', () => {
   const emperors: Emperor[] = [
-    { id: '唐-李世民', dynasty_id: 0, dynasty_name: '唐', name: '李世民' },
-    { id: '唐-李治', dynasty_id: 0, dynasty_name: '唐', name: '李治' },
-    { id: '清-玄燁', dynasty_id: 1, dynasty_name: '清', name: '玄燁' },
+    { id: '唐-李世民', dynasty_id: '唐', dynasty_name: '唐', name: '李世民' },
+    { id: '唐-李治', dynasty_id: '唐', dynasty_name: '唐', name: '李治' },
+    { id: '清-玄燁', dynasty_id: '清', dynasty_name: '清', name: '玄燁' },
   ];
   const eras = [
     makeEra(0, '貞觀', '627年', '649年', '唐-李世民'),
@@ -95,11 +113,11 @@ describe('findErasByEmperor', () => {
   });
 
   it('filters by dynasty', () => {
-    expect(names(findErasByEmperor(eras, emperors, '0', ''))).toEqual(['貞觀', '永徽']);
+    expect(names(findErasByEmperor(eras, emperors, '唐', ''))).toEqual(['貞觀', '永徽']);
   });
 
   it('filters by emperor', () => {
-    expect(names(findErasByEmperor(eras, emperors, '0', '唐-李治'))).toEqual(['永徽']);
+    expect(names(findErasByEmperor(eras, emperors, '唐', '唐-李治'))).toEqual(['永徽']);
   });
 
   it.each([
@@ -112,8 +130,6 @@ describe('findErasByEmperor', () => {
     ['其他-李珍-2', ['天順']],
   ])('finds the eras of every reign of %s', (id, expected) => {
     const { dynasty_id } = emperorsData.find((emperor) => emperor.id === id)!;
-    expect(names(findErasByEmperor(allEras, emperorsData, String(dynasty_id), id))).toEqual(
-      expected
-    );
+    expect(names(findErasByEmperor(allEras, emperorsData, dynasty_id, id))).toEqual(expected);
   });
 });
