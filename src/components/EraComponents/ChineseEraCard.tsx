@@ -3,14 +3,19 @@ import { Card, Text, Title, Group, Box, Avatar } from '@mantine/core';
 import { ChineseEra, ElementType, Emperor } from '../../types';
 import styles from './ChineseEraCard.module.css';
 import { elementColors, textColorForBackground } from '@/utils/colorUtils';
+import { formatCommonYear, formatEraYear, toYearOfEra } from '@/utils/yearUtils';
 import oldPaper from '../../assets/images/grunge-stained-old-paper-texture.webp';
 
 interface ChineseEraCardProps {
   era: ChineseEra;
   emperor: Emperor;
+  /** The year that was searched, which is displayed with the year of the era */
+  year?: number;
 }
 
-const ChineseEraCard: React.FC<ChineseEraCardProps> = ({ era, emperor }) => {
+const ChineseEraCard: React.FC<ChineseEraCardProps> = ({ era, emperor, year }) => {
+  const yearOfEra = year === undefined ? null : toYearOfEra(era, year);
+
   const backgroundColor = era.element ? elementColors[era.element as ElementType] : 'transparent';
   const textColor = era.element ? textColorForBackground[era.element as ElementType] : 'black';
 
@@ -45,6 +50,13 @@ const ChineseEraCard: React.FC<ChineseEraCardProps> = ({ era, emperor }) => {
         {era.start && era.end && (
           <Text size="sm" ta="center" mb="md">
             ({era.start} - {era.end})
+          </Text>
+        )}
+
+        {year !== undefined && yearOfEra !== null && (
+          <Text size="lg" fw={700} ta="center">
+            {era.name}
+            {formatEraYear(yearOfEra)} = {formatCommonYear(year)}
           </Text>
         )}
 

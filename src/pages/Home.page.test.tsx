@@ -37,6 +37,18 @@ describe('HomePage', () => {
     expect(screen.queryByText(NO_RESULTS)).not.toBeInTheDocument();
   }, 20000);
 
+  it('converts a year of an era', async () => {
+    await renderPage();
+    await searchName('康熙十二年');
+    expect(await screen.findByText('康熙十二年 = 公元1673年', {}, WAIT)).toBeInTheDocument();
+  }, 20000);
+
+  it('shows the year of each era when a single year is searched', async () => {
+    await renderPage('/?from=1673&to=1673');
+    expect(await screen.findByText('康熙十二年 = 公元1673年', {}, WAIT)).toBeInTheDocument();
+    expect(await screen.findByText('永曆二十七年 = 公元1673年', {}, WAIT)).toBeInTheDocument();
+  }, 20000);
+
   it('tells the user when nothing is found', async () => {
     await renderPage();
     await searchName('不存在');
