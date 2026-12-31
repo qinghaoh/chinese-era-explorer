@@ -34,7 +34,7 @@ Then open http://localhost:5173/chinese-era-explorer/.
 
 ## Updating the data
 
-The JSON files in `src/data` are generated, so do not edit them directly. Edit the CSV files in `scripts/data` instead, then run:
+The JSON files in `src/data` are generated, so do not edit them directly. Edit the CSV files in `scripts/data` instead (for the dynasties in the `*_others.csv` files, also `scripts/other_dynasties.csv`), then run:
 
 ```sh
 python scripts/convert_data.py

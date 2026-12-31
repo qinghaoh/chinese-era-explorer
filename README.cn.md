@@ -34,7 +34,7 @@ yarn dev
 
 ## 更新數據
 
-`src/data` 中的 JSON 文件是自動生成的，請勿直接修改。請修改 `scripts/data` 中的 CSV 文件，然後運行：
+`src/data` 中的 JSON 文件是自動生成的，請勿直接修改。請修改 `scripts/data` 中的 CSV 文件（`*_others.csv` 中君主所屬的朝代在 `scripts/other_dynasties.csv` 中），然後運行：
 
 ```sh
 python scripts/convert_data.py
