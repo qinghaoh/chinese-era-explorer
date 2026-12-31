@@ -1,6 +1,6 @@
 @font-face {
   font-family: Lishu;
-  src: url('../../assets/fonts/Chinese_characters.ttf') format('truetype');
+  src: url('../../assets/fonts/Chinese_characters.woff2') format('woff2');
 }
 
 body {

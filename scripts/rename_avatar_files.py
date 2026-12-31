@@ -10,20 +10,20 @@ def rename_avatar_files(directory, delta=0, lower_bound=0, upper_bound=1000):
 
     files = os.listdir(directory)
 
-    pattern = re.compile(r"^\d+\.png$")
-    png_files = [f for f in files if pattern.match(f)]
+    pattern = re.compile(r"^\d+\.webp$")
+    avatar_files = [f for f in files if pattern.match(f)]
 
     # Sort the files based on the numeric part of the filename
-    png_files.sort(key=lambda f: int(f.split(".")[0]), reverse=(delta > 0))
+    avatar_files.sort(key=lambda f: int(f.split(".")[0]), reverse=(delta > 0))
 
     # Rename each file by adding delta to its numeric part
-    for filename in png_files:
+    for filename in avatar_files:
         number = int(filename.split(".")[0])
         if number < lower_bound or number > upper_bound:
             continue
 
         new_number = number + delta
-        new_filename = f"{new_number}.png"
+        new_filename = f"{new_number}.webp"
 
         old_path = os.path.join(directory, filename)
         new_path = os.path.join(directory, new_filename)
