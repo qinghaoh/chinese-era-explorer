@@ -41,7 +41,7 @@ const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ search, onS
         <TextInput
           size="md"
           label="年號"
-          placeholder="例如：永樂、永"
+          placeholder="例如：永樂三年"
           {...form.getInputProps('chinesesEraName')}
         />
         <Group justify="flex-end" my="md">

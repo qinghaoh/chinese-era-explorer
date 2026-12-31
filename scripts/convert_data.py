@@ -149,6 +149,7 @@ CHINESE_TO_ENGLISH = {
     "年號": "name",
     "起訖時間": "duration",
     "備註": "remark",
+    "備注": "remark",
     "君主": "emperor",
 }
 
@@ -813,6 +814,48 @@ def assign_stable_emperor_ids(
         dynasty["emperors"] = [[ids[id], label] for id, label in dynasty["emperors"]]
 
 
+# Eras that continued the count of an earlier one, if the remark does not state it in the
+# usual form. The keys are the era name and the emperor id.
+FIRST_YEARS = {
+    ("元始", "其他-竇融"): 26,
+    ("中平", "東漢-劉協"): 6,
+    ("承平", "涼-沮渠安周"): 2,
+    ("天啟", "其他-明玉珍"): 4,
+    ("天德", "其他-林萬青"): 3,
+    ("宣統", "清-溥儀-2"): 9,
+}
+
+
+def parse_chinese_number(text: str) -> int:
+    """Parses the number of a year up to 99, e.g. 元, 七 or 三十四."""
+    if text == "元":
+        return 1
+    digits = "一二三四五六七八九"
+    tens, has_tens, units = text.rpartition("十")
+    value = digits.index(units) + 1 if units else 0
+    if has_tens:
+        value += 10 * (digits.index(tens) + 1 if tens else 1)
+    return value
+
+
+def add_first_years(eras: list[dict]):
+    """
+    Adds the first year of the eras that did not start with the year 元年, because they
+    continued the count of an earlier ruler. For example, 建興 of 張寔 started with the
+    fifth year: 用西晉建興年號（五年－八年）.
+    """
+    for era in eras:
+        first_year = FIRST_YEARS.get((era["name"], era["emperor_id"]))
+        match = re.search(
+            rf"年號（(?:{re.escape(era['name'])})?([元一二三四五六七八九十]+)年",
+            era.get("remark") or "",
+        )
+        if not first_year and match:
+            first_year = parse_chinese_number(match.group(1))
+        if first_year and first_year > 1:
+            era["first_year"] = first_year
+
+
 def assign_stable_dynasty_ids(emperors: list[dict], dynasties: list[dict]):
     """
     Replaces the dynasty numbers used while processing with the displayed names,
@@ -925,6 +968,7 @@ def main():
         e["emperor_id"] = emperor_id
 
     assign_stable_emperor_ids(emperors, eras, dynasties)
+    add_first_years(eras)
     make_emperor_labels_unique(emperors, eras, dynasties)
     assign_stable_dynasty_ids(emperors, dynasties)
 

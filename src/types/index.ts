@@ -8,6 +8,8 @@ export interface ChineseEra {
   remark?: string | null;
   emperor_id: string;
   element?: string | null;
+  /** The year of the era in `start`, if it is not 元年 because an earlier count was continued */
+  first_year?: number;
 }
 
 export interface Emperor {
@@ -28,6 +30,12 @@ export interface Dynasty {
   emperors: [string, string][];
   group: string;
   display_name?: string;
+}
+
+/** An era, and the year of the common era if the search was for a single year */
+export interface SearchResult {
+  era: ChineseEra;
+  year?: number;
 }
 
 /** BC years are negative. An empty dynasty or emperor matches everything. */

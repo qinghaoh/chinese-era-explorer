@@ -1,0 +1,82 @@
+import { ChineseEra } from '../types';
+import { extractYearFromChineseDateString } from './dateUtils';
+
+const DIGITS = '一二三四五六七八九';
+
+/** Formats a year of an era, e.g. 1 as 元年 and 12 as 十二年. Supports years up to 99. */
+export function formatEraYear(year: number): string {
+  if (year === 1) {
+    return '元年';
+  }
+  const tens = Math.floor(year / 10);
+  const tensText = tens > 0 ? `${tens > 1 ? DIGITS[tens - 1] : ''}十` : '';
+  return `${tensText}${DIGITS[(year % 10) - 1] ?? ''}年`;
+}
+
+/** Formats a year of the common era. BC years are negative. */
+export const formatCommonYear = (year: number) => (year < 0 ? `公元前${-year}年` : `公元${year}年`);
+
+function parseNumber(text: string): number | null {
+  if (text === '元') {
+    return 1;
+  }
+  if (/^\d+$/.test(text)) {
+    return Number(text) || null;
+  }
+  const match = text.match(/^(?:([二三四五六七八九]?)十|([廿卅]))?([一二三四五六七八九]?)$/);
+  if (!match || !text) {
+    return null;
+  }
+  const [, tens, shortTens, units] = match;
+  let value = units ? DIGITS.indexOf(units) + 1 : 0;
+  if (shortTens) {
+    value += shortTens === '廿' ? 20 : 30;
+  } else if (tens !== undefined) {
+    value += (tens ? DIGITS.indexOf(tens) + 1 : 1) * 10;
+  }
+  return value;
+}
+
+// The name must not end with a number, so that all of the number is the year. The word 年 is
+// optional after a number, but not after 元, which many names end with (e.g. 建元).
+const ERA_YEAR_REGEX =
+  /^(.*[^\d一二三四五六七八九十廿卅])(?:(元)年|(\d{1,2}|[一二三四五六七八九十廿卅]+)年?)$/;
+
+/** Splits a text such as 康熙十二年, 康熙12年 or 康熙十二 into the era name and the year. */
+export function parseEraYear(text: string): { name: string; yearOfEra: number } | null {
+  const match = text
+    .normalize('NFKC') // Full-width digits
+    .replace(/\s/g, '')
+    .match(ERA_YEAR_REGEX);
+  const yearOfEra = match && parseNumber(match[2] ?? match[3]);
+  return yearOfEra ? { name: match[1], yearOfEra } : null;
+}
+
+// There is no year 0: 1 BC is followed by 1 AD
+const toOrdinal = (year: number) => (year < 0 ? year + 1 : year);
+const fromOrdinal = (ordinal: number) => (ordinal <= 0 ? ordinal - 1 : ordinal);
+
+function getYearRange(era: ChineseEra): [number, number] | null {
+  const start = extractYearFromChineseDateString(era.start);
+  const end = extractYearFromChineseDateString(era.end);
+  return start !== null && end !== null ? [start, end] : null;
+}
+
+/** Converts a year of the common era to a year of the era. Returns null if it was not in use. */
+export function toYearOfEra(era: ChineseEra, year: number): number | null {
+  const range = getYearRange(era);
+  if (!range || year < range[0] || year > range[1]) {
+    return null;
+  }
+  return toOrdinal(year) - toOrdinal(range[0]) + (era.first_year ?? 1);
+}
+
+/** Converts a year of the era to a year of the common era. Returns null if it was not in use. */
+export function toCommonYear(era: ChineseEra, yearOfEra: number): number | null {
+  const range = getYearRange(era);
+  if (!range) {
+    return null;
+  }
+  const year = fromOrdinal(toOrdinal(range[0]) + yearOfEra - (era.first_year ?? 1));
+  return year >= range[0] && year <= range[1] ? year : null;
+}

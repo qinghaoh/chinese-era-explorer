@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import emperorsData from '../data/emperors.json';
 import erasData from '../data/eras.json';
 import { ChineseEra, Emperor } from '../types';
-import { findErasByEmperor, findErasByName, findErasByYears } from './searchUtils';
+import { findEras, findErasByEmperor, findErasByName, findErasByYears } from './searchUtils';
 
 const allEras: ChineseEra[] = erasData;
 
@@ -131,5 +131,39 @@ describe('findErasByEmperor', () => {
   ])('finds the eras of every reign of %s', (id, expected) => {
     const { dynasty_id } = emperorsData.find((emperor) => emperor.id === id)!;
     expect(names(findErasByEmperor(allEras, emperorsData, dynasty_id, id))).toEqual(expected);
+  });
+});
+
+describe('findEras', () => {
+  const findYears = (name: string) =>
+    findEras({ type: 'name', name }, allEras, emperorsData).map(({ era, year }) => [
+      era.emperor_id,
+      year,
+    ]);
+
+  it('converts a year of an era', () => {
+    expect(findYears('康熙十二年')).toEqual([['清-玄燁', 1673]]);
+    expect(findYears('贞观9年')).toContainEqual(['唐-李世民', 635]);
+  });
+
+  it('includes rulers who continued an earlier count', () => {
+    expect(findYears('永曆十八年')).toEqual([['明鄭-鄭經', 1664]]);
+    expect(findYears('洪武三十五年')).toEqual([['明-朱棣', 1402]]);
+  });
+
+  it('returns nothing for a year when the era was not in use', () => {
+    expect(findYears('康熙七十年')).toEqual([]);
+  });
+
+  it('searches the text if it is not a year of a known era', () => {
+    expect(findYears('康熙')).toEqual([['清-玄燁', undefined]]);
+  });
+
+  it('includes the year only when a single year is searched', () => {
+    const search = (startYear: number, endYear: number) =>
+      findEras({ type: 'years', startYear, endYear }, allEras, emperorsData);
+    expect(search(1673, 1673).length).toBeGreaterThan(0);
+    expect(search(1673, 1673).every(({ year }) => year === 1673)).toBe(true);
+    expect(search(1673, 1674).every(({ year }) => year === undefined)).toBe(true);
   });
 });

@@ -1,7 +1,8 @@
 // Only includes the Traditional to Simplified dictionaries, which are much smaller
 import { Converter } from 'opencc-js/t2cn';
-import { ChineseEra, Emperor, Search } from '../types';
+import { ChineseEra, Emperor, Search, SearchResult } from '../types';
 import { extractYearFromChineseDateString } from './dateUtils';
+import { parseEraYear, toCommonYear } from './yearUtils';
 
 const toSimplified = Converter({ from: 't', to: 'cn' });
 
@@ -73,13 +74,37 @@ export function findErasByEmperor(
     .flatMap((emperor) => eras.filter((era) => era.emperor_id === emperor.id));
 }
 
-export function findEras(search: Search, eras: ChineseEra[], emperors: Emperor[]): ChineseEra[] {
+/** Finds a year of an era, e.g. 康熙十二年. Returns null if the text is not a year of a known era. */
+function findYearOfEra(eras: ChineseEra[], text: string): SearchResult[] | null {
+  const eraYear = parseEraYear(text);
+  if (!eraYear) {
+    return null;
+  }
+
+  const target = normalizeName(eraYear.name);
+  const namedEras = eras.filter((era) => normalizeName(era.name) === target);
+  return namedEras.length === 0
+    ? null
+    : namedEras.flatMap((era) => {
+        const year = toCommonYear(era, eraYear.yearOfEra);
+        return year === null ? [] : [{ era, year }];
+      });
+}
+
+export function findEras(search: Search, eras: ChineseEra[], emperors: Emperor[]): SearchResult[] {
   switch (search.type) {
     case 'name':
-      return findErasByName(eras, search.name);
-    case 'years':
-      return findErasByYears(eras, search.startYear, search.endYear);
+      return (
+        findYearOfEra(eras, search.name) ??
+        findErasByName(eras, search.name).map((era) => ({ era }))
+      );
+    case 'years': {
+      const year = search.startYear === search.endYear ? search.startYear : undefined;
+      return findErasByYears(eras, search.startYear, search.endYear).map((era) => ({ era, year }));
+    }
     default:
-      return findErasByEmperor(eras, emperors, search.dynasty, search.emperor);
+      return findErasByEmperor(eras, emperors, search.dynasty, search.emperor).map((era) => ({
+        era,
+      }));
   }
 }

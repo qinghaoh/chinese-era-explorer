@@ -107,13 +107,13 @@ export function HomePage() {
         )}
 
         <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} my="xl">
-          {currentEraResults.map((era) => {
+          {currentEraResults.map(({ era, year }) => {
             const emperor = emperorsById.get(era.emperor_id);
             return (
               emperor && (
                 <Grid.Col span={{ base: 12, md: 6, lg: 4 }} key={era.id}>
                   <Suspense fallback={<div>搜索結果加載中...</div>}>
-                    <ChineseEraCard era={era} emperor={emperor} />
+                    <ChineseEraCard era={era} emperor={emperor} year={year} />
                   </Suspense>
                 </Grid.Col>
               )
