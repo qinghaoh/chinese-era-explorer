@@ -78,6 +78,12 @@ describe('generated data', () => {
     expect(eras.filter((era) => /\d(?![\d年月])/.test(`${era.start} ${era.end}`))).toEqual([]);
   });
 
+  it('does not give an unknown end the year of the start', () => {
+    // E.g. '976年？' instead of '？'
+    const ends = [...eras.map((era) => era.end), ...emperors.map((e) => e.final_regnal_year)];
+    expect(ends.filter((end) => end && /^[^（]*\d.*？$/.test(end))).toEqual([]);
+  });
+
   it('has no era ending before it starts', () => {
     expect(
       eras.filter((era) => {
