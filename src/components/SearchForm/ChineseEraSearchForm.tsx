@@ -14,8 +14,12 @@ const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ onSubmit })
     },
 
     validate: {
-      chinesesEraName: (value) =>
-        /[\u4e00-\u9fff\u3400-\u4DBF]+/g.test(value) || value === '' ? null : '只支持中文字符',
+      chinesesEraName: (value) => {
+        if (!value.trim()) {
+          return '請輸入年號';
+        }
+        return /[\u4e00-\u9fff\u3400-\u4DBF]/.test(value) ? null : '只支持中文字符';
+      },
     },
   });
 
@@ -33,7 +37,7 @@ const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ onSubmit })
           {...form.getInputProps('chinesesEraName')}
         />
         <Group justify="flex-end" my="md">
-          <SearchButton type="submit" disabled={!form.isValid} />
+          <SearchButton type="submit" />
         </Group>
       </form>
     </Box>

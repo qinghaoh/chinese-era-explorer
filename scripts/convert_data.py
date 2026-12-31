@@ -438,7 +438,7 @@ def handle_other_dynasties(
     move_emperor_to_dynasty("韓林兒", "宋", "宋（韓林兒）")
     move_successive_emperors_to_dynasty(["陳友諒", "陳理"], "漢", "陳漢")
     move_emperor_based_on_dynasty_dicts("明玉珍", {"天統": "大夏"}, {"大夏": "明夏"})
-    move_successive_emperors_to_dynasty(["明昇"], "明夏", "", True)
+    move_successive_emperors_to_dynasty(["明昇"], "大夏", "", True)
     move_emperor_to_dynasty("陳鑑胡", "太平")
     move_emperor_to_dynasty("朱徽煠", "明", "明（朱徽煠）")
     move_emperor_to_dynasty("也先", "元", "元（瓦剌）")

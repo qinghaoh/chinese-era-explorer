@@ -1,15 +1,7 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
-import { Converter, ConverterOptions, Locale } from 'opencc-js';
-import { Container, Grid, Group, Title } from '@mantine/core';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Container, Grid, Group, Text, Title } from '@mantine/core';
 import { ChineseEra, Emperor } from '../types';
-import { extractYearFromChineseDateString } from '../utils/dateUtils';
-
-const converterOptions: ConverterOptions = {
-  from: 'cn' as Locale,
-  to: 't' as Locale,
-};
-
-const convertText = Converter(converterOptions);
+import { findErasByEmperor, findErasByName, findErasByYears } from '../utils/searchUtils';
 
 const SearchTabs = lazy(() => import('../components/SearchForm/SearchTabs'));
 const ChineseEraCard = lazy(() => import('../components/EraComponents/ChineseEraCard'));
@@ -39,72 +31,44 @@ export function HomePage() {
       });
   }, []);
 
-  const [eraResults, setEraResults] = useState<ChineseEra[]>([]);
-  const [emperorResults, setEmperorResults] = useState<Emperor[]>([]);
+  // null until the first search
+  const [eraResults, setEraResults] = useState<ChineseEra[] | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
 
+  // Searching before the data is loaded would wrongly report no results
+  const isDataLoaded = erasData.length > 0 && emperorsData.length > 0;
+
   // Each Chinese era has one and only one emperor.
-  // Filter emperors by 'id' to match the 'emperor_id' from each era.
-  const mapErasToEmperors = (foundEras: ChineseEra[]) => {
-    setEraResults(foundEras);
-
-    const foundEmperors = foundEras
-      .map((era) => emperorsData.find((emperor) => emperor.id === era.emperor_id))
-      .filter((emperor): emperor is Emperor => !!emperor);
-
-    setEmperorResults(foundEmperors);
-  };
+  const emperorsById = useMemo(
+    () => new Map(emperorsData.map((emperor) => [emperor.id, emperor])),
+    [emperorsData]
+  );
 
   // Handlers
-  const handleChineseEraNameSearch = (eraInput: string) => {
-    // Convert Simplified Chinese to Traditional Chinese
-    eraInput = convertText(eraInput);
-
-    const foundEras = erasData.filter((era) => era.name === eraInput);
-    mapErasToEmperors(foundEras);
+  const showResults = (foundEras: ChineseEra[]) => {
+    setEraResults(foundEras);
+    setCurrentPage(1);
   };
 
-  const handleDatesSearch = (startYear: number, endYear: number) => {
-    const foundEras = erasData.filter((era) => {
-      const start = extractYearFromChineseDateString(era.start);
-      const end = extractYearFromChineseDateString(era.end);
-      return start && end && start <= endYear && end >= startYear;
-    });
-    mapErasToEmperors(foundEras);
-  };
+  const handleChineseEraNameSearch = (eraInput: string) =>
+    showResults(findErasByName(erasData, eraInput));
 
-  const handleEmperorsSearch = (dynastyInput: string, emperorInput: string) => {
-    if (!dynastyInput) {
-      mapErasToEmperors(erasData);
-      return;
-    }
+  const handleDatesSearch = (startYear: number, endYear: number) =>
+    showResults(findErasByYears(erasData, startYear, endYear));
 
-    const processEmperors = (filterCondition: (emperor: Emperor) => boolean) => {
-      const foundEmperors = emperorsData.filter(filterCondition);
-      // Filter eras by 'emperor_id' to match the 'id' from each emperor.
-      const foundEras = foundEmperors
-        .map((emp) => erasData.filter((era) => era.emperor_id === emp.id))
-        .flat()
-        .filter((era): era is ChineseEra => !!era);
+  const handleEmperorsSearch = (dynastyInput: string, emperorInput: string) =>
+    showResults(findErasByEmperor(erasData, emperorsData, dynastyInput, emperorInput));
 
-      mapErasToEmperors(foundEras);
-    };
-
-    if (!emperorInput) {
-      // Find all emperors of the dynasty if emperorInput is empty.
-      processEmperors((emp) => String(emp.dynasty_id) === dynastyInput);
-      return;
-    }
-
-    // Find emperors that match the name and, if provided, the title
-    processEmperors((emp) => String(emp.id) === emperorInput);
+  const handleItemsPerPageChange = (value: number) => {
+    setItemsPerPage(value);
+    setCurrentPage(1);
   };
 
   // Pagination controls
   const lastPageIndex = currentPage * itemsPerPage;
   const firstPageIndex = lastPageIndex - itemsPerPage;
-  const currentEraResults = eraResults.slice(firstPageIndex, lastPageIndex);
+  const currentEraResults = (eraResults ?? []).slice(firstPageIndex, lastPageIndex);
 
   // Function to change page
   const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
@@ -123,31 +87,45 @@ export function HomePage() {
         </Group>
 
         <Suspense fallback={<div>搜索界面加載中...</div>}>
-          <SearchTabs
-            onSearchChineseEraName={handleChineseEraNameSearch}
-            onSearchDates={handleDatesSearch}
-            onSearchEmperors={handleEmperorsSearch}
-          />
+          {isDataLoaded ? (
+            <SearchTabs
+              onSearchChineseEraName={handleChineseEraNameSearch}
+              onSearchDates={handleDatesSearch}
+              onSearchEmperors={handleEmperorsSearch}
+            />
+          ) : (
+            <div>搜索界面加載中...</div>
+          )}
         </Suspense>
 
+        {eraResults?.length === 0 && (
+          <Text ta="center" role="status">
+            沒有找到符合條件的年號
+          </Text>
+        )}
+
         <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} my="xl">
-          {currentEraResults.map((era, index) => (
-            <Grid.Col span={{ base: 12, md: 6, lg: 4 }} key={era.id}>
-              {' '}
-              <Suspense fallback={<div>搜索結果加載中...</div>}>
-                <ChineseEraCard era={era} emperor={emperorResults[firstPageIndex + index]} />
-              </Suspense>
-            </Grid.Col>
-          ))}
+          {currentEraResults.map((era) => {
+            const emperor = emperorsById.get(era.emperor_id);
+            return (
+              emperor && (
+                <Grid.Col span={{ base: 12, md: 6, lg: 4 }} key={era.id}>
+                  <Suspense fallback={<div>搜索結果加載中...</div>}>
+                    <ChineseEraCard era={era} emperor={emperor} />
+                  </Suspense>
+                </Grid.Col>
+              )
+            );
+          })}
         </Grid>
 
         <Suspense fallback={<div>頁碼加載中...</div>}>
           <Pagination
             itemsPerPage={itemsPerPage}
-            totalItems={eraResults.length}
+            totalItems={eraResults?.length ?? 0}
             paginate={paginate}
             currentPage={currentPage}
-            setItemsPerPage={setItemsPerPage}
+            setItemsPerPage={handleItemsPerPageChange}
           />
         </Suspense>
       </Container>

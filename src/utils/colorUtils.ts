@@ -13,5 +13,5 @@ export const textColorForBackground: { [K in ElementType]: string } = {
   木: 'darkblue', // 深蓝 on 青
   水: 'white', // 白 on 黑
   火: 'white', // 白 on 赤
-  土: 'darkbrown', // 深棕 on 黄
+  土: '#5c4033', // 深棕 on 黄
 };
