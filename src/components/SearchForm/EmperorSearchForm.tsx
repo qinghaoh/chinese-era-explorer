@@ -113,7 +113,7 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
         </Group>
 
         <Group justify="flex-end" my="md">
-          <SearchButton type="submit" disabled={!form.isValid} />
+          <SearchButton type="submit" />
         </Group>
       </form>
     </Box>

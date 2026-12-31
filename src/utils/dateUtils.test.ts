@@ -25,6 +25,11 @@ describe('extractYearFromChineseDateString', () => {
     expect(extractYearFromChineseDateString('5年')).toBe(5);
   });
 
+  it('should handle approximate years', () => {
+    expect(extractYearFromChineseDateString('約477年')).toBe(477);
+    expect(extractYearFromChineseDateString('約前5年')).toBe(-5);
+  });
+
   it('should handle multi-digit years', () => {
     expect(extractYearFromChineseDateString('123年')).toBe(123);
     expect(extractYearFromChineseDateString('前123年')).toBe(-123);

@@ -1,0 +1,42 @@
+import { describe, it, expect } from 'vitest';
+import dynasties from './dynasties.json';
+import emperors from './emperors.json';
+import eras from './eras.json';
+import { extractYearFromChineseDateString } from '../utils/dateUtils';
+
+describe('generated data', () => {
+  it.each([
+    ['eras', eras],
+    ['emperors', emperors],
+    ['dynasties', dynasties],
+  ])('has unique ids in %s', (_, items: { id: number }[]) => {
+    expect(new Set(items.map((item) => item.id)).size).toBe(items.length);
+  });
+
+  it('links every era to an emperor', () => {
+    const ids = new Set(emperors.map((emperor) => emperor.id));
+    expect(eras.filter((era) => !ids.has(era.emperor_id))).toEqual([]);
+  });
+
+  it('links every emperor to the dynasty with the same name', () => {
+    const dynastyNames = new Map(dynasties.map((dynasty) => [dynasty.id, dynasty.name]));
+    expect(
+      emperors.filter((emperor) => dynastyNames.get(emperor.dynasty_id) !== emperor.dynasty_name)
+    ).toEqual([]);
+  });
+
+  it('has well-formed years', () => {
+    // Every number must be followed by '年' or '月', e.g. not '1854八月'
+    expect(eras.filter((era) => /\d(?![\d年月])/.test(`${era.start} ${era.end}`))).toEqual([]);
+  });
+
+  it('has no era ending before it starts', () => {
+    expect(
+      eras.filter((era) => {
+        const start = extractYearFromChineseDateString(era.start);
+        const end = extractYearFromChineseDateString(era.end);
+        return start !== null && end !== null && start > end;
+      })
+    ).toEqual([]);
+  });
+});

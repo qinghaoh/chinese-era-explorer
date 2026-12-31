@@ -1,0 +1,97 @@
+import { Converter } from 'opencc-js';
+import { describe, it, expect } from 'vitest';
+import erasData from '../data/eras.json';
+import { ChineseEra, Emperor } from '../types';
+import { findErasByEmperor, findErasByName, findErasByYears } from './searchUtils';
+
+const allEras: ChineseEra[] = erasData;
+
+const makeEra = (id: number, name: string, start: string, end: string, emperor_id = 0) => ({
+  id,
+  name,
+  start,
+  end,
+  emperor_id,
+});
+
+const names = (eras: ChineseEra[]) => eras.map((era) => era.name);
+
+describe('findErasByName', () => {
+  it.each([
+    ['咸豐', '咸豐'],
+    ['咸丰', '咸豐'],
+    ['天启', '天啟'],
+    ['乾隆', '乾隆'],
+    ['大历', '大曆'],
+    [' 貞觀 ', '貞觀'],
+  ])('finds %s as %s', (input, expected) => {
+    const found = names(findErasByName(allEras, input));
+    expect(found.length).toBeGreaterThan(0);
+    expect(new Set(found)).toEqual(new Set([expected]));
+  });
+
+  it('finds every era by its Traditional and Simplified name', () => {
+    const toSimplified = Converter({ from: 't', to: 'cn' });
+    const uniqueNames = [...new Set(names(allEras))];
+    const missed = uniqueNames.filter((name) => {
+      const expected = allEras.filter((era) => era.name === name).length;
+      return [name, toSimplified(name)].some(
+        (input) => findErasByName(allEras, input).length !== expected
+      );
+    });
+    expect(missed).toEqual([]);
+  }, 30000);
+
+  it('returns nothing for unknown or blank names', () => {
+    expect(findErasByName(allEras, '不存在')).toEqual([]);
+    expect(findErasByName(allEras, '  ')).toEqual([]);
+  });
+});
+
+describe('findErasByYears', () => {
+  const eras = [
+    makeEra(0, '甲', '前140年', '前135年'),
+    makeEra(1, '乙', '前2年', '2年'),
+    makeEra(2, '丙', '466年', '約477年'),
+    makeEra(3, '丁', '？', '？'),
+  ];
+
+  it('includes eras touching either end of the range', () => {
+    expect(names(findErasByYears(eras, -135, -2))).toEqual(['甲', '乙']);
+    expect(names(findErasByYears(eras, 2, 466))).toEqual(['乙', '丙']);
+  });
+
+  it('includes eras with approximate dates', () => {
+    expect(names(findErasByYears(eras, 477, 477))).toEqual(['丙']);
+  });
+
+  it('excludes eras outside the range or without dates', () => {
+    expect(findErasByYears(eras, 3, 465)).toEqual([]);
+    expect(names(findErasByYears(eras, -9999, 9999))).toEqual(['甲', '乙', '丙']);
+  });
+});
+
+describe('findErasByEmperor', () => {
+  const emperors: Emperor[] = [
+    { id: 0, dynasty_id: 0, dynasty_name: '唐', name: '李世民' },
+    { id: 1, dynasty_id: 0, dynasty_name: '唐', name: '李治' },
+    { id: 2, dynasty_id: 1, dynasty_name: '清', name: '玄燁' },
+  ];
+  const eras = [
+    makeEra(0, '貞觀', '627年', '649年', 0),
+    makeEra(1, '永徽', '650年', '655年', 1),
+    makeEra(2, '康熙', '1662年', '1722年', 2),
+  ];
+
+  it('returns all eras without a dynasty', () => {
+    expect(findErasByEmperor(eras, emperors, '', '')).toEqual(eras);
+  });
+
+  it('filters by dynasty', () => {
+    expect(names(findErasByEmperor(eras, emperors, '0', ''))).toEqual(['貞觀', '永徽']);
+  });
+
+  it('filters by emperor', () => {
+    expect(names(findErasByEmperor(eras, emperors, '0', '1'))).toEqual(['永徽']);
+  });
+});

@@ -7,6 +7,14 @@ interface DateRangeSearchFormProps {
   onSubmit: (startYear: number, endYear: number) => void;
 }
 
+// BC years are negative
+const computeYear = (year: number, era: string) =>
+  era === '公元' ? Math.abs(year) : -Math.abs(year);
+
+// The value is an empty string when the input is cleared
+const validateYear = (year: number | string) =>
+  typeof year === 'number' && year !== 0 ? null : '請輸入年份';
+
 const DateRangeSearchForm: React.FC<DateRangeSearchFormProps> = ({ onSubmit }) => {
   const form = useForm({
     initialValues: {
@@ -15,11 +23,22 @@ const DateRangeSearchForm: React.FC<DateRangeSearchFormProps> = ({ onSubmit }) =
       endYear: 1,
       endEra: '公元',
     },
+
+    validate: {
+      startYear: validateYear,
+      endYear: (value, values) => {
+        const yearError = validateYear(value);
+        if (yearError || validateYear(values.startYear)) {
+          return yearError;
+        }
+        return computeYear(values.startYear, values.startEra) > computeYear(value, values.endEra)
+          ? '終止年份不能早於起始年份'
+          : null;
+      },
+    },
   });
 
   const handleSubmit = (values: typeof form.values) => {
-    const computeYear = (year: number, era: string) =>
-      era === '公元' ? Math.abs(year) : -Math.abs(year);
     onSubmit(
       computeYear(values.startYear, values.startEra),
       computeYear(values.endYear, values.endEra)
@@ -34,7 +53,7 @@ const DateRangeSearchForm: React.FC<DateRangeSearchFormProps> = ({ onSubmit }) =
           <YearInput form={form} yearField="endYear" eraField="endEra" label="終止年份" />
         </Stack>
         <Group justify="flex-end" my="md">
-          <SearchButton type="submit" disabled={!form.isValid} />
+          <SearchButton type="submit" />
         </Group>
       </form>
     </Box>

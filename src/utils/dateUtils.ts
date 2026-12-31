@@ -1,5 +1,6 @@
 export function extractYearFromChineseDateString(chineseDateStr: string): number | null {
-  const regex = /^(前)?(\d+)年/;
+  // Approximate years are prefixed with '約', e.g. '約477年'.
+  const regex = /^約?(前)?(\d+)年/;
   const match = chineseDateStr.match(regex);
 
   if (!match) {
