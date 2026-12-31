@@ -187,8 +187,8 @@ def parse_duration(duration_str, d, start_key="start", end_key="end"):
     duration = duration_str.split("－")
     start = duration[0]
     end = duration[-1]
-    # If `end` doesn't contain '年', it's in the same year as `start`
-    if "年" not in end:
+    # If `end` doesn't contain '年', it's in the same year as `start`, unless it's unknown
+    if "年" not in end and end != "？":
         index = start.find("年")
         end = start[: index + 1] + end
     d[start_key] = start

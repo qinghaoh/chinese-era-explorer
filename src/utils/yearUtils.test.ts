@@ -87,13 +87,21 @@ describe('conversion', () => {
     expect(toYearOfEra(era, 1661)).toBeNull();
     expect(toCommonYear(makeEra('1662年', '1681年', 16), 15)).toBeNull();
     expect(toCommonYear(makeEra('？', '？'), 1)).toBeNull();
+    expect(toCommonYear(makeEra('？', '1204年'), 1)).toBeNull();
+  });
+
+  it('converts years of an era with an unknown end, up to the length of the longest era', () => {
+    const era = makeEra('976年', '？');
+    expect(toCommonYear(era, 1)).toBe(976);
+    expect(toCommonYear(era, 6)).toBe(981);
+    expect(toYearOfEra(era, 981)).toBe(6);
+    expect(toCommonYear(era, 61)).toBe(1036);
+    expect(toCommonYear(era, 62)).toBeNull();
+    expect(toYearOfEra(era, 975)).toBeNull();
   });
 });
 
 describe('years in the data', () => {
-  // The remark says 921, but the second year of 武義 was 920
-  const KNOWN_ERRORS = ['武義二年（921年）'];
-
   it('agrees with the years in the remarks, e.g. 貞觀九年（635年）', () => {
     let count = 0;
     const errors = allEras.flatMap((era) =>
@@ -109,12 +117,22 @@ describe('years in the data', () => {
             return [];
           }
           count += 1;
-          return actual === expected || KNOWN_ERRORS.includes(text) ? [] : [text];
+          return actual === expected ? [] : [text];
         }
       )
     );
     expect(errors).toEqual([]);
     expect(count).toBeGreaterThan(100);
+  });
+
+  it('has no era longer than the limit for unknown ends', () => {
+    expect(
+      allEras.filter((era) => {
+        const start = extractYearFromChineseDateString(era.start);
+        const end = extractYearFromChineseDateString(era.end);
+        return start !== null && end !== null && end - start + 1 > 61;
+      })
+    ).toEqual([]);
   });
 
   // 黃華 counted 1283 as the fifth year of 祥興, although it started in 1278.

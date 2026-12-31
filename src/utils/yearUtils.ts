@@ -56,10 +56,16 @@ export function parseEraYear(text: string): { name: string; yearOfEra: number } 
 const toOrdinal = (year: number) => (year < 0 ? year + 1 : year);
 const fromOrdinal = (ordinal: number) => (ordinal <= 0 ? ordinal - 1 : ordinal);
 
+// The longest era, 康熙, had 61 years. Limits the years of eras with an unknown end.
+const MAX_YEARS = 61;
+
 function getYearRange(era: ChineseEra): [number, number] | null {
   const start = extractYearFromChineseDateString(era.start);
+  if (start === null) {
+    return null;
+  }
   const end = extractYearFromChineseDateString(era.end);
-  return start !== null && end !== null ? [start, end] : null;
+  return [start, end ?? fromOrdinal(toOrdinal(start) + MAX_YEARS - 1)];
 }
 
 /** Converts a year of the common era to a year of the era. Returns null if it was not in use. */

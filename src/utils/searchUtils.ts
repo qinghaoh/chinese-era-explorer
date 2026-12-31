@@ -32,7 +32,10 @@ export function findErasByName(eras: ChineseEra[], name: string): ChineseEra[] {
   return [...exactMatches, ...partialMatches];
 }
 
-/** Finds eras overlapping the inclusive year range. BC years are negative. */
+/**
+ * Finds eras overlapping the inclusive year range. BC years are negative.
+ * An era with an unknown end is only known to have been in use in its first year.
+ */
 export function findErasByYears(
   eras: ChineseEra[],
   startYear: number,
@@ -40,7 +43,7 @@ export function findErasByYears(
 ): ChineseEra[] {
   return eras.filter((era) => {
     const start = extractYearFromChineseDateString(era.start);
-    const end = extractYearFromChineseDateString(era.end);
+    const end = extractYearFromChineseDateString(era.end) ?? start;
     return start !== null && end !== null && start <= endYear && end >= startYear;
   });
 }

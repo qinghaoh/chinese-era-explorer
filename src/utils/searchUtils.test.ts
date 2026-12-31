@@ -90,6 +90,14 @@ describe('findErasByYears', () => {
     expect(names(findErasByYears(eras, 477, 477))).toEqual(['丙']);
   });
 
+  it('includes eras with an unknown end in their first year only', () => {
+    const openEnded = [makeEra(0, '甲', '976年', '？')];
+    expect(names(findErasByYears(openEnded, 976, 976))).toEqual(['甲']);
+    expect(names(findErasByYears(openEnded, 970, 980))).toEqual(['甲']);
+    expect(findErasByYears(openEnded, 970, 975)).toEqual([]);
+    expect(findErasByYears(openEnded, 977, 981)).toEqual([]);
+  });
+
   it('excludes eras outside the range or without dates', () => {
     expect(findErasByYears(eras, 3, 465)).toEqual([]);
     expect(names(findErasByYears(eras, -9999, 9999))).toEqual(['甲', '乙', '丙']);
@@ -144,6 +152,16 @@ describe('findEras', () => {
   it('converts a year of an era', () => {
     expect(findYears('康熙十二年')).toEqual([['清-玄燁', 1673]]);
     expect(findYears('贞观9年')).toContainEqual(['唐-李世民', 635]);
+  });
+
+  // 元興: a letter sent in 981. The others: inscriptions with the year of the 60-year cycle.
+  it.each([
+    ['元興六年', '定安-烏玄明', 981],
+    ['延嘉七年', '高句麗-高延', 539],
+    ['建興五年', '高句麗-高璉', 476],
+    ['太和三年', '高句麗-高延', 546],
+  ])('converts %s, although the end of the era is unknown', (name, emperor, year) => {
+    expect(findYears(name)).toContainEqual([emperor, year]);
   });
 
   it('includes rulers who continued an earlier count', () => {
