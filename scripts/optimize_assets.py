@@ -10,6 +10,7 @@ Run this script after adding an avatar or changing the dynasty names:
   same name. The site only uses the WebP, so the PNG can be deleted afterwards.
 - Font: scripts/fonts/Chinese_characters.ttf is reduced to the characters used in
   the dynasty names, which is the only text displayed in this font.
+- Card background: the texture in scripts/images is converted to a smaller WebP.
 """
 
 import json
@@ -26,8 +27,17 @@ SOURCE_FONT = ROOT / "scripts" / "fonts" / "Chinese_characters.ttf"
 FONT_CHARS_FILE = SOURCE_FONT.with_suffix(".txt")
 OUTPUT_FONT = ROOT / "src" / "assets" / "fonts" / "Chinese_characters.woff2"
 
+SOURCE_BACKGROUND = (
+    ROOT / "scripts" / "images" / "grunge-stained-old-paper-texture.jpg"
+)
+OUTPUT_BACKGROUND = (
+    ROOT / "src" / "assets" / "images" / "grunge-stained-old-paper-texture.webp"
+)
+
 # Avatars are displayed at 56px. This is sharp on screens with a pixel ratio of 3.
 AVATAR_SIZE = 168
+# Cards are at most 400px wide, and the texture is faded behind the text.
+BACKGROUND_SIZE = (1200, 800)
 
 
 def convert_avatars():
@@ -38,6 +48,14 @@ def convert_avatars():
             avatar.thumbnail((AVATAR_SIZE, AVATAR_SIZE), Image.Resampling.LANCZOS)
             avatar.save(png.with_suffix(".webp"), quality=85, method=6)
         print(f"Converted {png.name}")
+
+
+def convert_background():
+    with Image.open(SOURCE_BACKGROUND) as image:
+        image.thumbnail(BACKGROUND_SIZE, Image.Resampling.LANCZOS)
+        OUTPUT_BACKGROUND.parent.mkdir(parents=True, exist_ok=True)
+        image.save(OUTPUT_BACKGROUND, quality=75, method=6)
+    print(f"Saved {OUTPUT_BACKGROUND.name}")
 
 
 def subset_font():
@@ -71,4 +89,5 @@ def subset_font():
 
 if __name__ == "__main__":
     convert_avatars()
+    convert_background()
     subset_font()
