@@ -13,3 +13,42 @@
 - 按朝代/君主搜索
 
 歡迎探索和學習中國歷史年號！
+
+## 開發
+
+需要安裝 [Node.js](https://nodejs.org) 22 和 [Yarn](https://yarnpkg.com/getting-started/install)。
+
+```sh
+yarn install
+yarn dev
+```
+
+然後打開 http://localhost:5173/chinese-era-explorer/。
+
+`yarn test` 會運行所有檢查。每個 pull request 也會自動運行這些檢查，合併到 `master` 後會自動部署網站。
+
+## 更新數據
+
+`src/data` 中的 JSON 文件是自動生成的，請勿直接修改。請修改 `scripts/data` 中的 CSV 文件，然後運行：
+
+```sh
+python scripts/convert_data.py
+```
+
+如果新增了朝代名稱或頭像，還需要重新生成字體和圖片：
+
+```sh
+pip install pillow fonttools brotli
+python scripts/optimize_assets.py
+```
+
+新增頭像時，請先將 PNG 圖片保存到 `src/assets/avatars`，並以該君主在 `src/data/emperors.json` 中的 `id` 命名，例如 `明-朱元璋.png`。
+
+## 數據來源
+
+- 年號數據改編自中文維基百科的[中国年号列表](https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E5%B9%B4%E5%8F%B7%E5%88%97%E8%A1%A8)，並作了更正和結構調整。維基百科的文字及由其改編的數據以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) 授權條款提供。
+- 各朝代的德運參考了中文維基百科的[五德終始說](https://zh.wikipedia.org/wiki/%E4%BA%94%E5%BE%B7%E7%B5%82%E5%A7%8B%E8%AA%AA)、羅新《王化與山險》（2019）和劉浦江《正統與華夷：中國傳統政治文化研究》（2017）。
+
+## 版權
+
+© 2024–2026 qinghaoh。保留所有權利。此聲明僅適用於代碼；數據、字體和圖片適用各自的授權條款。
