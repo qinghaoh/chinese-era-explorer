@@ -150,7 +150,7 @@ const Timeline: React.FC<TimelineProps> = ({ eras, emperors, view, onViewChange 
               <Button
                 key={period.name}
                 size="md"
-                px="sm"
+                px={10}
                 fw={400}
                 variant={isCurrent ? 'filled' : 'default'}
                 aria-pressed={isCurrent}
@@ -165,7 +165,7 @@ const Timeline: React.FC<TimelineProps> = ({ eras, emperors, view, onViewChange 
           <Group gap="xs" wrap="nowrap" align="flex-start">
             <TextInput
               size="md"
-              w={130}
+              w={116}
               aria-label="年份"
               placeholder="如 前139"
               value={yearText}
@@ -260,7 +260,7 @@ const Timeline: React.FC<TimelineProps> = ({ eras, emperors, view, onViewChange 
         </div>
 
         <div className={classes.side}>
-          <div ref={cardRef}>
+          <div ref={cardRef} className={classes.card}>
             {selected && (
               <ChineseEraCard era={selected.era} emperor={selected.emperor} year={year} />
             )}

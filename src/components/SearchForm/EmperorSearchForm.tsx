@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Select, Group, Box } from '@mantine/core';
+import { Select } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import SearchButton from './SearchButton';
+import classes from './SearchForm.module.css';
 import { Dynasty, Search } from '@/types';
 
 interface EmperorSearchProps {
@@ -78,45 +79,42 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ search, onSubmit }) =
   }
 
   return (
-    <Box maw={400} mx="auto" mt="md">
-      <form onSubmit={form.onSubmit(handleSubmit)}>
-        <Group justify="center" mt="md" gap="xl" wrap="nowrap">
+    <form onSubmit={form.onSubmit(handleSubmit)}>
+      <div className={`${classes.bar} ${classes.fields}`}>
+        <Select
+          label="朝代"
+          value={form.values.dynasty || null}
+          onChange={(value) => {
+            form.setFieldValue('dynasty', value || '');
+            form.setFieldValue('emperor', ''); // Reset the emperor value
+          }}
+          placeholder="全部"
+          data={getDynastyOptions()}
+          clearable
+          searchable
+          nothingFoundMessage="無結果..."
+          size="md"
+          flex={1}
+        />
+
+        {form.values.dynasty && (
           <Select
-            label="朝代"
-            value={form.values.dynasty || null}
-            onChange={(value) => {
-              form.setFieldValue('dynasty', value || '');
-              form.setFieldValue('emperor', ''); // Reset the emperor value
-            }}
+            key={form.values.dynasty}
+            label="君主"
+            value={form.values.emperor || null}
+            onChange={(value) => form.setFieldValue('emperor', value || '')}
             placeholder="全部"
-            data={getDynastyOptions()}
+            data={emperorOptions}
             clearable
             searchable
             nothingFoundMessage="無結果..."
             size="md"
+            flex={1}
           />
-
-          {form.values.dynasty && (
-            <Select
-              key={form.values.dynasty}
-              label="君主"
-              value={form.values.emperor || null}
-              onChange={(value) => form.setFieldValue('emperor', value || '')}
-              placeholder="全部"
-              data={emperorOptions}
-              clearable
-              searchable
-              nothingFoundMessage="無結果..."
-              size="md"
-            />
-          )}
-        </Group>
-
-        <Group justify="flex-end" my="md">
-          <SearchButton type="submit" />
-        </Group>
-      </form>
-    </Box>
+        )}
+        <SearchButton type="submit" />
+      </div>
+    </form>
   );
 };
 

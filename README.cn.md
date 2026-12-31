@@ -41,10 +41,10 @@ yarn dev
 python scripts/convert_data.py
 ```
 
-如果新增了年號、朝代名稱或頭像，還需要重新生成字體和圖片：
+字體文件只包含網站用到的字。如果修改了數據、新增了頭像或改動了網站上的文字，還需要重新生成字體和圖片：
 
 ```sh
-pip install pillow fonttools brotli
+pip install pillow fonttools brotli numpy
 python scripts/optimize_assets.py
 ```
 
@@ -54,6 +54,11 @@ python scripts/optimize_assets.py
 
 - 年號數據改編自中文維基百科的[中国年号列表](https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E5%B9%B4%E5%8F%B7%E5%88%97%E8%A1%A8)，並作了更正和結構調整。維基百科的文字及由其改編的數據以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) 授權條款提供。
 - 各朝代的德運參考了中文維基百科的[五德終始說](https://zh.wikipedia.org/wiki/%E4%BA%94%E5%BE%B7%E7%B5%82%E5%A7%8B%E8%AA%AA)、羅新《王化與山險》（2019）和劉浦江《正統與華夷：中國傳統政治文化研究》（2017）。
+
+## 字體和圖片
+
+- 畫作為克利夫蘭藝術博物館藏[《溪山無盡圖》](https://clevelandart.org/art/1953.126)（約1100–1150年），以 [CC0](https://creativecommons.org/publicdomain/zero/1.0/) 釋出。
+- [Yuji Boku](https://github.com/Kinutafontfactory/Yuji) 和 [Noto Serif TC](https://github.com/notofonts/noto-cjk) 以 SIL Open Font License 1.1 授權，授權條款全文在 `scripts/fonts/licenses` 中。
 
 ## 版權
 

@@ -41,10 +41,10 @@ The JSON files in `src/data` are generated, so do not edit them directly. Edit t
 python scripts/convert_data.py
 ```
 
-If you add an era name, a dynasty name or an avatar, also regenerate the fonts and images:
+The font files only have the characters that the site uses. If you change the data, add an avatar or edit a text on the site, also regenerate the fonts and images:
 
 ```sh
-pip install pillow fonttools brotli
+pip install pillow fonttools brotli numpy
 python scripts/optimize_assets.py
 ```
 
@@ -55,6 +55,11 @@ To add an avatar, first save it as a PNG in `src/assets/avatars`, named after th
 - The era names are adapted from [中国年号列表](https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E5%B9%B4%E5%8F%B7%E5%88%97%E8%A1%A8) on Chinese Wikipedia, with corrections and changes to the structure. The Wikipedia text and the data adapted from it are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The elements (德運) of the dynasties are based on [五德終始說](https://zh.wikipedia.org/wiki/%E4%BA%94%E5%BE%B7%E7%B5%82%E5%A7%8B%E8%AA%AA) on Chinese Wikipedia, 羅新《王化與山險》 (2019) and 劉浦江《正統與華夷：中國傳統政治文化研究》 (2017).
 
+## Fonts and images
+
+- The painting is [Streams and Mountains Without End (溪山無盡圖)](https://clevelandart.org/art/1953.126), c. 1100–1150, at the Cleveland Museum of Art, released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- [Yuji Boku](https://github.com/Kinutafontfactory/Yuji) and [Noto Serif TC](https://github.com/notofonts/noto-cjk) are licensed under the SIL Open Font License 1.1. The licenses are in `scripts/fonts/licenses`.
+
 ## Copyright
 
-© 2024–2026 qinghaoh. All rights reserved. This applies to the code only; the data, font and images have their own terms.
+© 2024–2026 qinghaoh. All rights reserved. This applies to the code only; the data, fonts and images have their own terms.

@@ -1,155 +1,122 @@
-/* A page of an old book, with the thick and thin frame of woodblock prints */
+/* The width depends on the length of the text, because the columns have a fixed height */
 .card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0 14px;
-  width: 100%;
-  max-width: 400px;
-  min-height: 330px;
-  padding: 26px 24px;
-  margin: 12px auto;
-  color: var(--ink);
-  background: var(--paper) center / cover;
-  box-shadow:
-    inset 0 0 38px rgba(110, 72, 22, 0.4),
-    0 2px 3px rgba(40, 24, 6, 0.4),
-    0 9px 20px rgba(40, 24, 6, 0.35);
-}
-
-.card::before,
-.card::after {
-  position: absolute;
-  inset: 9px;
-  pointer-events: none;
-  content: '';
-  border: 3px solid var(--ink);
-  opacity: 0.85;
-}
-
-.card::after {
-  inset: 15px;
-  border-width: 1px;
-}
-
-/* The name is on a slip like the title on the cover of a book */
-.slip {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  align-self: start;
-  min-width: 70px;
-  padding: 16px 8px;
-  margin: 4px 0 88px;
-  background: rgba(252, 246, 231, 0.82);
-  border: 1px solid var(--ink);
-  box-shadow:
-    inset 0 0 0 3px rgba(252, 246, 231, 0.9),
-    inset 0 0 0 4px var(--ink);
-}
-
-.name {
-  margin: 0 auto;
-  font-family: var(--font-clerical);
-  font-size: 46px;
-  font-weight: 400;
-  line-height: 1.1;
-  white-space: nowrap;
+  box-sizing: border-box;
+  flex: none;
+  min-width: 190px;
+  max-width: 100%;
+  height: 400px;
+  overflow: auto hidden;
+  line-height: 1.65;
+  letter-spacing: 0.06em;
   writing-mode: vertical-rl;
 }
 
-.name[data-long] {
-  font-size: 32px;
+.card p {
+  margin: 0;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+  margin-left: 8px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-brush);
+  font-size: 74px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.name[data-length='3'],
+.name[data-length='4'] {
+  font-size: 68px;
+}
+
+.name[data-length='6'] {
+  font-size: 56px;
+}
+
+.avatar {
+  align-self: center;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: sepia(0.3);
 }
 
 .dates,
-.year,
-.remark,
-.reign {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.dates {
-  margin-top: 6px;
-  font-size: 16px;
-  color: var(--ink);
+.emperor,
+.year {
+  font-size: 19px;
+  font-weight: 600;
 }
 
 .year {
-  margin-top: 8px;
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--cinnabar);
+  color: var(--cinnabar-dark);
 }
 
-.remark {
-  max-height: 190px;
-  margin-top: 12px;
-  overflow: auto;
+.emperor span + span {
+  margin-block-start: 14px;
+  margin-inline-start: 14px;
+}
+
+/* A seal in the color of the element of the dynasty */
+.dynasty {
+  display: inline-block;
+  padding: 7px 1px;
+  font-size: 15px;
+  line-height: 1.5;
+  border-radius: 3px;
+}
+
+.note {
   font-size: 15px;
   line-height: 1.7;
   white-space: pre-line;
 }
 
-.emperor {
-  grid-row: 2;
-  grid-column: 1;
-  align-self: end;
-  padding-top: 14px;
-  margin-top: 18px;
-  border-top: 1px solid var(--ink);
-}
+@media (max-width: 1000px) {
+  .card {
+    min-width: 0;
+    height: 330px;
+  }
 
-.person {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.35;
-}
+  /* Longer columns, so that the card is not wider than a phone */
+  .card[data-long] {
+    height: 500px;
+  }
 
-/* Breaks the line between the title and the name */
-.person span > span {
-  display: inline-block;
-}
+  .name {
+    font-size: 54px;
+  }
 
-.avatar {
-  flex: none;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  filter: sepia(0.35);
-}
+  .name[data-length='3'],
+  .name[data-length='4'] {
+    font-size: 50px;
+  }
 
-.reign {
-  margin-top: 8px;
-  font-size: 15px;
-  color: var(--ink);
-}
+  .name[data-length='6'] {
+    font-size: 46px;
+  }
 
-.dynasty {
-  position: absolute;
-  right: 15px;
-  bottom: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 88px;
-  height: 88px;
-  padding: 14px 0 0 12px;
-  font-family: var(--font-clerical);
-  font-size: 23px;
-  line-height: 1;
-  text-align: center;
-  text-orientation: upright;
-  writing-mode: vertical-rl;
-  border: solid var(--ink);
-  border-width: 3px 0 0 3px;
-  border-top-left-radius: 88px;
-}
+  .avatar {
+    width: 56px;
+    height: 56px;
+  }
 
-.dynasty[data-long] {
-  padding: 24px 0 0 20px;
-  font-size: 18px;
+  .dates,
+  .emperor,
+  .year {
+    font-size: 17px;
+  }
+
+  .note {
+    font-size: 14px;
+  }
 }

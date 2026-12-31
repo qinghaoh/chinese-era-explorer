@@ -2,47 +2,40 @@
 
 :root {
   /* Ink, old silk and paper, and the mineral pigments cinnabar and azurite */
-  --ink: #1b1510;
-  --ink-soft: #54452f;
-  --silk: #a98d5c;
-  --paper: #f1e6cc;
-  --paper-light: #f9f2e0;
-  --paper-line: #cdb88c;
-  --cinnabar: #9c2a1c;
+  --ink: #1a1611;
+  --ink-soft: #40372a;
+  --silk: #b8a583;
+  --paper: #e4d8bd;
+  --paper-light: #eee5cf;
+  --cinnabar: #a2392b;
+  --cinnabar-dark: #74190e;
   --azurite: #1f5673;
-  --font-clerical: Lishu, 'Baoli TC', '隸書', LiSu, '標楷體', DFKai-SB, serif;
+  --font-brush: 'Era Brush', 'Era Brush More', 'Era Serif', 'Era Serif More', 'Kaiti TC', DFKai-SB,
+    serif;
 }
 
 /* The surfaces of the Mantine components */
 :root[data-mantine-color-scheme='light'] {
-  --mantine-color-default: var(--paper-light);
-  --mantine-color-default-hover: #efe0bd;
-  --mantine-color-default-border: var(--mantine-color-gray-5);
+  --mantine-color-default: var(--paper);
+  --mantine-color-default-hover: var(--paper-light);
+  --mantine-color-default-border: transparent;
   --mantine-color-body: var(--paper-light);
-  --mantine-color-placeholder: #7d6a47;
+  --mantine-color-placeholder: #6b5c42;
+  --mantine-color-error: var(--cinnabar-dark);
 }
 
 body {
-  background: var(--silk) url('./assets/images/silk.webp');
+  overflow-x: clip;
   color: var(--ink);
-}
-
-/* The silk is darker towards the edges */
-body::before {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgb(56 36 12 / 48%));
-  content: '';
-  pointer-events: none;
+  background: var(--silk);
 }
 
 ::selection {
+  color: #fff;
   background: var(--cinnabar);
-  color: var(--paper-light);
 }
 
 :focus-visible {
-  outline: 3px solid var(--azurite);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }

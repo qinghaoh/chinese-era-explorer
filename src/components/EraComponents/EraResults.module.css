@@ -1,0 +1,16 @@
+/* The cards are read from right to left */
+.results {
+  display: flex;
+  flex-flow: row-reverse wrap;
+  gap: 48px 20px;
+}
+
+.pagination {
+  margin-top: 56px;
+}
+
+@media (max-width: 1000px) {
+  .results {
+    gap: 40px 24px;
+  }
+}

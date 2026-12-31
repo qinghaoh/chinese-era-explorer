@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useForm } from '@mantine/form';
-import { Box, Group, Stack } from '@mantine/core';
 import YearInput from '../EraComponents/YearInput';
 import SearchButton from './SearchButton';
+import classes from './SearchForm.module.css';
 import { Search } from '@/types';
 
 interface DateRangeSearchFormProps {
@@ -59,18 +59,21 @@ const DateRangeSearchForm: React.FC<DateRangeSearchFormProps> = ({ search, onSub
     );
   };
 
+  const error = form.errors.startYear ?? form.errors.endYear;
+
   return (
-    <Box maw={400} mx="auto">
-      <form onSubmit={form.onSubmit(handleSubmit)}>
-        <Stack justify="center" gap="md">
-          <YearInput form={form} yearField="startYear" eraField="startEra" label="起始年份" />
-          <YearInput form={form} yearField="endYear" eraField="endEra" label="終止年份" />
-        </Stack>
-        <Group justify="flex-end" my="md">
-          <SearchButton type="submit" />
-        </Group>
-      </form>
-    </Box>
+    <form onSubmit={form.onSubmit(handleSubmit)}>
+      <div className={`${classes.bar} ${classes.fields}`}>
+        <YearInput form={form} yearField="startYear" eraField="startEra" label="起始年份" />
+        <YearInput form={form} yearField="endYear" eraField="endEra" label="終止年份" />
+        <SearchButton type="submit" />
+      </div>
+      {error && (
+        <p className={classes.error} role="alert">
+          {error}
+        </p>
+      )}
+    </form>
   );
 };
 

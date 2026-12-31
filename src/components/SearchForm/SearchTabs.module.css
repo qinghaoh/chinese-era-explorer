@@ -1,76 +1,44 @@
-.root {
-  position: relative;
-}
-
 .list {
-  gap: 4px;
+  gap: 4px 40px;
+  justify-content: center;
 }
 
 .tab {
-  min-width: 176px;
-  height: 52px;
-  padding: 0 18px;
+  min-height: 44px;
+  padding: 0;
   font-size: 17px;
-  color: var(--ink);
+  color: var(--ink-soft);
   cursor: pointer;
-  background: rgba(241, 230, 204, 0.42);
-  border: 1px solid rgba(27, 21, 16, 0.55);
-  border-bottom: 0;
+  background: none;
+  border: 0;
 
   @mixin hover {
-    background: rgba(249, 242, 224, 0.75);
+    color: var(--ink);
   }
 
   &[data-active] {
-    position: relative;
-    z-index: 1;
-    font-weight: 700;
-    background: var(--paper);
-    border-top: 4px solid var(--cinnabar);
+    font-weight: 600;
+    color: var(--ink);
   }
 }
 
-/* The selected tab is part of the page below it */
-@media (min-width: 761px) {
-  .tab[data-active] {
-    height: 55px;
-    margin-bottom: -3px;
-    border-color: var(--ink);
-    border-top-color: var(--cinnabar);
-  }
-}
-
-/* The thick and thin frame of woodblock prints */
 .panel {
-  position: relative;
-  padding: 26px 28px;
-  background: var(--paper);
-  border: 3px solid var(--ink);
-  outline: 1px solid var(--ink);
-  outline-offset: -9px;
-  box-shadow:
-    inset 0 0 46px rgba(110, 72, 22, 0.28),
-    0 9px 22px rgba(40, 24, 6, 0.35);
+  padding-top: 14px;
 }
 
 .form {
-  max-width: 712px;
+  max-width: 832px;
   margin: 0 auto;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .list {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
   }
 
   .tab {
-    min-width: 0;
-    padding: 0 6px;
     font-size: 16px;
-  }
-
-  .panel {
-    padding: 20px 16px;
   }
 }

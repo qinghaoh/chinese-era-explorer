@@ -1,107 +1,71 @@
+/* On wide screens the painting is as wide as the page, and its height follows */
 .hero {
-  --cell: clamp(38px, 4.4vw, 58px);
-
-  /* Behind the torn edge */
-  filter: drop-shadow(0 5px 7px rgba(40, 24, 6, 0.55));
-}
-
-.stone {
   position: relative;
-  height: calc(var(--cell) * 6.6);
-  overflow: hidden;
-  background: #171411 url('../../assets/images/stone.webp') center / 1400px 700px;
-
-  /* Everything above the last 28px is visible, and the rest has a torn edge */
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 27px) no-repeat,
-    url('../../assets/images/torn-edge.webp') bottom / 1200px 28px repeat-x;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 27px) no-repeat,
-    url('../../assets/images/torn-edge.webp') bottom / 1200px 28px repeat-x;
+  height: max(730px, 33.8vw + 90px);
 }
 
-/* The columns are read from right to left. Those that do not fit on the screen are cut off. */
-.inscription {
+.painting {
   position: absolute;
-  top: calc(var(--cell) * 0.2);
-  right: calc(50% - 50vw + var(--cell) * 0.2);
-  height: calc(var(--cell) * 6);
-  font-family: var(--font-clerical);
-  font-size: calc(var(--cell) * 0.7);
-  line-height: var(--cell);
-  letter-spacing: calc(var(--cell) * 0.3);
-  color: #cdc2a8;
-  white-space: normal;
-  writing-mode: vertical-rl;
-  user-select: none;
-  background: repeating-linear-gradient(
-    to left,
-    transparent 0 calc(var(--cell) - 1px),
-    rgba(205, 194, 168, 0.28) calc(var(--cell) - 1px) var(--cell)
-  );
-  -webkit-mask: url('../../assets/images/chipped.webp') 0 0 / 900px 450px;
-  mask: url('../../assets/images/chipped.webp') 0 0 / 900px 450px;
-  opacity: 0.4;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: max(640px, 33.8vw);
+  object-fit: cover;
+  object-position: 0 100%;
 }
 
-/* The heading is on a smooth part of the stone, so that it is easy to read */
-.heading {
-  position: absolute;
-  top: calc(50% - 10px);
-  left: 50%;
-  display: flex;
-  gap: clamp(12px, 2vw, 28px);
-  align-items: center;
-  justify-content: center;
-  width: max-content;
-  max-width: 100%;
-  padding: clamp(22px, 3.4vw, 46px) clamp(40px, 9vw, 150px);
-  background: radial-gradient(closest-side, rgba(16, 14, 12, 0.97) 62%, rgba(16, 14, 12, 0));
-  transform: translate(-50%, -50%);
-}
-
+/* The columns are read from right to left. They are on the bare silk between the seals and the
+ * mountains. */
 .title {
+  position: absolute;
+  top: 44px;
+  left: 21.5%;
   margin: 0;
-  font-family: var(--font-clerical);
-  font-size: clamp(38px, 8.2vw, 112px);
+  font-family: var(--font-brush);
+  font-size: 88px;
   font-weight: 400;
-  line-height: 1.1;
-  color: #f3ead3;
+  line-height: 1.16;
+  letter-spacing: 0.04em;
   white-space: nowrap;
-  -webkit-mask: url('../../assets/images/chipped.webp') 40% 30% / 1100px 550px;
-  mask: url('../../assets/images/chipped.webp') 40% 30% / 1100px 550px;
-}
-
-.seal {
-  flex: none;
-  padding: 0.22em 0.16em;
-  font-family: var(--font-clerical);
-  font-size: clamp(17px, 2.6vw, 36px);
-  line-height: 1.02;
-  color: #f6e8d2;
   writing-mode: vertical-rl;
-  background: #b23020;
-  border-radius: 3px;
-  box-shadow:
-    inset 0 0 0 2px #b23020,
-    inset 0 0 0 3px #f6e8d2;
-  -webkit-mask: url('../../assets/images/chipped.webp') 70% 60% / 700px 350px;
-  mask: url('../../assets/images/chipped.webp') 70% 60% / 700px 350px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* The inscription appears from right to left, as if it is being rubbed */
-  .inscription {
-    animation: rub 2.2s ease-out both;
+.title span {
+  display: block;
+}
+
+.lead {
+  position: absolute;
+  top: 54px;
+  left: calc(21.5% - 54px);
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    height: 560px;
   }
 
-  @keyframes rub {
-    from {
-      clip-path: inset(0 0 0 100%);
-    }
+  .painting {
+    height: 430px;
+    object-position: 24% 100%;
+  }
 
-    to {
-      clip-path: inset(0);
-    }
+  .title {
+    top: 24px;
+    left: 70px;
+    font-size: 62px;
+  }
+
+  .lead {
+    top: 30px;
+    left: 26px;
+    font-size: 16px;
   }
 }

@@ -3,9 +3,8 @@ import dynasties from './dynasties.json';
 import emperors from './emperors.json';
 import eras from './eras.json';
 import { extractYearFromChineseDateString } from '../utils/dateUtils';
-import inscription from '../components/Hero/inscription.json';
-import { FAMOUS_ERAS } from '../components/BambooSlips/BambooSlips';
-import fontChars from '../../scripts/fonts/Chinese_characters.txt?raw';
+import { FAMOUS_ERAS } from '../components/FamousEras/FamousEras';
+import fontChars from '../../scripts/fonts/characters.txt?raw';
 
 describe('generated data', () => {
   it.each([
@@ -68,9 +67,7 @@ describe('generated data', () => {
     expect(missing).toEqual([]);
   });
 
-  it('has the eras of the header and the bamboo slips', () => {
-    const names = new Set(eras.map((era) => era.name));
-    expect(inscription.filter((name) => !names.has(name))).toEqual([]);
+  it('has the well-known eras of the home page', () => {
     const ids = new Set(eras.map((era) => `${era.name} ${era.emperor_id}`));
     expect(FAMOUS_ERAS.filter((era) => !ids.has(era.join(' ')))).toEqual([]);
   });

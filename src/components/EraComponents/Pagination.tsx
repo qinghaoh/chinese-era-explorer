@@ -1,6 +1,8 @@
 import React from 'react';
 import { Pagination as MantinePagination, Select, Group } from '@mantine/core';
 
+export const PAGE_SIZES = [10, 20, 50];
+
 interface PaginationProps {
   itemsPerPage: number;
   totalItems: number;
@@ -19,19 +21,17 @@ const Pagination: React.FC<PaginationProps> = ({
   const totalPages = Math.ceil(totalItems / itemsPerPage);
 
   return (
-    <nav aria-label="Era page navigation">
+    <nav aria-label="分頁">
       <Group align="center" style={{ justifyContent: 'space-between' }}>
         <MantinePagination value={currentPage} onChange={paginate} total={totalPages} withEdges />
 
         <Select
+          aria-label="每頁條數"
+          allowDeselect={false}
           value={itemsPerPage.toString()}
           onChange={(value) => setItemsPerPage(Number(value))}
-          data={[
-            { value: '10', label: '10' },
-            { value: '20', label: '20' },
-            { value: '50', label: '50' },
-          ]}
-          style={{ width: 100 }}
+          data={PAGE_SIZES.map((size) => ({ value: `${size}`, label: `每頁${size}條` }))}
+          w={130}
         />
       </Group>
     </nav>

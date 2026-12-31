@@ -5,8 +5,11 @@ import { extractYearFromChineseDateString } from './dateUtils';
 import {
   formatCommonYear,
   formatEraYear,
+  formatPeriod,
   formatYearOfEra,
   parseEraYear,
+  toChineseDigits,
+  toChineseNumber,
   toCommonYear,
   toYearOfEra,
 } from './yearUtils';
@@ -37,6 +40,46 @@ describe('formatting', () => {
   it('formats years of the common era', () => {
     expect(formatCommonYear(1673)).toBe('公元1673年');
     expect(formatCommonYear(-140)).toBe('公元前140年');
+  });
+});
+
+describe('numbers in vertical columns', () => {
+  it.each([
+    [0, '零'],
+    [1, '一'],
+    [10, '十'],
+    [16, '十六'],
+    [20, '二十'],
+    [105, '一百零五'],
+    [110, '一百一十'],
+    [111, '一百一十一'],
+    [1005, '一千零五'],
+    [1050, '一千零五十'],
+    [1300, '一千三百'],
+  ])('writes %i as %s', (value, expected) => {
+    expect(toChineseNumber(value)).toBe(expected);
+  });
+
+  it.each([
+    ['前140年', '前一四〇年'],
+    ['1851年閏八月', '一八五一年閏八月'],
+    ['12月12日', '十二月十二日'],
+    ['第19窟', '第十九窟'],
+    ['8個月', '八個月'],
+    ['5年', '五年'],
+    ['1851-1864年', '一八五一-一八六四年'],
+    ['？', '？'],
+  ])('writes the numbers of %s', (text, expected) => {
+    expect(toChineseDigits(text)).toBe(expected);
+  });
+
+  it.each([
+    ['前140年', '前135年', '前一四〇年至前一三五年'],
+    ['1398年', '1398年', '一三九八年'],
+    ['976年', '？', '九七六年至？'],
+    ['？', '？', '起訖年份不詳'],
+  ])('formats the period from %s to %s', (start, end, expected) => {
+    expect(formatPeriod(start, end)).toBe(expected);
   });
 });
 

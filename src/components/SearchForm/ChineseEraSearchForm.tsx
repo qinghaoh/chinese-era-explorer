@@ -1,8 +1,11 @@
-import { Group, TextInput, Box } from '@mantine/core';
+import { TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import React, { useEffect } from 'react';
 import SearchButton from './SearchButton';
+import classes from './SearchForm.module.css';
 import { Search } from '@/types';
+
+const INPUT_ID = 'era-name';
 
 interface ChineseEraSearchFormProps {
   search: Search | null;
@@ -35,23 +38,31 @@ const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ search, onS
     onSubmit(values.chinesesEraName);
   };
 
+  const { error, ...inputProps } = form.getInputProps('chinesesEraName');
+
   return (
-    <Box maw={460} mx="auto" my="md">
-      <form onSubmit={form.onSubmit(handleSubmit)}>
-        {/* The label and the error are above the input, so that the button stays next to it */}
-        <Group align="flex-end" gap="sm" wrap="nowrap">
-          <TextInput
-            flex={1}
-            size="lg"
-            label="年號"
-            placeholder="例如：永樂三年"
-            inputWrapperOrder={['label', 'error', 'input']}
-            {...form.getInputProps('chinesesEraName')}
-          />
-          <SearchButton type="submit" size="lg" />
-        </Group>
-      </form>
-    </Box>
+    <form onSubmit={form.onSubmit(handleSubmit)}>
+      <div className={classes.bar}>
+        <label htmlFor={INPUT_ID} className={classes.nameLabel}>
+          年號
+        </label>
+        <TextInput
+          id={INPUT_ID}
+          className={classes.name}
+          variant="unstyled"
+          placeholder="例如：永樂三年"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${INPUT_ID}-error` : undefined}
+          {...inputProps}
+        />
+        <SearchButton type="submit" />
+      </div>
+      {error && (
+        <p id={`${INPUT_ID}-error`} className={classes.error} role="alert">
+          {error}
+        </p>
+      )}
+    </form>
   );
 };
 
