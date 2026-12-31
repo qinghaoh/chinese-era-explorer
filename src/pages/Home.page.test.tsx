@@ -1,5 +1,5 @@
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { act, render, screen, userEvent, waitFor } from '@test-utils';
+import { act, render, screen, userEvent, waitFor, within } from '@test-utils';
 import { HomePage } from './Home.page';
 
 const NO_RESULTS = '沒有找到符合條件的年號';
@@ -90,6 +90,15 @@ describe('HomePage', () => {
     await searchName('咸豐');
     expect(await findEra('咸豐')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '1' })).toHaveAttribute('aria-current', 'page');
+  }, 20000);
+
+  it('opens a well-known era from the bamboo slips', async () => {
+    await renderPage();
+    const slips = await screen.findByRole('navigation', { name: '著名年號' }, WAIT);
+    await userEvent.click(within(slips).getByRole('link', { name: /^康熙/ }));
+    expect(await findEra('康熙')).toBeInTheDocument();
+    expect(screen.getByLabelText('年號')).toHaveValue('康熙');
+    expect(screen.queryByRole('navigation', { name: '著名年號' })).not.toBeInTheDocument();
   }, 20000);
 
   describe('links', () => {

@@ -1,51 +1,76 @@
-.tab {
+.root {
   position: relative;
-  border: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
-  height: 50px;
-  width: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
+}
 
-  &:first-of-type {
-    border-radius: 4px 0 0 4px;
+.list {
+  gap: 4px;
+}
 
-    @mixin rtl {
-      border-radius: 0 4px 4px 0;
-    }
-  }
-
-  &:last-of-type {
-    border-radius: 0 4px 4px 0;
-
-    @mixin rtl {
-      border-radius: 4px 0 0 4px;
-    }
-  }
-
-  & + & {
-    border-left-width: 0;
-
-    @mixin rtl {
-      border-right-width: 0;
-      border-left-width: 1px;
-    }
-  }
+.tab {
+  min-width: 176px;
+  height: 52px;
+  padding: 0 18px;
+  font-size: 17px;
+  color: var(--ink);
+  cursor: pointer;
+  background: rgba(241, 230, 204, 0.42);
+  border: 1px solid rgba(27, 21, 16, 0.55);
+  border-bottom: 0;
 
   @mixin hover {
-    background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-5));
+    background: rgba(249, 242, 224, 0.75);
   }
 
   &[data-active] {
+    position: relative;
     z-index: 1;
-    background-color: #f3eeaa;
-    border-color: #f6c90c;
-    color: var(--mantine-color-black);
+    font-weight: 700;
+    background: var(--paper);
+    border-top: 4px solid var(--cinnabar);
+  }
+}
 
-    @mixin hover {
-      background-color: var(--mantine-color-blue-filled-hover);
-    }
+/* The selected tab is part of the page below it */
+@media (min-width: 761px) {
+  .tab[data-active] {
+    height: 55px;
+    margin-bottom: -3px;
+    border-color: var(--ink);
+    border-top-color: var(--cinnabar);
+  }
+}
+
+/* The thick and thin frame of woodblock prints */
+.panel {
+  position: relative;
+  padding: 26px 28px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -9px;
+  box-shadow:
+    inset 0 0 46px rgba(110, 72, 22, 0.28),
+    0 9px 22px rgba(40, 24, 6, 0.35);
+}
+
+.form {
+  max-width: 712px;
+  margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tab {
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 16px;
+  }
+
+  .panel {
+    padding: 20px 16px;
   }
 }

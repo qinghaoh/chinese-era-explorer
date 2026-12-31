@@ -41,7 +41,7 @@ The JSON files in `src/data` are generated, so do not edit them directly. Edit t
 python scripts/convert_data.py
 ```
 
-If you add a dynasty name or an avatar, also regenerate the font and images:
+If you add an era name, a dynasty name or an avatar, also regenerate the fonts and images:
 
 ```sh
 pip install pillow fonttools brotli

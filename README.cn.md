@@ -41,7 +41,7 @@ yarn dev
 python scripts/convert_data.py
 ```
 
-如果新增了朝代名稱或頭像，還需要重新生成字體和圖片：
+如果新增了年號、朝代名稱或頭像，還需要重新生成字體和圖片：
 
 ```sh
 pip install pillow fonttools brotli

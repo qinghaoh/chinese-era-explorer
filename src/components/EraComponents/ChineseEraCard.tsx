@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Text, Title, Group, Box, Avatar } from '@mantine/core';
-import { ChineseEra, ElementType, Emperor } from '../../types';
-import styles from './ChineseEraCard.module.css';
-import { elementColors, textColorForBackground } from '@/utils/colorUtils';
+import { Avatar } from '@mantine/core';
+import { ChineseEra, Emperor } from '../../types';
+import classes from './ChineseEraCard.module.css';
+import { getElementColor } from '@/utils/colorUtils';
 import { formatCommonYear, formatYearOfEra } from '@/utils/yearUtils';
 import oldPaper from '../../assets/images/grunge-stained-old-paper-texture.webp';
+
+// Makes the stains of the paper lighter behind the text
+const PAPER_TINT = 'linear-gradient(rgb(249 240 218 / 55%), rgb(249 240 218 / 55%))';
 
 interface ChineseEraCardProps {
   era: ChineseEra;
@@ -15,9 +18,7 @@ interface ChineseEraCardProps {
 
 const ChineseEraCard: React.FC<ChineseEraCardProps> = ({ era, emperor, year }) => {
   const yearOfEra = year === undefined ? null : formatYearOfEra(era, year);
-
-  const backgroundColor = era.element ? elementColors[era.element as ElementType] : 'transparent';
-  const textColor = era.element ? textColorForBackground[era.element as ElementType] : 'black';
+  const [backgroundColor, color] = getElementColor(era.element);
 
   const [avatarSrc, setAvatarSrc] = useState(null);
   useEffect(() => {
@@ -27,79 +28,52 @@ const ChineseEraCard: React.FC<ChineseEraCardProps> = ({ era, emperor, year }) =
   }, [emperor.id]);
 
   return (
-    <Box className={styles['custom-box']}>
-      <Card
-        shadow="sm"
-        radius="md"
-        style={{
-          height: '100%',
-          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
-            url(${oldPaper})`,
-          backgroundSize: 'cover',
-        }}
-      >
-        <Card.Section inheritPadding mt="md" style={{ display: 'flex', justifyContent: 'center' }}>
-          <Title
-            order={1}
-            style={{ fontFamily: '標楷體', fontWeight: 'bold', textAlign: 'center' }}
-          >
-            {era.name}
-          </Title>
-        </Card.Section>
+    <article
+      className={classes.card}
+      style={{ backgroundImage: `${PAPER_TINT}, url(${oldPaper})` }}
+    >
+      <div className={classes.slip}>
+        <h1 className={classes.name} data-long={era.name.length > 3 || undefined}>
+          {era.name}
+        </h1>
+      </div>
 
+      <div>
         {era.start && era.end && (
-          <Text size="sm" ta="center" mb="md">
-            ({era.start} - {era.end})
-          </Text>
+          <p className={classes.dates}>
+            {era.start} - {era.end}
+          </p>
         )}
-
         {year !== undefined && yearOfEra !== null && (
-          <Text size="lg" fw={700} ta="center">
+          <p className={classes.year}>
             {yearOfEra} = {formatCommonYear(year)}
-          </Text>
+          </p>
         )}
+        {era.remark && <p className={classes.remark}>{era.remark}</p>}
+      </div>
 
-        {era.remark && (
-          <Text mt="md" pl="md" pr="md">
-            {era.remark}
-          </Text>
+      <div className={classes.emperor}>
+        <div className={classes.person}>
+          <Avatar className={classes.avatar} src={avatarSrc} alt={emperor.name} size="lg" />
+          <span>
+            {emperor.title && <span>{emperor.title}</span>} <span>{emperor.name}</span>
+          </span>
+        </div>
+        {emperor.first_regnal_year && emperor.final_regnal_year && (
+          <p className={classes.reign}>
+            在位時間: {emperor.first_regnal_year} - {emperor.final_regnal_year}
+          </p>
         )}
+      </div>
 
-        {emperor && (
-          <Card.Section
-            inheritPadding
-            withBorder
-            pt="md"
-            pb="xl"
-            my="md"
-            mb="xl"
-            style={{
-              borderTop: '2px solid black',
-              padding: '16px',
-            }}
-          >
-            <Group justify="flex-start" pl="md" pr="md">
-              <Avatar src={avatarSrc} alt={`${emperor.name}`} size="lg" />
-              {(emperor.title || emperor.name) && (
-                <Text size="xl">
-                  {emperor.title} {emperor.name}
-                </Text>
-              )}
-            </Group>
-            {emperor.first_regnal_year && emperor.final_regnal_year && (
-              <Text pl="md" pr="md">
-                在位時間: {emperor.first_regnal_year} - {emperor.final_regnal_year}
-              </Text>
-            )}
-          </Card.Section>
-        )}
-      </Card>
-      <Box className={styles['quarter-circle']} style={{ backgroundColor }}>
-        <Text className={styles['quarter-circle-text']} style={{ color: textColor }}>
-          {emperor.dynasty_name}
-        </Text>
-      </Box>
-    </Box>
+      <div
+        className={classes.dynasty}
+        data-long={emperor.dynasty_name.length > 3 || undefined}
+        style={{ backgroundColor, color }}
+      >
+        {emperor.dynasty_name}
+      </div>
+    </article>
   );
 };
 

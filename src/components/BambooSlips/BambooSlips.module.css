@@ -1,0 +1,83 @@
+.book {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 3px;
+  justify-content: safe center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 4px 20px;
+  margin: 44px auto 64px;
+  overflow-x: auto;
+  filter: drop-shadow(0 7px 7px rgba(40, 24, 6, 0.45));
+}
+
+.slip {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 52px;
+  height: 292px;
+  padding-top: 52px;
+  color: #22170c;
+  text-decoration: none;
+
+  /* A rounded slip with the knots of the bamboo, and the two cords that hold the book together */
+  background:
+    linear-gradient(#3a2413, #6d4a2a 45%, #2c1a0c) 0 34px / 100% 6px no-repeat,
+    linear-gradient(#3a2413, #6d4a2a 45%, #2c1a0c) 0 246px / 100% 6px no-repeat,
+    linear-gradient(transparent 49.6%, rgba(66, 40, 14, 0.35) 50%, transparent 51.4%),
+    linear-gradient(
+      to right,
+      rgba(58, 34, 10, 0.62),
+      transparent 22%,
+      rgba(255, 236, 188, 0.2) 48%,
+      transparent 72%,
+      rgba(58, 34, 10, 0.55)
+    ),
+    repeating-linear-gradient(to right, rgba(70, 42, 14, 0.12) 0 1px, transparent 1px 5px) #b48d50;
+  border-radius: 2px;
+}
+
+.slip:nth-child(3n) {
+  background-color: #a88148;
+}
+
+.slip:nth-child(5n + 2) {
+  background-color: #bf9a5e;
+}
+
+.slip:nth-child(4n + 1) {
+  margin-top: 4px;
+}
+
+.slip:hover,
+.slip:focus-visible {
+  z-index: 1;
+  color: #7d1a0e;
+  background-color: #d8b777;
+}
+
+.name {
+  font-family: var(--font-clerical);
+  font-size: 34px;
+  line-height: 1.1;
+  writing-mode: vertical-rl;
+}
+
+.emperor {
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  writing-mode: vertical-rl;
+}
+
+@media (max-width: 600px) {
+  .book {
+    justify-content: flex-start;
+    margin-top: 28px;
+  }
+}

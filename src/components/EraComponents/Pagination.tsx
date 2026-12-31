@@ -21,13 +21,7 @@ const Pagination: React.FC<PaginationProps> = ({
   return (
     <nav aria-label="Era page navigation">
       <Group align="center" style={{ justifyContent: 'space-between' }}>
-        <MantinePagination
-          value={currentPage}
-          onChange={paginate}
-          total={totalPages}
-          color="blue"
-          withEdges
-        />
+        <MantinePagination value={currentPage} onChange={paginate} total={totalPages} withEdges />
 
         <Select
           value={itemsPerPage.toString()}

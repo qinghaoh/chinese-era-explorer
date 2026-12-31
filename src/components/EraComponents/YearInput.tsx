@@ -13,7 +13,6 @@ const YearInput: React.FC<YearInputProps> = ({ form, yearField, eraField, label 
   <Group justify="center" mt="md" wrap="nowrap">
     <Button
       variant="light"
-      color="#702b3e"
       onClick={() => {
         form.setFieldValue(eraField, form.values[eraField] === '公元' ? '公元前' : '公元');
         form.clearErrors();

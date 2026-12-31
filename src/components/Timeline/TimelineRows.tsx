@@ -6,7 +6,7 @@ import {
   overlaps,
   packLanes,
 } from '../../utils/timelineUtils';
-import { getTimelineColor } from '../../utils/colorUtils';
+import { getElementColor } from '../../utils/colorUtils';
 import classes from './Timeline.module.css';
 
 const OTHER_LANE_HEIGHT = 24;
@@ -28,7 +28,7 @@ interface EraBlockProps {
 
 // The chart handles the clicks, because it also needs the clicked year
 const EraBlock: React.FC<EraBlockProps> = ({ item, label, isSelected, style, children }) => {
-  const [backgroundColor, color] = getTimelineColor(item.era.element);
+  const [backgroundColor, color] = getElementColor(item.era.element);
   return (
     <button
       type="button"

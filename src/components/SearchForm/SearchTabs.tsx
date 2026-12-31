@@ -50,41 +50,31 @@ const SearchTabs: React.FC<SearchTabsProps> = ({
       classNames={classes}
     >
       <Tabs.List justify="center">
-        <Tabs.Tab value="name" py="md">
-          按年號搜索
-        </Tabs.Tab>
-        <Tabs.Tab value="years" py="md">
-          按年份範圍搜索
-        </Tabs.Tab>
-        <Tabs.Tab value="emperor" py="md">
-          按朝代/君主搜索
-        </Tabs.Tab>
-        <Tabs.Tab value="timeline" py="md">
-          時間軸
-        </Tabs.Tab>
+        <Tabs.Tab value="name">按年號搜索</Tabs.Tab>
+        <Tabs.Tab value="years">按年份範圍搜索</Tabs.Tab>
+        <Tabs.Tab value="emperor">按朝代/君主搜索</Tabs.Tab>
+        <Tabs.Tab value="timeline">時間軸</Tabs.Tab>
       </Tabs.List>
 
-      <Tabs.Panel value="name" py="md">
+      <Tabs.Panel value="name" className={classes.form}>
         <ChineseEraSearchForm
           search={search}
           onSubmit={(name) => onSearch({ type: 'name', name })}
         />
       </Tabs.Panel>
-      <Tabs.Panel value="years" py="md">
+      <Tabs.Panel value="years" className={classes.form}>
         <DateRangeSearchForm
           search={search}
           onSubmit={(startYear, endYear) => onSearch({ type: 'years', startYear, endYear })}
         />
       </Tabs.Panel>
-      <Tabs.Panel value="emperor" py="md">
+      <Tabs.Panel value="emperor" className={classes.form}>
         <EmperorSearchForm
           search={search}
           onSubmit={(dynasty, emperor) => onSearch({ type: 'emperor', dynasty, emperor })}
         />
       </Tabs.Panel>
-      <Tabs.Panel value="timeline" py="md">
-        {timeline}
-      </Tabs.Panel>
+      <Tabs.Panel value="timeline">{timeline}</Tabs.Panel>
     </Tabs>
   );
 };

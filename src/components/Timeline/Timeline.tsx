@@ -20,7 +20,7 @@ import {
   zoomRange,
 } from '../../utils/timelineUtils';
 import { formatCommonYear, formatYearOfEra, toOrdinal } from '../../utils/yearUtils';
-import { getTimelineColor, timelineColors } from '../../utils/colorUtils';
+import { getElementColor, elementColors } from '../../utils/colorUtils';
 import ChineseEraCard from '../EraComponents/ChineseEraCard';
 import TimelineChart from './TimelineChart';
 import TimelineOverview from './TimelineOverview';
@@ -234,16 +234,16 @@ const Timeline: React.FC<TimelineProps> = ({ eras, emperors, view, onViewChange 
             德運：
             {(['火', '土', '木', '金', '水'] as const).map((element) => (
               <span key={element}>
-                <i style={{ backgroundColor: timelineColors[element][0] }} />
+                <i style={{ backgroundColor: elementColors[element][0] }} />
                 {element}
               </span>
             ))}
             <span>
-              <i style={{ backgroundColor: getTimelineColor(null)[0] }} />
+              <i style={{ backgroundColor: getElementColor(null)[0] }} />
               無記載
             </span>
             <span>
-              <i data-open style={{ backgroundColor: getTimelineColor(null)[0] }} />
+              <i data-open style={{ backgroundColor: getElementColor(null)[0] }} />
               結束年份不詳
             </span>
           </div>
@@ -265,7 +265,7 @@ const Timeline: React.FC<TimelineProps> = ({ eras, emperors, view, onViewChange 
               <ChineseEraCard era={selected.era} emperor={selected.emperor} year={year} />
             )}
           </div>
-          <Paper p="md" radius="md">
+          <Paper p="md" bg="var(--paper-light)" withBorder>
             <Title order={2} size="h4" mb="xs" aria-live="polite">
               {formatCommonYear(year)}：{erasInUse.length} 個年號
             </Title>
@@ -277,7 +277,7 @@ const Timeline: React.FC<TimelineProps> = ({ eras, emperors, view, onViewChange 
                     aria-pressed={item === selected}
                     onClick={() => setClicked(item)}
                   >
-                    <i style={{ backgroundColor: getTimelineColor(item.era.element)[0] }} />
+                    <i style={{ backgroundColor: getElementColor(item.era.element)[0] }} />
                     <span>{formatEraName(item, year)}</span>
                     <span>
                       {item.emperor.dynasty_id === '其他'

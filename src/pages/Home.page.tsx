@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Container, Grid, Group, Text, Title } from '@mantine/core';
+import { Container, Grid, Text } from '@mantine/core';
+import Hero from '../components/Hero/Hero';
+import BambooSlips from '../components/BambooSlips/BambooSlips';
 import { ChineseEra, Emperor, Search, TimelineView } from '../types';
 import {
   parseSearch,
@@ -111,13 +113,8 @@ export function HomePage() {
 
   return (
     <>
-      <Container size="xl" mt={40}>
-        <Group justify="center" mb="lg">
-          <Title py="xl" my="xl">
-            中國年號查詢
-          </Title>
-        </Group>
-
+      <Hero />
+      <Container component="main" size="xl" my={36}>
         <Suspense fallback={<div>搜索界面加載中...</div>}>
           {isDataLoaded ? (
             <SearchTabs
@@ -143,12 +140,16 @@ export function HomePage() {
         </Suspense>
 
         {eraResults?.length === 0 && (
-          <Text ta="center" role="status">
+          <Text ta="center" size="xl" my={48} role="status">
             沒有找到符合條件的年號
           </Text>
         )}
 
-        {!timelineView && (
+        {isDataLoaded && !search && !timelineView && (
+          <BambooSlips eras={erasData} emperorsById={emperorsById} />
+        )}
+
+        {currentEraResults.length > 0 && (
           <>
             <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} my="xl">
               {currentEraResults.map(({ era, year }) => {

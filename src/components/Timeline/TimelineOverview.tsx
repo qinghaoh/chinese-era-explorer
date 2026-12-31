@@ -6,7 +6,7 @@ import {
   clampRange,
   packLanes,
 } from '../../utils/timelineUtils';
-import { getTimelineColor } from '../../utils/colorUtils';
+import { getElementColor } from '../../utils/colorUtils';
 import classes from './Timeline.module.css';
 
 const LANE_HEIGHT = 5;
@@ -40,7 +40,7 @@ const TimelineOverview: React.FC<TimelineOverviewProps> = ({ dynasties, range, o
               width: `${toPercent(end) - toPercent(start)}%`,
               top: 4 + lanes[index] * LANE_HEIGHT,
               // White would not be visible without a border
-              backgroundColor: element === '金' ? '#adb5bd' : getTimelineColor(element)[0],
+              backgroundColor: element === '金' ? '#a39a86' : getElementColor(element)[0],
             }}
           />
         );

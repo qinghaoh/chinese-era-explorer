@@ -23,8 +23,8 @@
   position: relative;
   margin-bottom: 12px;
   overflow: hidden;
-  background: #fff;
-  border-radius: 8px;
+  background: var(--paper-light);
+  border-radius: 2px;
   cursor: pointer;
   touch-action: none;
   user-select: none;
@@ -34,7 +34,7 @@
   position: absolute;
   bottom: 2px;
   font-size: 13px;
-  color: var(--mantine-color-gray-7);
+  color: var(--ink-soft);
   transform: translateX(-50%);
 }
 
@@ -50,8 +50,8 @@
   top: 0;
   bottom: 0;
   min-width: 8px;
-  background: rgba(28, 126, 214, 0.12);
-  border: 2px solid var(--mantine-color-blue-7);
+  background: rgba(31, 86, 115, 0.16);
+  border: 2px solid var(--azurite);
   border-radius: 4px;
 }
 
@@ -73,8 +73,9 @@
 
   position: relative;
   padding-bottom: 8px;
-  background: #fff;
-  border-radius: 8px;
+  background: var(--paper-light);
+  border: 1px solid var(--mantine-color-gray-4);
+  border-radius: 2px;
   user-select: none;
 }
 
@@ -84,9 +85,9 @@
   z-index: 4;
   height: 38px;
   margin-left: var(--label-width);
-  background: #fff;
+  background: var(--paper-light);
   border-bottom: 1px solid var(--mantine-color-gray-3);
-  border-radius: 0 8px 0 0;
+  border-radius: 0 2px 0 0;
 }
 
 .axis > span {
@@ -94,7 +95,7 @@
   top: 9px;
   font-size: 13px;
   line-height: 20px;
-  color: var(--mantine-color-gray-7);
+  color: var(--ink-soft);
   white-space: nowrap;
   transform: translateX(-50%);
 }
@@ -106,13 +107,13 @@
   font-size: 14px;
   font-weight: 600;
   line-height: 26px;
-  color: #fff;
-  background: #1f1f1f;
+  color: var(--paper-light);
+  background: var(--ink);
   border-radius: 5px;
 }
 
 .axis > .axisHover {
-  background: var(--mantine-color-gray-7);
+  background: var(--ink-soft);
 }
 
 .body {
@@ -167,6 +168,7 @@
 
 .era {
   position: absolute;
+  font-weight: 500;
   padding: 0;
   overflow: hidden;
   font-family: inherit;
@@ -185,7 +187,7 @@
 
 .era[data-selected] {
   z-index: 2;
-  outline: 3px solid var(--mantine-color-blue-7);
+  outline: 3px solid var(--azurite);
   outline-offset: -1px;
 }
 
@@ -193,7 +195,7 @@
 .list button:focus-visible,
 .summary:focus-visible {
   z-index: 3;
-  outline: 3px solid var(--mantine-color-orange-6);
+  outline: 3px solid var(--azurite);
   outline-offset: -1px;
 }
 
@@ -217,7 +219,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  border-left: 2px solid #1f1f1f;
+  border-left: 2px solid var(--ink);
 }
 
 .hoverLine {
@@ -231,9 +233,9 @@
   padding: 7px 11px;
   font-size: 14px;
   line-height: 1.4;
-  color: #fff;
+  color: var(--paper-light);
   pointer-events: none;
-  background: #1f1f1f;
+  background: var(--ink);
   border-radius: 6px;
 }
 
@@ -248,7 +250,7 @@
   align-items: center;
   margin-top: 12px;
   font-size: 14px;
-  color: var(--mantine-color-gray-7);
+  color: var(--ink-soft);
 }
 
 .legend i,
@@ -301,12 +303,12 @@
 
 .list button[aria-pressed='true'] {
   font-weight: 700;
-  background: var(--mantine-color-blue-0);
+  background: #ecd9b0;
 }
 
 .list button > span:last-child {
   font-size: 14px;
-  color: var(--mantine-color-gray-7);
+  color: var(--ink-soft);
 }
 
 @media (max-width: 960px) {
@@ -335,12 +337,12 @@
     padding: 8px 14px;
     margin-top: 10px;
     font: inherit;
-    color: #fff;
+    color: var(--paper-light);
     text-align: left;
     cursor: pointer;
-    background: #1f1f1f;
+    background: var(--ink);
     border: 0;
-    border-radius: 8px;
+    border-radius: 2px;
   }
 }
 

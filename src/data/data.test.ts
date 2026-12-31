@@ -3,6 +3,8 @@ import dynasties from './dynasties.json';
 import emperors from './emperors.json';
 import eras from './eras.json';
 import { extractYearFromChineseDateString } from '../utils/dateUtils';
+import inscription from '../components/Hero/inscription.json';
+import { FAMOUS_ERAS } from '../components/BambooSlips/BambooSlips';
 import fontChars from '../../scripts/fonts/Chinese_characters.txt?raw';
 
 describe('generated data', () => {
@@ -59,12 +61,18 @@ describe('generated data', () => {
     expect(avatars.filter((id) => !ids.has(id))).toEqual([]);
   });
 
-  it('has every dynasty name character in the font', () => {
+  it('has the characters of every dynasty and era in the font', () => {
     // If this fails, run scripts/optimize_assets.py
-    const missing = emperors
-      .flatMap((emperor) => [...emperor.dynasty_name])
-      .filter((char) => !fontChars.includes(char));
+    const names = [...emperors.map((e) => e.dynasty_name), ...eras.map((era) => era.name)];
+    const missing = names.flatMap((name) => [...name]).filter((char) => !fontChars.includes(char));
     expect(missing).toEqual([]);
+  });
+
+  it('has the eras of the header and the bamboo slips', () => {
+    const names = new Set(eras.map((era) => era.name));
+    expect(inscription.filter((name) => !names.has(name))).toEqual([]);
+    const ids = new Set(eras.map((era) => `${era.name} ${era.emperor_id}`));
+    expect(FAMOUS_ERAS.filter((era) => !ids.has(era.join(' ')))).toEqual([]);
   });
 
   it('uses the displayed names as dynasty ids', () => {

@@ -36,16 +36,19 @@ const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ search, onS
   };
 
   return (
-    <Box maw={200} mx="auto" my="md">
+    <Box maw={460} mx="auto" my="md">
       <form onSubmit={form.onSubmit(handleSubmit)}>
-        <TextInput
-          size="md"
-          label="年號"
-          placeholder="例如：永樂三年"
-          {...form.getInputProps('chinesesEraName')}
-        />
-        <Group justify="flex-end" my="md">
-          <SearchButton type="submit" />
+        {/* The label and the error are above the input, so that the button stays next to it */}
+        <Group align="flex-end" gap="sm" wrap="nowrap">
+          <TextInput
+            flex={1}
+            size="lg"
+            label="年號"
+            placeholder="例如：永樂三年"
+            inputWrapperOrder={['label', 'error', 'input']}
+            {...form.getInputProps('chinesesEraName')}
+          />
+          <SearchButton type="submit" size="lg" />
         </Group>
       </form>
     </Box>
