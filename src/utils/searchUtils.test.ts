@@ -1,5 +1,6 @@
 import { Converter } from 'opencc-js';
 import { describe, it, expect } from 'vitest';
+import emperorsData from '../data/emperors.json';
 import erasData from '../data/eras.json';
 import { ChineseEra, Emperor } from '../types';
 import { findErasByEmperor, findErasByName, findErasByYears } from './searchUtils';
@@ -99,5 +100,20 @@ describe('findErasByEmperor', () => {
 
   it('filters by emperor', () => {
     expect(names(findErasByEmperor(eras, emperors, '0', '唐-李治'))).toEqual(['永徽']);
+  });
+
+  it.each([
+    ['明-朱祁鎮', ['正統', '天順']],
+    ['明-朱祁鎮-2', ['正統', '天順']],
+    ['唐-李顯', ['嗣聖', '景龍']],
+    ['清-溥儀', ['宣統', '宣統']],
+    // Different people without a title
+    ['其他-李珍', ['正德']],
+    ['其他-李珍-2', ['天順']],
+  ])('finds the eras of every reign of %s', (id, expected) => {
+    const { dynasty_id } = emperorsData.find((emperor) => emperor.id === id)!;
+    expect(names(findErasByEmperor(allEras, emperorsData, String(dynasty_id), id))).toEqual(
+      expected
+    );
   });
 });

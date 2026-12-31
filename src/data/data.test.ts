@@ -35,6 +35,14 @@ describe('generated data', () => {
     ).toEqual([]);
   });
 
+  it('lists every emperor of a dynasty with a distinct label', () => {
+    const repeated = dynasties.flatMap((dynasty) => {
+      const labels = dynasty.emperors.map(([, label]) => label).filter((label) => label !== '？');
+      return labels.filter((label, index) => labels.indexOf(label) !== index);
+    });
+    expect(repeated).toEqual([]);
+  });
+
   it('has an emperor for every avatar', () => {
     const ids = new Set(emperors.map((emperor) => emperor.id));
     const avatars = Object.keys(import.meta.glob('../assets/avatars/*.webp')).map((path) =>

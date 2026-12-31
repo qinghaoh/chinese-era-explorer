@@ -41,6 +41,17 @@ describe('HomePage', () => {
     expect(screen.getByText('請輸入年號')).toBeInTheDocument();
   }, 20000);
 
+  it('finds the eras of every reign of an emperor', async () => {
+    await userEvent.click(screen.getByRole('tab', { name: '按朝代/君主搜索' }));
+    await userEvent.click(screen.getByRole('textbox', { name: '朝代' }));
+    await userEvent.click(await screen.findByRole('option', { name: '明' }, WAIT));
+    await userEvent.click(screen.getByRole('textbox', { name: '君主' }));
+    await userEvent.click(await screen.findByRole('option', { name: '明英宗 朱祁鎮' }, WAIT));
+    await submit();
+    expect(await screen.findByRole('heading', { name: '正統' }, WAIT)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '天順' }, WAIT)).toBeInTheDocument();
+  }, 20000);
+
   it('returns to the first page on a new search', async () => {
     // Without a dynasty, all eras are listed
     await userEvent.click(screen.getByRole('tab', { name: '按朝代/君主搜索' }));

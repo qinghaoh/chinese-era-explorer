@@ -471,7 +471,24 @@ def handle_other_dynasties(
     move_emperor_to_dynasty("袁世凱", "中華帝國")
     move_emperor_to_dynasty("察都·若巴", "大清", "清（察都·若巴）")
     move_emperor_to_dynasty("馬士偉", "新明國")
-    move_emperor_to_dynasty("溥儀", "滿洲國")
+    if emperor["name"] == "溥儀" and row_data["name"] == "宣統":
+        # 張勳復辟: 溥儀 was restored as the emperor of 清 from 1917-07-01 to 1917-07-12
+        qing = next(d for d in dynasties if d["name"] == "清")
+        emperor.update(
+            {
+                "dynasty_id": qing["id"],
+                "dynasty_name": qing["name"],
+                "title": "清宣統帝",
+                "first_regnal_year": "1917年7月",
+                "final_regnal_year": "1917年7月",
+            }
+        )
+        qing["emperors"].append([emperor["id"], f"{emperor['title']} 溥儀"])
+        emperors.append(emperor)
+        emperor_id += 1
+        is_matched = True
+    else:
+        move_emperor_to_dynasty("溥儀", "滿洲國")
 
     # This line MUST BE before the invokes of add_emperor_from_remark()
     data_copy.append(row_data)
@@ -796,6 +813,38 @@ def assign_stable_emperor_ids(
         dynasty["emperors"] = [[ids[id], label] for id, label in dynasty["emperors"]]
 
 
+def make_emperor_labels_unique(
+    emperors: list[dict], eras: list[dict], dynasties: list[dict]
+):
+    """
+    Makes sure that every ruler of a dynasty is listed once, with a distinct label.
+
+    - Repeated title and name: the same ruler returned to the throne, e.g. 明英宗 朱祁鎮.
+      Only the first reign is listed. The search finds the eras of all the reigns.
+    - Repeated name without a title: different people, e.g. 李珍. The era is added.
+    """
+    emperors_by_id = {emperor["id"]: emperor for emperor in emperors}
+    first_eras = {}
+    for era in eras:
+        first_eras.setdefault(era["emperor_id"], era["name"])
+
+    for dynasty in dynasties:
+        # An emperor can be listed several times, once for each era
+        labels = dict(dynasty["emperors"])
+        all_labels = list(labels.values())
+        listed = []
+        seen = set()
+        for id, label in labels.items():
+            if all_labels.count(label) > 1 and label != "？":
+                if not emperors_by_id[id].get("title"):
+                    label = f"{label}（{first_eras[id]}）"
+                elif label in seen:
+                    continue
+            seen.add(label)
+            listed.append([id, label])
+        dynasty["emperors"] = listed
+
+
 # Ensure all directory paths are correctly set up
 def setup_directories():
     base_dir = Path(__file__).resolve().parent
@@ -861,6 +910,7 @@ def main():
         e["emperor_id"] = emperor_id
 
     assign_stable_emperor_ids(emperors, eras, dynasties)
+    make_emperor_labels_unique(emperors, eras, dynasties)
 
     files_to_save = {
         output_dir / "emperors.json": emperors,
