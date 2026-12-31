@@ -1,4 +1,4 @@
-import { Search } from '../types';
+import { Search, TimelineView } from '../types';
 
 /** Reads a search from the query string of the page. Returns null if there is no valid search. */
 export function parseSearch(params: URLSearchParams): Search | null {
@@ -36,3 +36,27 @@ export function toSearchParams(search: Search): Record<string, string> {
         : { dynasty: search.dynasty };
   }
 }
+
+/**
+ * Reads the years of the timeline, e.g. timeline=300..440&year=400. The years are optional.
+ * Returns null if the page does not show the timeline.
+ */
+export function parseTimeline(params: URLSearchParams): Partial<TimelineView> | null {
+  const range = params.get('timeline');
+  if (range === null) {
+    return null;
+  }
+  const isYear = (year: number) => Number.isInteger(year) && year !== 0;
+  const match = range.match(/^(-?\d{1,4})\.\.(-?\d{1,4})$/);
+  const [startYear, endYear] = match ? [Number(match[1]), Number(match[2])] : [0, 0];
+  const year = Number(params.get('year'));
+  return {
+    ...(isYear(startYear) && isYear(endYear) && startYear <= endYear && { startYear, endYear }),
+    ...(isYear(year) && { year }),
+  };
+}
+
+export const toTimelineParams = ({ startYear, endYear, year }: TimelineView) => ({
+  timeline: `${startYear}..${endYear}`,
+  year: String(year),
+});

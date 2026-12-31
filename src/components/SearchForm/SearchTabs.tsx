@@ -10,22 +10,42 @@ interface SearchTabsProps {
   /** The current search, which is displayed in the forms */
   search: Search | null;
   onSearch: (search: Search) => void;
+  /** The timeline, if the page shows it instead of a search */
+  timeline: React.ReactNode;
+  /** Called when the tab of the timeline is opened or closed */
+  onTimelineToggle: (isOpen: boolean) => void;
 }
 
-const SearchTabs: React.FC<SearchTabsProps> = ({ search, onSearch }) => {
-  const [activeTab, setActiveTab] = useState<string | null>(search?.type ?? 'name');
+const SearchTabs: React.FC<SearchTabsProps> = ({
+  search,
+  onSearch,
+  timeline,
+  onTimelineToggle,
+}) => {
+  // The tab of the last search form. It stays the same when the timeline is closed.
+  const [formTab, setFormTab] = useState<string | null>(search?.type ?? 'name');
+  const activeTab = timeline ? 'timeline' : formTab;
 
   useEffect(() => {
     if (search) {
-      setActiveTab(search.type);
+      setFormTab(search.type);
     }
   }, [search]);
+
+  const handleTabChange = (tab: string | null) => {
+    if (tab !== 'timeline') {
+      setFormTab(tab);
+    }
+    if ((tab === 'timeline') !== (activeTab === 'timeline')) {
+      onTimelineToggle(tab === 'timeline');
+    }
+  };
 
   return (
     <Tabs
       variant="unstyled"
       value={activeTab}
-      onChange={setActiveTab}
+      onChange={handleTabChange}
       orientation="horizontal"
       classNames={classes}
     >
@@ -38,6 +58,9 @@ const SearchTabs: React.FC<SearchTabsProps> = ({ search, onSearch }) => {
         </Tabs.Tab>
         <Tabs.Tab value="emperor" py="md">
           按朝代/君主搜索
+        </Tabs.Tab>
+        <Tabs.Tab value="timeline" py="md">
+          時間軸
         </Tabs.Tab>
       </Tabs.List>
 
@@ -58,6 +81,9 @@ const SearchTabs: React.FC<SearchTabsProps> = ({ search, onSearch }) => {
           search={search}
           onSubmit={(dynasty, emperor) => onSearch({ type: 'emperor', dynasty, emperor })}
         />
+      </Tabs.Panel>
+      <Tabs.Panel value="timeline" py="md">
+        {timeline}
       </Tabs.Panel>
     </Tabs>
   );

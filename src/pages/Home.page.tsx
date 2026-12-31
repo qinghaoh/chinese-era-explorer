@@ -1,12 +1,18 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Container, Grid, Group, Text, Title } from '@mantine/core';
-import { ChineseEra, Emperor, Search } from '../types';
-import { parseSearch, toSearchParams } from '../utils/searchParams';
+import { ChineseEra, Emperor, Search, TimelineView } from '../types';
+import {
+  parseSearch,
+  parseTimeline,
+  toSearchParams,
+  toTimelineParams,
+} from '../utils/searchParams';
 import { findEras } from '../utils/searchUtils';
 
 const SearchTabs = lazy(() => import('../components/SearchForm/SearchTabs'));
 const ChineseEraCard = lazy(() => import('../components/EraComponents/ChineseEraCard'));
+const Timeline = lazy(() => import('../components/Timeline/Timeline'));
 const Pagination = lazy(() => import('../components/EraComponents/Pagination'));
 
 export function HomePage() {
@@ -48,7 +54,11 @@ export function HomePage() {
   // The search is stored in the address of the page, so that it can be shared and the
   // back button returns to the previous search.
   const [searchParams, setSearchParams] = useSearchParams();
-  const search = useMemo(() => parseSearch(searchParams), [searchParams]);
+  const timelineView = useMemo(() => parseTimeline(searchParams), [searchParams]);
+  const search = useMemo(
+    () => (timelineView ? null : parseSearch(searchParams)),
+    [timelineView, searchParams]
+  );
 
   // null without a search
   const eraResults = useMemo(
@@ -64,6 +74,22 @@ export function HomePage() {
     const newParams = new URLSearchParams(toSearchParams(newSearch));
     // Repeating a search should not add another step to the browser history
     setSearchParams(newParams, { replace: newParams.toString() === searchParams.toString() });
+  };
+
+  // Opening the timeline again returns to the same years
+  const lastTimelineView = useRef<TimelineView | null>(null);
+  const handleTimelineToggle = (isOpen: boolean) => {
+    const lastView = lastTimelineView.current;
+    if (isOpen) {
+      setSearchParams(lastView ? toTimelineParams(lastView) : { timeline: '' });
+    } else {
+      setSearchParams({});
+    }
+  };
+  // Moving the timeline should not add steps to the browser history
+  const handleTimelineViewChange = (view: TimelineView) => {
+    lastTimelineView.current = view;
+    setSearchParams(toTimelineParams(view), { replace: true });
   };
 
   const handleItemsPerPageChange = (value: number) => {
@@ -94,7 +120,23 @@ export function HomePage() {
 
         <Suspense fallback={<div>搜索界面加載中...</div>}>
           {isDataLoaded ? (
-            <SearchTabs search={search} onSearch={handleSearch} />
+            <SearchTabs
+              search={search}
+              onSearch={handleSearch}
+              onTimelineToggle={handleTimelineToggle}
+              timeline={
+                timelineView && (
+                  <Suspense fallback={<div>時間軸加載中...</div>}>
+                    <Timeline
+                      eras={erasData}
+                      emperors={emperorsData}
+                      view={timelineView}
+                      onViewChange={handleTimelineViewChange}
+                    />
+                  </Suspense>
+                )
+              }
+            />
           ) : (
             <div>搜索界面加載中...</div>
           )}
@@ -106,30 +148,34 @@ export function HomePage() {
           </Text>
         )}
 
-        <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} my="xl">
-          {currentEraResults.map(({ era, year }) => {
-            const emperor = emperorsById.get(era.emperor_id);
-            return (
-              emperor && (
-                <Grid.Col span={{ base: 12, md: 6, lg: 4 }} key={era.id}>
-                  <Suspense fallback={<div>搜索結果加載中...</div>}>
-                    <ChineseEraCard era={era} emperor={emperor} year={year} />
-                  </Suspense>
-                </Grid.Col>
-              )
-            );
-          })}
-        </Grid>
+        {!timelineView && (
+          <>
+            <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} my="xl">
+              {currentEraResults.map(({ era, year }) => {
+                const emperor = emperorsById.get(era.emperor_id);
+                return (
+                  emperor && (
+                    <Grid.Col span={{ base: 12, md: 6, lg: 4 }} key={era.id}>
+                      <Suspense fallback={<div>搜索結果加載中...</div>}>
+                        <ChineseEraCard era={era} emperor={emperor} year={year} />
+                      </Suspense>
+                    </Grid.Col>
+                  )
+                );
+              })}
+            </Grid>
 
-        <Suspense fallback={<div>頁碼加載中...</div>}>
-          <Pagination
-            itemsPerPage={itemsPerPage}
-            totalItems={eraResults?.length ?? 0}
-            paginate={paginate}
-            currentPage={currentPage}
-            setItemsPerPage={handleItemsPerPageChange}
-          />
-        </Suspense>
+            <Suspense fallback={<div>頁碼加載中...</div>}>
+              <Pagination
+                itemsPerPage={itemsPerPage}
+                totalItems={eraResults?.length ?? 0}
+                paginate={paginate}
+                currentPage={currentPage}
+                setItemsPerPage={handleItemsPerPageChange}
+              />
+            </Suspense>
+          </>
+        )}
       </Container>
     </>
   );
