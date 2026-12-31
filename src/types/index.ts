@@ -6,12 +6,13 @@ export interface ChineseEra {
   start: string;
   end: string;
   remark?: string | null;
-  emperor_id: number;
+  emperor_id: string;
   element?: string | null;
 }
 
 export interface Emperor {
-  id: number;
+  /** Dynasty and name, e.g. 明-朱元璋. Also the name of the avatar file. */
+  id: string;
   dynasty_id: number;
   dynasty_name: string;
   title?: string;
@@ -23,7 +24,7 @@ export interface Emperor {
 export interface Dynasty {
   id: number;
   name: string;
-  emperors: [number, string][];
+  emperors: [string, string][];
   group: string;
   display_name?: string;
 }

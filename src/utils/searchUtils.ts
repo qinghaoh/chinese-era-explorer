@@ -40,7 +40,7 @@ export function findErasByEmperor(
 
   return emperors
     .filter((emperor) =>
-      emperorId ? String(emperor.id) === emperorId : String(emperor.dynasty_id) === dynastyId
+      emperorId ? emperor.id === emperorId : String(emperor.dynasty_id) === dynastyId
     )
     .flatMap((emperor) => eras.filter((era) => era.emperor_id === emperor.id));
 }

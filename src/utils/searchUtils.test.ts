@@ -6,7 +6,13 @@ import { findErasByEmperor, findErasByName, findErasByYears } from './searchUtil
 
 const allEras: ChineseEra[] = erasData;
 
-const makeEra = (id: number, name: string, start: string, end: string, emperor_id = 0) => ({
+const makeEra = (
+  id: number,
+  name: string,
+  start: string,
+  end: string,
+  emperor_id = '唐-李世民'
+) => ({
   id,
   name,
   start,
@@ -73,14 +79,14 @@ describe('findErasByYears', () => {
 
 describe('findErasByEmperor', () => {
   const emperors: Emperor[] = [
-    { id: 0, dynasty_id: 0, dynasty_name: '唐', name: '李世民' },
-    { id: 1, dynasty_id: 0, dynasty_name: '唐', name: '李治' },
-    { id: 2, dynasty_id: 1, dynasty_name: '清', name: '玄燁' },
+    { id: '唐-李世民', dynasty_id: 0, dynasty_name: '唐', name: '李世民' },
+    { id: '唐-李治', dynasty_id: 0, dynasty_name: '唐', name: '李治' },
+    { id: '清-玄燁', dynasty_id: 1, dynasty_name: '清', name: '玄燁' },
   ];
   const eras = [
-    makeEra(0, '貞觀', '627年', '649年', 0),
-    makeEra(1, '永徽', '650年', '655年', 1),
-    makeEra(2, '康熙', '1662年', '1722年', 2),
+    makeEra(0, '貞觀', '627年', '649年', '唐-李世民'),
+    makeEra(1, '永徽', '650年', '655年', '唐-李治'),
+    makeEra(2, '康熙', '1662年', '1722年', '清-玄燁'),
   ];
 
   it('returns all eras without a dynasty', () => {
@@ -92,6 +98,6 @@ describe('findErasByEmperor', () => {
   });
 
   it('filters by emperor', () => {
-    expect(names(findErasByEmperor(eras, emperors, '0', '1'))).toEqual(['永徽']);
+    expect(names(findErasByEmperor(eras, emperors, '0', '唐-李治'))).toEqual(['永徽']);
   });
 });

@@ -769,6 +769,33 @@ def process_era_file(csv_file: Path, attributes: tuple, dynasties: list[dict]):
     return eras, emperors
 
 
+def assign_stable_emperor_ids(
+    emperors: list[dict], eras: list[dict], dynasties: list[dict]
+):
+    """
+    Replaces the emperor numbers used while processing with stable ids.
+
+    The numbers depend on the position of the emperor, so they change when another
+    emperor is added. The stable id is made of the dynasty and the name, e.g. 明-朱元璋.
+    If it is not unique, e.g. for a second reign, the later ones end with -2, -3, etc.
+    The avatar files are named after these ids.
+    """
+    counts = {}
+    ids = {}
+    for emperor in emperors:
+        key = f"{emperor['dynasty_name']}-{emperor['name']}"
+        counts[key] = counts.get(key, 0) + 1
+        stable_id = key if counts[key] == 1 else f"{key}-{counts[key]}"
+        ids[emperor["id"]] = stable_id
+        emperor["id"] = stable_id
+
+    for era in eras:
+        era["emperor_id"] = ids[era["emperor_id"]]
+
+    for dynasty in dynasties:
+        dynasty["emperors"] = [[ids[id], label] for id, label in dynasty["emperors"]]
+
+
 # Ensure all directory paths are correctly set up
 def setup_directories():
     base_dir = Path(__file__).resolve().parent
@@ -832,6 +859,8 @@ def main():
 
     for e in eras_with_unknown_emperor:
         e["emperor_id"] = emperor_id
+
+    assign_stable_emperor_ids(emperors, eras, dynasties)
 
     files_to_save = {
         output_dir / "emperors.json": emperors,

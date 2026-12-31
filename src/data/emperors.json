@@ -1,6 +1,6 @@
 [
     {
-        "id": 0,
+        "id": "西漢-劉徹",
         "dynasty_id": 0,
         "dynasty_name": "西漢",
         "title": "漢武帝",
@@ -9,7 +9,7 @@
         "final_regnal_year": "前87年"
     },
     {
-        "id": 1,
+        "id": "西漢-劉弗陵",
         "dynasty_id": 0,
         "dynasty_name": "西漢",
         "title": "漢昭帝",
@@ -18,7 +18,7 @@
         "final_regnal_year": "前74年"
     },
     {
-        "id": 2,
+        "id": "西漢-劉詢",
         "dynasty_id": 0,
         "dynasty_name": "西漢",
         "title": "漢宣帝",
@@ -27,7 +27,7 @@
         "final_regnal_year": "前49年"
     },
     {
-        "id": 3,
+        "id": "西漢-劉奭",
         "dynasty_id": 0,
         "dynasty_name": "西漢",
         "title": "漢元帝",
@@ -36,7 +36,7 @@
         "final_regnal_year": "前33年"
     },
     {
-        "id": 4,
+        "id": "西漢-劉驁",
         "dynasty_id": 0,
         "dynasty_name": "西漢",
         "title": "漢成帝",
@@ -45,7 +45,7 @@
         "final_regnal_year": "前7年"
     },
     {
-        "id": 5,
+        "id": "西漢-劉欣",
         "dynasty_id": 0,
         "dynasty_name": "西漢",
         "title": "漢哀帝",
@@ -54,7 +54,7 @@
         "final_regnal_year": "前1年"
     },
     {
-        "id": 6,
+        "id": "西漢-劉衎",
         "dynasty_id": 0,
         "dynasty_name": "西漢",
         "title": "漢平帝",
@@ -63,7 +63,7 @@
         "final_regnal_year": "5年"
     },
     {
-        "id": 7,
+        "id": "西漢-劉嬰",
         "dynasty_id": 0,
         "dynasty_name": "西漢",
         "title": "漢孺子",
@@ -72,7 +72,7 @@
         "final_regnal_year": "8年"
     },
     {
-        "id": 8,
+        "id": "新-王莽",
         "dynasty_id": 1,
         "dynasty_name": "新",
         "name": "王莽",
@@ -80,7 +80,7 @@
         "final_regnal_year": "23年"
     },
     {
-        "id": 9,
+        "id": "更始-劉玄",
         "dynasty_id": 2,
         "dynasty_name": "更始",
         "title": "更始帝",
@@ -89,25 +89,25 @@
         "final_regnal_year": "25年"
     },
     {
-        "id": 10,
+        "id": "其他-隗囂",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "隗囂"
     },
     {
-        "id": 11,
+        "id": "成家-公孫述",
         "dynasty_id": 3,
         "dynasty_name": "成家",
         "name": "公孫述"
     },
     {
-        "id": 12,
+        "id": "漢-劉盆子",
         "dynasty_id": 4,
         "dynasty_name": "漢",
         "name": "劉盆子"
     },
     {
-        "id": 13,
+        "id": "東漢-劉秀",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢光武帝",
@@ -116,7 +116,7 @@
         "final_regnal_year": "57年"
     },
     {
-        "id": 14,
+        "id": "東漢-劉莊",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢明帝",
@@ -125,7 +125,7 @@
         "final_regnal_year": "75年"
     },
     {
-        "id": 15,
+        "id": "東漢-劉炟",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢章帝",
@@ -134,7 +134,7 @@
         "final_regnal_year": "88年"
     },
     {
-        "id": 16,
+        "id": "東漢-劉肇",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢和帝",
@@ -143,7 +143,7 @@
         "final_regnal_year": "105年"
     },
     {
-        "id": 17,
+        "id": "東漢-劉隆",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢殤帝",
@@ -152,7 +152,7 @@
         "final_regnal_year": "106年"
     },
     {
-        "id": 18,
+        "id": "東漢-劉祜",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢安帝",
@@ -161,7 +161,7 @@
         "final_regnal_year": "125年"
     },
     {
-        "id": 19,
+        "id": "東漢-劉保",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢順帝",
@@ -170,7 +170,7 @@
         "final_regnal_year": "144年"
     },
     {
-        "id": 20,
+        "id": "東漢-劉炳",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢沖帝",
@@ -179,7 +179,7 @@
         "final_regnal_year": "145年"
     },
     {
-        "id": 21,
+        "id": "東漢-劉纘",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢質帝",
@@ -188,7 +188,7 @@
         "final_regnal_year": "146年"
     },
     {
-        "id": 22,
+        "id": "東漢-劉志",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢桓帝",
@@ -197,7 +197,7 @@
         "final_regnal_year": "167年"
     },
     {
-        "id": 23,
+        "id": "東漢-劉宏",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢靈帝",
@@ -206,7 +206,7 @@
         "final_regnal_year": "189年"
     },
     {
-        "id": 24,
+        "id": "東漢-劉辯",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢少帝",
@@ -215,7 +215,7 @@
         "final_regnal_year": "189年"
     },
     {
-        "id": 25,
+        "id": "東漢-劉協",
         "dynasty_id": 5,
         "dynasty_name": "東漢",
         "title": "漢獻帝",
@@ -224,31 +224,31 @@
         "final_regnal_year": "220年"
     },
     {
-        "id": 26,
+        "id": "其他-竇融",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "竇融"
     },
     {
-        "id": 27,
+        "id": "其他-馬勉",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "馬勉"
     },
     {
-        "id": 28,
+        "id": "其他-張曼成",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張曼成"
     },
     {
-        "id": 29,
+        "id": "其他-宋建",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "宋建"
     },
     {
-        "id": 30,
+        "id": "曹魏-曹丕",
         "dynasty_id": 6,
         "dynasty_name": "曹魏",
         "title": "魏文帝",
@@ -257,7 +257,7 @@
         "final_regnal_year": "226年"
     },
     {
-        "id": 31,
+        "id": "曹魏-曹叡",
         "dynasty_id": 6,
         "dynasty_name": "曹魏",
         "title": "魏明帝",
@@ -266,7 +266,7 @@
         "final_regnal_year": "239年"
     },
     {
-        "id": 32,
+        "id": "曹魏-曹芳",
         "dynasty_id": 6,
         "dynasty_name": "曹魏",
         "title": "魏齊王",
@@ -275,7 +275,7 @@
         "final_regnal_year": "254年"
     },
     {
-        "id": 33,
+        "id": "曹魏-曹髦",
         "dynasty_id": 6,
         "dynasty_name": "曹魏",
         "title": "魏高貴鄉公",
@@ -284,7 +284,7 @@
         "final_regnal_year": "260年"
     },
     {
-        "id": 34,
+        "id": "曹魏-曹奐",
         "dynasty_id": 6,
         "dynasty_name": "曹魏",
         "title": "魏元帝",
@@ -293,13 +293,13 @@
         "final_regnal_year": "265年"
     },
     {
-        "id": 35,
+        "id": "燕-公孫淵",
         "dynasty_id": 7,
         "dynasty_name": "燕",
         "name": "公孫淵"
     },
     {
-        "id": 36,
+        "id": "蜀漢-劉備",
         "dynasty_id": 8,
         "dynasty_name": "蜀漢",
         "title": "漢昭烈帝",
@@ -308,7 +308,7 @@
         "final_regnal_year": "223年"
     },
     {
-        "id": 37,
+        "id": "蜀漢-劉禪",
         "dynasty_id": 8,
         "dynasty_name": "蜀漢",
         "title": "漢後主",
@@ -317,7 +317,7 @@
         "final_regnal_year": "263年"
     },
     {
-        "id": 38,
+        "id": "孫吳-孫權",
         "dynasty_id": 9,
         "dynasty_name": "孫吳",
         "title": "吳大帝",
@@ -326,7 +326,7 @@
         "final_regnal_year": "252年"
     },
     {
-        "id": 39,
+        "id": "孫吳-孫亮",
         "dynasty_id": 9,
         "dynasty_name": "孫吳",
         "title": "吳會稽王",
@@ -335,7 +335,7 @@
         "final_regnal_year": "258年"
     },
     {
-        "id": 40,
+        "id": "孫吳-孫休",
         "dynasty_id": 9,
         "dynasty_name": "孫吳",
         "title": "吳景帝",
@@ -344,7 +344,7 @@
         "final_regnal_year": "264年"
     },
     {
-        "id": 41,
+        "id": "孫吳-孫皓",
         "dynasty_id": 9,
         "dynasty_name": "孫吳",
         "title": "吳末帝",
@@ -353,7 +353,7 @@
         "final_regnal_year": "280年"
     },
     {
-        "id": 42,
+        "id": "西晉-司馬炎",
         "dynasty_id": 10,
         "dynasty_name": "西晉",
         "title": "晉武帝",
@@ -362,7 +362,7 @@
         "final_regnal_year": "290年"
     },
     {
-        "id": 43,
+        "id": "西晉-司馬衷",
         "dynasty_id": 10,
         "dynasty_name": "西晉",
         "title": "晉惠帝",
@@ -371,7 +371,7 @@
         "final_regnal_year": "306年"
     },
     {
-        "id": 44,
+        "id": "西晉-司馬熾",
         "dynasty_id": 10,
         "dynasty_name": "西晉",
         "title": "晉懷帝",
@@ -380,7 +380,7 @@
         "final_regnal_year": "313年"
     },
     {
-        "id": 45,
+        "id": "西晉-司馬鄴",
         "dynasty_id": 10,
         "dynasty_name": "西晉",
         "title": "晉愍帝",
@@ -389,25 +389,25 @@
         "final_regnal_year": "316年"
     },
     {
-        "id": 46,
+        "id": "其他-趙廞",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "趙廞"
     },
     {
-        "id": 47,
+        "id": "晉-司馬倫",
         "dynasty_id": 11,
         "dynasty_name": "晉",
         "name": "司馬倫"
     },
     {
-        "id": 48,
+        "id": "漢-劉尼、張昌",
         "dynasty_id": 12,
         "dynasty_name": "漢",
         "name": "劉尼、張昌"
     },
     {
-        "id": 49,
+        "id": "東晉-司馬睿",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉元帝",
@@ -416,7 +416,7 @@
         "final_regnal_year": "322年"
     },
     {
-        "id": 50,
+        "id": "東晉-司馬紹",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉明帝",
@@ -425,7 +425,7 @@
         "final_regnal_year": "325年"
     },
     {
-        "id": 51,
+        "id": "東晉-司馬衍",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉成帝",
@@ -434,7 +434,7 @@
         "final_regnal_year": "342年"
     },
     {
-        "id": 52,
+        "id": "東晉-司馬岳",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉康帝",
@@ -443,7 +443,7 @@
         "final_regnal_year": "344年"
     },
     {
-        "id": 53,
+        "id": "東晉-司馬聃",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉穆帝",
@@ -452,7 +452,7 @@
         "final_regnal_year": "361年"
     },
     {
-        "id": 54,
+        "id": "東晉-司馬丕",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉哀帝",
@@ -461,7 +461,7 @@
         "final_regnal_year": "365年"
     },
     {
-        "id": 55,
+        "id": "東晉-司馬奕",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉廢帝",
@@ -470,7 +470,7 @@
         "final_regnal_year": "371年"
     },
     {
-        "id": 56,
+        "id": "東晉-司馬昱",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉簡文帝",
@@ -479,7 +479,7 @@
         "final_regnal_year": "372年"
     },
     {
-        "id": 57,
+        "id": "東晉-司馬曜",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉孝武帝",
@@ -488,7 +488,7 @@
         "final_regnal_year": "396年"
     },
     {
-        "id": 58,
+        "id": "東晉-司馬德宗",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉安帝",
@@ -497,7 +497,7 @@
         "final_regnal_year": "418年"
     },
     {
-        "id": 59,
+        "id": "東晉-司馬德文",
         "dynasty_id": 13,
         "dynasty_name": "東晉",
         "title": "晉恭帝",
@@ -506,31 +506,31 @@
         "final_regnal_year": "420年"
     },
     {
-        "id": 60,
+        "id": "晉-司馬保",
         "dynasty_id": 14,
         "dynasty_name": "晉",
         "name": "司馬保"
     },
     {
-        "id": 61,
+        "id": "其他-李金銀、李弘",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李金銀、李弘"
     },
     {
-        "id": 62,
+        "id": "楚-桓玄",
         "dynasty_id": 15,
         "dynasty_name": "楚",
         "name": "桓玄"
     },
     {
-        "id": 63,
+        "id": "楚-桓謙",
         "dynasty_id": 15,
         "dynasty_name": "楚",
         "name": "桓謙"
     },
     {
-        "id": 64,
+        "id": "漢趙-劉淵",
         "dynasty_id": 16,
         "dynasty_name": "漢趙",
         "title": "漢光文帝",
@@ -539,7 +539,7 @@
         "final_regnal_year": "310年"
     },
     {
-        "id": 65,
+        "id": "漢趙-劉聰",
         "dynasty_id": 16,
         "dynasty_name": "漢趙",
         "title": "漢昭武帝",
@@ -548,7 +548,7 @@
         "final_regnal_year": "318年"
     },
     {
-        "id": 66,
+        "id": "漢趙-劉粲",
         "dynasty_id": 16,
         "dynasty_name": "漢趙",
         "title": "漢隱帝",
@@ -557,7 +557,7 @@
         "final_regnal_year": "318年"
     },
     {
-        "id": 67,
+        "id": "漢趙-劉曜",
         "dynasty_id": 16,
         "dynasty_name": "漢趙",
         "title": "趙秦王",
@@ -566,13 +566,13 @@
         "final_regnal_year": "328年"
     },
     {
-        "id": 68,
+        "id": "大秦-句渠知",
         "dynasty_id": 17,
         "dynasty_name": "大秦",
         "name": "句渠知"
     },
     {
-        "id": 69,
+        "id": "成漢-李特",
         "dynasty_id": 18,
         "dynasty_name": "成漢",
         "name": "李特",
@@ -580,7 +580,7 @@
         "final_regnal_year": "303年"
     },
     {
-        "id": 70,
+        "id": "成漢-李雄",
         "dynasty_id": 18,
         "dynasty_name": "成漢",
         "title": "成武帝",
@@ -589,7 +589,7 @@
         "final_regnal_year": "334年"
     },
     {
-        "id": 71,
+        "id": "成漢-李期",
         "dynasty_id": 18,
         "dynasty_name": "成漢",
         "title": "成幽公",
@@ -598,7 +598,7 @@
         "final_regnal_year": "338年"
     },
     {
-        "id": 72,
+        "id": "成漢-李壽",
         "dynasty_id": 18,
         "dynasty_name": "成漢",
         "title": "漢昭文帝",
@@ -607,7 +607,7 @@
         "final_regnal_year": "343年"
     },
     {
-        "id": 73,
+        "id": "成漢-李勢",
         "dynasty_id": 18,
         "dynasty_name": "成漢",
         "title": "漢歸義侯",
@@ -616,7 +616,7 @@
         "final_regnal_year": "347年"
     },
     {
-        "id": 74,
+        "id": "前涼-張寔",
         "dynasty_id": 19,
         "dynasty_name": "前涼",
         "title": "西平明公",
@@ -625,7 +625,7 @@
         "final_regnal_year": "320年"
     },
     {
-        "id": 75,
+        "id": "前涼-張茂",
         "dynasty_id": 19,
         "dynasty_name": "前涼",
         "title": "西平成公",
@@ -634,7 +634,7 @@
         "final_regnal_year": "324年"
     },
     {
-        "id": 76,
+        "id": "前涼-張駿",
         "dynasty_id": 19,
         "dynasty_name": "前涼",
         "title": "西平文公",
@@ -643,7 +643,7 @@
         "final_regnal_year": "346年"
     },
     {
-        "id": 77,
+        "id": "前涼-張重華",
         "dynasty_id": 19,
         "dynasty_name": "前涼",
         "title": "西平桓公",
@@ -652,7 +652,7 @@
         "final_regnal_year": "353年"
     },
     {
-        "id": 78,
+        "id": "前涼-張祚",
         "dynasty_id": 19,
         "dynasty_name": "前涼",
         "title": "涼威王",
@@ -661,7 +661,7 @@
         "final_regnal_year": "355年"
     },
     {
-        "id": 79,
+        "id": "前涼-張玄靚",
         "dynasty_id": 19,
         "dynasty_name": "前涼",
         "title": "西平沖公",
@@ -670,7 +670,7 @@
         "final_regnal_year": "363年"
     },
     {
-        "id": 80,
+        "id": "前涼-張天錫",
         "dynasty_id": 19,
         "dynasty_name": "前涼",
         "title": "西平悼公",
@@ -679,13 +679,13 @@
         "final_regnal_year": "376年"
     },
     {
-        "id": 81,
+        "id": "涼-張大豫",
         "dynasty_id": 20,
         "dynasty_name": "涼",
         "name": "張大豫"
     },
     {
-        "id": 82,
+        "id": "後趙-石勒",
         "dynasty_id": 21,
         "dynasty_name": "後趙",
         "title": "趙明帝",
@@ -694,7 +694,7 @@
         "final_regnal_year": "333年"
     },
     {
-        "id": 83,
+        "id": "後趙-石弘",
         "dynasty_id": 21,
         "dynasty_name": "後趙",
         "title": "趙海陽王",
@@ -703,7 +703,7 @@
         "final_regnal_year": "334年"
     },
     {
-        "id": 84,
+        "id": "後趙-石虎",
         "dynasty_id": 21,
         "dynasty_name": "後趙",
         "title": "趙武帝",
@@ -712,7 +712,7 @@
         "final_regnal_year": "349年"
     },
     {
-        "id": 85,
+        "id": "後趙-石鑒",
         "dynasty_id": 21,
         "dynasty_name": "後趙",
         "title": "趙義陽王",
@@ -721,7 +721,7 @@
         "final_regnal_year": "350年"
     },
     {
-        "id": 86,
+        "id": "後趙-石祗",
         "dynasty_id": 21,
         "dynasty_name": "後趙",
         "title": "趙新興王",
@@ -730,7 +730,7 @@
         "final_regnal_year": "351年"
     },
     {
-        "id": 87,
+        "id": "冉魏-魏武悼天王冉閔",
         "dynasty_id": 22,
         "dynasty_name": "冉魏",
         "name": "魏武悼天王冉閔",
@@ -738,13 +738,13 @@
         "final_regnal_year": "352年"
     },
     {
-        "id": 88,
+        "id": "其他-侯子光",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "侯子光"
     },
     {
-        "id": 89,
+        "id": "代-拓跋什翼犍",
         "dynasty_id": 23,
         "dynasty_name": "代",
         "name": "拓跋什翼犍",
@@ -752,7 +752,7 @@
         "final_regnal_year": "376年"
     },
     {
-        "id": 90,
+        "id": "前燕-慕容皝",
         "dynasty_id": 24,
         "dynasty_name": "前燕",
         "title": "燕文明帝",
@@ -761,7 +761,7 @@
         "final_regnal_year": "348年"
     },
     {
-        "id": 91,
+        "id": "前燕-慕容儁",
         "dynasty_id": 24,
         "dynasty_name": "前燕",
         "title": "燕景昭帝",
@@ -770,7 +770,7 @@
         "final_regnal_year": "360年"
     },
     {
-        "id": 92,
+        "id": "前燕-慕容暐",
         "dynasty_id": 24,
         "dynasty_name": "前燕",
         "title": "燕幽帝",
@@ -779,7 +779,7 @@
         "final_regnal_year": "370年"
     },
     {
-        "id": 93,
+        "id": "前秦-苻健",
         "dynasty_id": 25,
         "dynasty_name": "前秦",
         "title": "秦景明帝",
@@ -788,7 +788,7 @@
         "final_regnal_year": "355年"
     },
     {
-        "id": 94,
+        "id": "前秦-苻生",
         "dynasty_id": 25,
         "dynasty_name": "前秦",
         "title": "秦厲王",
@@ -797,7 +797,7 @@
         "final_regnal_year": "357年"
     },
     {
-        "id": 95,
+        "id": "前秦-苻堅",
         "dynasty_id": 25,
         "dynasty_name": "前秦",
         "title": "秦宣昭帝",
@@ -806,7 +806,7 @@
         "final_regnal_year": "385年"
     },
     {
-        "id": 96,
+        "id": "前秦-苻丕",
         "dynasty_id": 25,
         "dynasty_name": "前秦",
         "title": "秦哀平帝",
@@ -815,7 +815,7 @@
         "final_regnal_year": "386年"
     },
     {
-        "id": 97,
+        "id": "前秦-苻登",
         "dynasty_id": 25,
         "dynasty_name": "前秦",
         "title": "秦高帝",
@@ -824,7 +824,7 @@
         "final_regnal_year": "394年"
     },
     {
-        "id": 98,
+        "id": "前秦-苻崇",
         "dynasty_id": 25,
         "dynasty_name": "前秦",
         "title": "秦後主",
@@ -833,25 +833,25 @@
         "final_regnal_year": "394年"
     },
     {
-        "id": 99,
+        "id": "秦-張琚",
         "dynasty_id": 26,
         "dynasty_name": "秦",
         "name": "張琚"
     },
     {
-        "id": 100,
+        "id": "蜀-張育",
         "dynasty_id": 27,
         "dynasty_name": "蜀",
         "name": "張育"
     },
     {
-        "id": 101,
+        "id": "秦-竇衝",
         "dynasty_id": 28,
         "dynasty_name": "秦",
         "name": "竇衝"
     },
     {
-        "id": 102,
+        "id": "後秦-姚萇",
         "dynasty_id": 29,
         "dynasty_name": "後秦",
         "title": "秦武昭帝",
@@ -860,7 +860,7 @@
         "final_regnal_year": "394年"
     },
     {
-        "id": 103,
+        "id": "後秦-姚興",
         "dynasty_id": 29,
         "dynasty_name": "後秦",
         "title": "秦文桓帝",
@@ -869,7 +869,7 @@
         "final_regnal_year": "416年"
     },
     {
-        "id": 104,
+        "id": "後秦-姚泓",
         "dynasty_id": 29,
         "dynasty_name": "後秦",
         "title": "秦後主",
@@ -878,7 +878,7 @@
         "final_regnal_year": "417年"
     },
     {
-        "id": 105,
+        "id": "後燕-慕容垂",
         "dynasty_id": 30,
         "dynasty_name": "後燕",
         "title": "燕成武帝",
@@ -887,7 +887,7 @@
         "final_regnal_year": "396年"
     },
     {
-        "id": 106,
+        "id": "後燕-慕容寶",
         "dynasty_id": 30,
         "dynasty_name": "後燕",
         "title": "燕惠愍帝",
@@ -896,7 +896,7 @@
         "final_regnal_year": "398年"
     },
     {
-        "id": 107,
+        "id": "後燕-慕容盛",
         "dynasty_id": 30,
         "dynasty_name": "後燕",
         "title": "燕昭武帝",
@@ -905,7 +905,7 @@
         "final_regnal_year": "401年"
     },
     {
-        "id": 108,
+        "id": "後燕-慕容熙",
         "dynasty_id": 30,
         "dynasty_name": "後燕",
         "title": "燕昭文帝",
@@ -914,43 +914,43 @@
         "final_regnal_year": "407年"
     },
     {
-        "id": 109,
+        "id": "魏-翟遼",
         "dynasty_id": 31,
         "dynasty_name": "魏",
         "name": "翟遼"
     },
     {
-        "id": 110,
+        "id": "魏-翟釗",
         "dynasty_id": 31,
         "dynasty_name": "魏",
         "name": "翟釗"
     },
     {
-        "id": 111,
+        "id": "燕-慕容詳",
         "dynasty_id": 32,
         "dynasty_name": "燕",
         "name": "慕容詳"
     },
     {
-        "id": 112,
+        "id": "燕-慕容麟",
         "dynasty_id": 33,
         "dynasty_name": "燕",
         "name": "慕容麟"
     },
     {
-        "id": 113,
+        "id": "燕-蘭汗",
         "dynasty_id": 34,
         "dynasty_name": "燕",
         "name": "蘭汗"
     },
     {
-        "id": 114,
+        "id": "西燕-慕容泓",
         "dynasty_id": 35,
         "dynasty_name": "西燕",
         "name": "慕容泓"
     },
     {
-        "id": 115,
+        "id": "西燕-慕容沖",
         "dynasty_id": 35,
         "dynasty_name": "西燕",
         "title": "燕威帝",
@@ -959,7 +959,7 @@
         "final_regnal_year": "386年"
     },
     {
-        "id": 116,
+        "id": "西燕-段隨",
         "dynasty_id": 35,
         "dynasty_name": "西燕",
         "name": "段隨",
@@ -967,7 +967,7 @@
         "final_regnal_year": "386年"
     },
     {
-        "id": 117,
+        "id": "西燕-慕容顗",
         "dynasty_id": 35,
         "dynasty_name": "西燕",
         "name": "慕容顗",
@@ -975,7 +975,7 @@
         "final_regnal_year": "386年"
     },
     {
-        "id": 118,
+        "id": "西燕-慕容瑤",
         "dynasty_id": 35,
         "dynasty_name": "西燕",
         "name": "慕容瑤",
@@ -983,7 +983,7 @@
         "final_regnal_year": "386年"
     },
     {
-        "id": 119,
+        "id": "西燕-慕容忠",
         "dynasty_id": 35,
         "dynasty_name": "西燕",
         "name": "慕容忠",
@@ -991,7 +991,7 @@
         "final_regnal_year": "386年"
     },
     {
-        "id": 120,
+        "id": "西燕-慕容永",
         "dynasty_id": 35,
         "dynasty_name": "西燕",
         "name": "慕容永",
@@ -999,7 +999,7 @@
         "final_regnal_year": "394年"
     },
     {
-        "id": 121,
+        "id": "西秦-乞伏國仁",
         "dynasty_id": 36,
         "dynasty_name": "西秦",
         "title": "秦宣烈王",
@@ -1008,7 +1008,7 @@
         "final_regnal_year": "388年"
     },
     {
-        "id": 122,
+        "id": "西秦-乞伏乾歸",
         "dynasty_id": 36,
         "dynasty_name": "西秦",
         "title": "秦武元王",
@@ -1017,7 +1017,7 @@
         "final_regnal_year": "412年"
     },
     {
-        "id": 123,
+        "id": "西秦-乞伏熾磐",
         "dynasty_id": 36,
         "dynasty_name": "西秦",
         "title": "秦文昭王",
@@ -1026,7 +1026,7 @@
         "final_regnal_year": "428年"
     },
     {
-        "id": 124,
+        "id": "西秦-乞伏暮末",
         "dynasty_id": 36,
         "dynasty_name": "西秦",
         "title": "秦後主",
@@ -1035,7 +1035,7 @@
         "final_regnal_year": "431年"
     },
     {
-        "id": 125,
+        "id": "後涼-呂光",
         "dynasty_id": 37,
         "dynasty_name": "後涼",
         "title": "涼懿武帝",
@@ -1044,7 +1044,7 @@
         "final_regnal_year": "399年"
     },
     {
-        "id": 126,
+        "id": "後涼-呂紹",
         "dynasty_id": 37,
         "dynasty_name": "後涼",
         "title": "涼隱王",
@@ -1053,7 +1053,7 @@
         "final_regnal_year": "399年"
     },
     {
-        "id": 127,
+        "id": "後涼-呂纂",
         "dynasty_id": 37,
         "dynasty_name": "後涼",
         "title": "涼靈帝",
@@ -1062,7 +1062,7 @@
         "final_regnal_year": "401年"
     },
     {
-        "id": 128,
+        "id": "後涼-呂隆",
         "dynasty_id": 37,
         "dynasty_name": "後涼",
         "title": "涼後主",
@@ -1071,7 +1071,7 @@
         "final_regnal_year": "403年"
     },
     {
-        "id": 129,
+        "id": "南涼-禿髮烏孤",
         "dynasty_id": 38,
         "dynasty_name": "南涼",
         "title": "武威武王",
@@ -1080,7 +1080,7 @@
         "final_regnal_year": "399年"
     },
     {
-        "id": 130,
+        "id": "南涼-禿髮利鹿孤",
         "dynasty_id": 38,
         "dynasty_name": "南涼",
         "title": "河西康王",
@@ -1089,7 +1089,7 @@
         "final_regnal_year": "402年"
     },
     {
-        "id": 131,
+        "id": "南涼-禿髮傉檀",
         "dynasty_id": 38,
         "dynasty_name": "南涼",
         "title": "涼景王",
@@ -1098,7 +1098,7 @@
         "final_regnal_year": "414年"
     },
     {
-        "id": 132,
+        "id": "南燕-慕容德",
         "dynasty_id": 39,
         "dynasty_name": "南燕",
         "title": "燕獻武帝",
@@ -1107,7 +1107,7 @@
         "final_regnal_year": "405年"
     },
     {
-        "id": 133,
+        "id": "南燕-慕容超",
         "dynasty_id": 39,
         "dynasty_name": "南燕",
         "title": "燕末主",
@@ -1116,13 +1116,13 @@
         "final_regnal_year": "410年"
     },
     {
-        "id": 134,
+        "id": "其他-王始",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王始"
     },
     {
-        "id": 135,
+        "id": "西涼-李暠",
         "dynasty_id": 40,
         "dynasty_name": "西涼",
         "title": "涼武昭王",
@@ -1131,7 +1131,7 @@
         "final_regnal_year": "417年"
     },
     {
-        "id": 136,
+        "id": "西涼-李歆",
         "dynasty_id": 40,
         "dynasty_name": "西涼",
         "title": "涼後主",
@@ -1140,7 +1140,7 @@
         "final_regnal_year": "420年"
     },
     {
-        "id": 137,
+        "id": "西涼-李恂",
         "dynasty_id": 40,
         "dynasty_name": "西涼",
         "title": "涼冠軍侯",
@@ -1149,13 +1149,13 @@
         "final_regnal_year": "421年"
     },
     {
-        "id": 138,
+        "id": "涼-李寶",
         "dynasty_id": 41,
         "dynasty_name": "涼",
         "name": "李寶"
     },
     {
-        "id": 139,
+        "id": "夏-赫連勃勃",
         "dynasty_id": 42,
         "dynasty_name": "夏",
         "title": "夏武烈帝",
@@ -1164,7 +1164,7 @@
         "final_regnal_year": "425年"
     },
     {
-        "id": 140,
+        "id": "夏-赫連昌",
         "dynasty_id": 42,
         "dynasty_name": "夏",
         "title": "夏廢主",
@@ -1173,7 +1173,7 @@
         "final_regnal_year": "428年"
     },
     {
-        "id": 141,
+        "id": "夏-赫連定",
         "dynasty_id": 42,
         "dynasty_name": "夏",
         "title": "夏後主",
@@ -1182,7 +1182,7 @@
         "final_regnal_year": "431年"
     },
     {
-        "id": 142,
+        "id": "北燕-高雲",
         "dynasty_id": 43,
         "dynasty_name": "北燕",
         "title": "燕惠懿帝",
@@ -1191,7 +1191,7 @@
         "final_regnal_year": "409年"
     },
     {
-        "id": 143,
+        "id": "北燕-馮跋",
         "dynasty_id": 43,
         "dynasty_name": "北燕",
         "title": "燕文成帝",
@@ -1200,7 +1200,7 @@
         "final_regnal_year": "430年"
     },
     {
-        "id": 144,
+        "id": "北燕-馮弘",
         "dynasty_id": 43,
         "dynasty_name": "北燕",
         "title": "燕昭成帝",
@@ -1209,7 +1209,7 @@
         "final_regnal_year": "436年"
     },
     {
-        "id": 145,
+        "id": "北涼-段業",
         "dynasty_id": 44,
         "dynasty_name": "北涼",
         "title": "建康公",
@@ -1218,7 +1218,7 @@
         "final_regnal_year": "399年"
     },
     {
-        "id": 146,
+        "id": "北涼-沮渠蒙遜",
         "dynasty_id": 44,
         "dynasty_name": "北涼",
         "title": "涼武宣王",
@@ -1227,7 +1227,7 @@
         "final_regnal_year": "433年"
     },
     {
-        "id": 147,
+        "id": "北涼-沮渠牧犍",
         "dynasty_id": 44,
         "dynasty_name": "北涼",
         "title": "涼哀王",
@@ -1236,13 +1236,13 @@
         "final_regnal_year": "439年"
     },
     {
-        "id": 148,
+        "id": "涼-沮渠無諱",
         "dynasty_id": 45,
         "dynasty_name": "涼",
         "name": "沮渠無諱"
     },
     {
-        "id": 149,
+        "id": "涼-沮渠安周",
         "name": "沮渠安周",
         "dynasty_id": 45,
         "dynasty_name": "涼",
@@ -1250,7 +1250,7 @@
         "final_regnal_year": "460年"
     },
     {
-        "id": 150,
+        "id": "劉宋-劉裕",
         "dynasty_id": 46,
         "dynasty_name": "劉宋",
         "title": "宋武帝",
@@ -1259,7 +1259,7 @@
         "final_regnal_year": "422年"
     },
     {
-        "id": 151,
+        "id": "劉宋-劉義符",
         "dynasty_id": 46,
         "dynasty_name": "劉宋",
         "title": "宋少帝",
@@ -1268,7 +1268,7 @@
         "final_regnal_year": "424年"
     },
     {
-        "id": 152,
+        "id": "劉宋-劉義隆",
         "dynasty_id": 46,
         "dynasty_name": "劉宋",
         "title": "宋文帝",
@@ -1277,7 +1277,7 @@
         "final_regnal_year": "453年"
     },
     {
-        "id": 153,
+        "id": "劉宋-劉駿",
         "dynasty_id": 46,
         "dynasty_name": "劉宋",
         "title": "宋孝武帝",
@@ -1286,7 +1286,7 @@
         "final_regnal_year": "464年"
     },
     {
-        "id": 154,
+        "id": "劉宋-劉子業",
         "dynasty_id": 46,
         "dynasty_name": "劉宋",
         "title": "宋前廢帝",
@@ -1295,7 +1295,7 @@
         "final_regnal_year": "465年"
     },
     {
-        "id": 155,
+        "id": "劉宋-劉彧",
         "dynasty_id": 46,
         "dynasty_name": "劉宋",
         "title": "宋明帝",
@@ -1304,7 +1304,7 @@
         "final_regnal_year": "472年"
     },
     {
-        "id": 156,
+        "id": "劉宋-劉昱",
         "dynasty_id": 46,
         "dynasty_name": "劉宋",
         "title": "宋後廢帝",
@@ -1313,7 +1313,7 @@
         "final_regnal_year": "477年"
     },
     {
-        "id": 157,
+        "id": "劉宋-劉準",
         "dynasty_id": 46,
         "dynasty_name": "劉宋",
         "title": "宋順帝",
@@ -1322,49 +1322,49 @@
         "final_regnal_year": "479年"
     },
     {
-        "id": 158,
+        "id": "蜀-程道養",
         "dynasty_id": 47,
         "dynasty_name": "蜀",
         "name": "程道養"
     },
     {
-        "id": 159,
+        "id": "大秦-楊難當",
         "dynasty_id": 48,
         "dynasty_name": "大秦",
         "name": "楊難當"
     },
     {
-        "id": 160,
+        "id": "其他-劉劭",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉劭"
     },
     {
-        "id": 161,
+        "id": "其他-魯爽",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "魯爽"
     },
     {
-        "id": 162,
+        "id": "楚-劉渾",
         "dynasty_id": 49,
         "dynasty_name": "楚",
         "name": "劉渾"
     },
     {
-        "id": 163,
+        "id": "宋-劉子勛",
         "dynasty_id": 50,
         "dynasty_name": "宋",
         "name": "劉子勛"
     },
     {
-        "id": 164,
+        "id": "其他-？",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "？"
     },
     {
-        "id": 165,
+        "id": "南齊-蕭道成",
         "dynasty_id": 51,
         "dynasty_name": "南齊",
         "title": "齊高帝",
@@ -1373,7 +1373,7 @@
         "final_regnal_year": "482年"
     },
     {
-        "id": 166,
+        "id": "南齊-蕭賾",
         "dynasty_id": 51,
         "dynasty_name": "南齊",
         "title": "齊武帝",
@@ -1382,7 +1382,7 @@
         "final_regnal_year": "493年"
     },
     {
-        "id": 167,
+        "id": "南齊-蕭昭業",
         "dynasty_id": 51,
         "dynasty_name": "南齊",
         "title": "齊鬱林王",
@@ -1391,7 +1391,7 @@
         "final_regnal_year": "494年"
     },
     {
-        "id": 168,
+        "id": "南齊-蕭昭文",
         "dynasty_id": 51,
         "dynasty_name": "南齊",
         "title": "齊海陵王",
@@ -1400,7 +1400,7 @@
         "final_regnal_year": "494年"
     },
     {
-        "id": 169,
+        "id": "南齊-蕭鸞",
         "dynasty_id": 51,
         "dynasty_name": "南齊",
         "title": "齊明帝",
@@ -1409,7 +1409,7 @@
         "final_regnal_year": "498年"
     },
     {
-        "id": 170,
+        "id": "南齊-蕭寶卷",
         "dynasty_id": 51,
         "dynasty_name": "南齊",
         "title": "齊東昏侯",
@@ -1418,7 +1418,7 @@
         "final_regnal_year": "501年"
     },
     {
-        "id": 171,
+        "id": "南齊-蕭寶融",
         "dynasty_id": 51,
         "dynasty_name": "南齊",
         "title": "齊和帝",
@@ -1427,19 +1427,19 @@
         "final_regnal_year": "502年"
     },
     {
-        "id": 172,
+        "id": "吳-唐㝢之",
         "dynasty_id": 52,
         "dynasty_name": "吳",
         "name": "唐㝢之"
     },
     {
-        "id": 173,
+        "id": "其他-雍道晞",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "雍道晞"
     },
     {
-        "id": 174,
+        "id": "南梁-蕭衍",
         "dynasty_id": 53,
         "dynasty_name": "南梁",
         "title": "梁武帝",
@@ -1448,7 +1448,7 @@
         "final_regnal_year": "549年"
     },
     {
-        "id": 175,
+        "id": "南梁-蕭綱",
         "dynasty_id": 53,
         "dynasty_name": "南梁",
         "title": "梁簡文帝",
@@ -1457,7 +1457,7 @@
         "final_regnal_year": "551年"
     },
     {
-        "id": 176,
+        "id": "南梁-蕭棟",
         "dynasty_id": 53,
         "dynasty_name": "南梁",
         "title": "梁豫章王",
@@ -1466,7 +1466,7 @@
         "final_regnal_year": "551年"
     },
     {
-        "id": 177,
+        "id": "南梁-蕭繹",
         "dynasty_id": 53,
         "dynasty_name": "南梁",
         "title": "梁元帝",
@@ -1475,7 +1475,7 @@
         "final_regnal_year": "554年"
     },
     {
-        "id": 178,
+        "id": "南梁-蕭淵明",
         "dynasty_id": 53,
         "dynasty_name": "南梁",
         "title": "梁貞陽侯",
@@ -1484,7 +1484,7 @@
         "final_regnal_year": "555年"
     },
     {
-        "id": 179,
+        "id": "南梁-蕭方智",
         "dynasty_id": 53,
         "dynasty_name": "南梁",
         "title": "梁敬帝",
@@ -1493,49 +1493,49 @@
         "final_regnal_year": "557年"
     },
     {
-        "id": 180,
+        "id": "其他-鮮于琛",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "鮮于琛"
     },
     {
-        "id": 181,
+        "id": "其他-劉敬躬",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉敬躬"
     },
     {
-        "id": 182,
+        "id": "其他-李賁",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李賁"
     },
     {
-        "id": 183,
+        "id": "梁-蕭正德",
         "dynasty_id": 54,
         "dynasty_name": "梁",
         "name": "蕭正德"
     },
     {
-        "id": 184,
+        "id": "漢-侯景",
         "dynasty_id": 55,
         "dynasty_name": "漢",
         "name": "侯景"
     },
     {
-        "id": 185,
+        "id": "梁-蕭紀",
         "dynasty_id": 56,
         "dynasty_name": "梁",
         "name": "蕭紀"
     },
     {
-        "id": 186,
+        "id": "梁-蕭莊",
         "dynasty_id": 57,
         "dynasty_name": "梁",
         "name": "蕭莊"
     },
     {
-        "id": 187,
+        "id": "西梁-蕭詧",
         "dynasty_id": 58,
         "dynasty_name": "西梁",
         "title": "梁宣帝",
@@ -1544,7 +1544,7 @@
         "final_regnal_year": "562年"
     },
     {
-        "id": 188,
+        "id": "西梁-蕭巋",
         "dynasty_id": 58,
         "dynasty_name": "西梁",
         "title": "梁明帝",
@@ -1553,7 +1553,7 @@
         "final_regnal_year": "585年"
     },
     {
-        "id": 189,
+        "id": "西梁-蕭琮",
         "dynasty_id": 58,
         "dynasty_name": "西梁",
         "title": "梁後主",
@@ -1562,7 +1562,7 @@
         "final_regnal_year": "587年"
     },
     {
-        "id": 190,
+        "id": "南陳-陳霸先",
         "dynasty_id": 59,
         "dynasty_name": "南陳",
         "title": "陳武帝",
@@ -1571,7 +1571,7 @@
         "final_regnal_year": "559年"
     },
     {
-        "id": 191,
+        "id": "南陳-陳蒨",
         "dynasty_id": 59,
         "dynasty_name": "南陳",
         "title": "陳文帝",
@@ -1580,7 +1580,7 @@
         "final_regnal_year": "566年"
     },
     {
-        "id": 192,
+        "id": "南陳-陳伯宗",
         "dynasty_id": 59,
         "dynasty_name": "南陳",
         "title": "陳廢帝",
@@ -1589,7 +1589,7 @@
         "final_regnal_year": "568年"
     },
     {
-        "id": 193,
+        "id": "南陳-陳頊",
         "dynasty_id": 59,
         "dynasty_name": "南陳",
         "title": "陳宣帝",
@@ -1598,7 +1598,7 @@
         "final_regnal_year": "582年"
     },
     {
-        "id": 194,
+        "id": "南陳-陳叔寶",
         "dynasty_id": 59,
         "dynasty_name": "南陳",
         "title": "陳後主",
@@ -1607,7 +1607,7 @@
         "final_regnal_year": "589年"
     },
     {
-        "id": 195,
+        "id": "北魏-拓跋珪",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏道武帝",
@@ -1616,7 +1616,7 @@
         "final_regnal_year": "409年"
     },
     {
-        "id": 196,
+        "id": "北魏-拓跋嗣",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏明元帝",
@@ -1625,7 +1625,7 @@
         "final_regnal_year": "423年"
     },
     {
-        "id": 197,
+        "id": "北魏-拓跋燾",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏太武帝",
@@ -1634,7 +1634,7 @@
         "final_regnal_year": " 452年"
     },
     {
-        "id": 198,
+        "id": "北魏-拓跋余",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏南安王",
@@ -1643,7 +1643,7 @@
         "final_regnal_year": "452年"
     },
     {
-        "id": 199,
+        "id": "北魏-拓跋濬",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏文成帝",
@@ -1652,7 +1652,7 @@
         "final_regnal_year": "465年"
     },
     {
-        "id": 200,
+        "id": "北魏-拓跋弘",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏獻文帝",
@@ -1661,7 +1661,7 @@
         "final_regnal_year": "471年"
     },
     {
-        "id": 201,
+        "id": "北魏-元宏",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏孝文帝",
@@ -1670,7 +1670,7 @@
         "final_regnal_year": "499年"
     },
     {
-        "id": 202,
+        "id": "北魏-元恪",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏宣武帝",
@@ -1679,7 +1679,7 @@
         "final_regnal_year": "515年"
     },
     {
-        "id": 203,
+        "id": "北魏-元詡",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏孝明帝",
@@ -1688,7 +1688,7 @@
         "final_regnal_year": "528年"
     },
     {
-        "id": 204,
+        "id": "北魏-元子攸",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏孝莊帝",
@@ -1697,7 +1697,7 @@
         "final_regnal_year": "530年"
     },
     {
-        "id": 205,
+        "id": "北魏-元曄",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏長廣王",
@@ -1706,7 +1706,7 @@
         "final_regnal_year": "531年"
     },
     {
-        "id": 206,
+        "id": "北魏-元恭",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏節閔帝",
@@ -1715,7 +1715,7 @@
         "final_regnal_year": "531年"
     },
     {
-        "id": 207,
+        "id": "北魏-元朗",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏安定王",
@@ -1724,7 +1724,7 @@
         "final_regnal_year": "532年"
     },
     {
-        "id": 208,
+        "id": "北魏-元脩",
         "dynasty_id": 60,
         "dynasty_name": "北魏",
         "title": "魏孝武帝",
@@ -1733,133 +1733,133 @@
         "final_regnal_year": "534年"
     },
     {
-        "id": 209,
+        "id": "其他-白亞栗斯、劉虎",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "白亞栗斯、劉虎"
     },
     {
-        "id": 210,
+        "id": "其他-司馬小君",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "司馬小君"
     },
     {
-        "id": 211,
+        "id": "其他-樊素安",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "樊素安"
     },
     {
-        "id": 212,
+        "id": "其他-呂苟兒、王法智",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "呂苟兒、王法智"
     },
     {
-        "id": 213,
+        "id": "其他-陳瞻",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "陳瞻"
     },
     {
-        "id": 214,
+        "id": "魏-元愉",
         "dynasty_id": 61,
         "dynasty_name": "魏",
         "name": "元愉"
     },
     {
-        "id": 215,
+        "id": "其他-法慶",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "法慶"
     },
     {
-        "id": 216,
+        "id": "其他-破六韓拔陵、杜洛周",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "破六韓拔陵、杜洛周"
     },
     {
-        "id": 217,
+        "id": "秦-莫折念生",
         "dynasty_id": 62,
         "dynasty_name": "秦",
         "name": "莫折念生"
     },
     {
-        "id": 218,
+        "id": "其他-元法僧",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "元法僧"
     },
     {
-        "id": 219,
+        "id": "其他-劉蠡升",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉蠡升"
     },
     {
-        "id": 220,
+        "id": "其他-鮮于脩禮",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "鮮于脩禮"
     },
     {
-        "id": 221,
+        "id": "其他-陳雙熾",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "陳雙熾"
     },
     {
-        "id": 222,
+        "id": "齊-葛榮",
         "dynasty_id": 63,
         "dynasty_name": "齊",
         "name": "葛榮"
     },
     {
-        "id": 223,
+        "id": "其他-劉獲、鄭辯",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉獲、鄭辯"
     },
     {
-        "id": 224,
+        "id": "齊-蕭寶夤",
         "dynasty_id": 64,
         "dynasty_name": "齊",
         "name": "蕭寶夤"
     },
     {
-        "id": 225,
+        "id": "漢-邢杲",
         "dynasty_id": 65,
         "dynasty_name": "漢",
         "name": "邢杲"
     },
     {
-        "id": 226,
+        "id": "大趙-万俟醜奴",
         "dynasty_id": 66,
         "dynasty_name": "大趙",
         "name": "万俟醜奴"
     },
     {
-        "id": 227,
+        "id": "其他-劉擧",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉擧"
     },
     {
-        "id": 228,
+        "id": "魏-元顥",
         "dynasty_id": 67,
         "dynasty_name": "魏",
         "name": "元顥"
     },
     {
-        "id": 229,
+        "id": "魏-元悅",
         "dynasty_id": 68,
         "dynasty_name": "魏",
         "name": "元悅"
     },
     {
-        "id": 230,
+        "id": "東魏-元善見",
         "dynasty_id": 69,
         "dynasty_name": "東魏",
         "title": "魏孝靜帝",
@@ -1868,19 +1868,19 @@
         "final_regnal_year": "550年"
     },
     {
-        "id": 231,
+        "id": "其他-王迢觸、曹貳龍",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王迢觸、曹貳龍"
     },
     {
-        "id": 232,
+        "id": "其他-高歡",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "高歡"
     },
     {
-        "id": 233,
+        "id": "西魏-元寶炬",
         "dynasty_id": 70,
         "dynasty_name": "西魏",
         "title": "魏文帝",
@@ -1889,7 +1889,7 @@
         "final_regnal_year": "551年"
     },
     {
-        "id": 234,
+        "id": "西魏-元欽",
         "dynasty_id": 70,
         "dynasty_name": "西魏",
         "title": "魏廢帝",
@@ -1898,7 +1898,7 @@
         "final_regnal_year": "554年"
     },
     {
-        "id": 235,
+        "id": "北齊-高洋",
         "dynasty_id": 71,
         "dynasty_name": "北齊",
         "title": "齊文宣帝",
@@ -1907,7 +1907,7 @@
         "final_regnal_year": "559年"
     },
     {
-        "id": 236,
+        "id": "北齊-高殷",
         "dynasty_id": 71,
         "dynasty_name": "北齊",
         "title": "齊廢帝",
@@ -1916,7 +1916,7 @@
         "final_regnal_year": "560年"
     },
     {
-        "id": 237,
+        "id": "北齊-高演",
         "dynasty_id": 71,
         "dynasty_name": "北齊",
         "title": "齊孝昭帝",
@@ -1925,7 +1925,7 @@
         "final_regnal_year": "561年"
     },
     {
-        "id": 238,
+        "id": "北齊-高湛",
         "dynasty_id": 71,
         "dynasty_name": "北齊",
         "title": "齊武成帝",
@@ -1934,7 +1934,7 @@
         "final_regnal_year": "565年"
     },
     {
-        "id": 239,
+        "id": "北齊-高緯",
         "dynasty_id": 71,
         "dynasty_name": "北齊",
         "title": "齊後主",
@@ -1943,7 +1943,7 @@
         "final_regnal_year": "577年"
     },
     {
-        "id": 240,
+        "id": "北齊-高延宗",
         "dynasty_id": 71,
         "dynasty_name": "北齊",
         "title": "齊安德王",
@@ -1952,7 +1952,7 @@
         "final_regnal_year": "576年"
     },
     {
-        "id": 241,
+        "id": "北齊-高恆",
         "dynasty_id": 71,
         "dynasty_name": "北齊",
         "title": "齊幼主",
@@ -1961,19 +1961,19 @@
         "final_regnal_year": "577年"
     },
     {
-        "id": 242,
+        "id": "齊-高紹義",
         "dynasty_id": 72,
         "dynasty_name": "齊",
         "name": "高紹義"
     },
     {
-        "id": 243,
+        "id": "其他-？-2",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "？"
     },
     {
-        "id": 244,
+        "id": "北周-宇文毓",
         "dynasty_id": 73,
         "dynasty_name": "北周",
         "title": "周明帝",
@@ -1982,7 +1982,7 @@
         "final_regnal_year": "560年"
     },
     {
-        "id": 245,
+        "id": "北周-宇文邕",
         "dynasty_id": 73,
         "dynasty_name": "北周",
         "title": "周武帝",
@@ -1991,7 +1991,7 @@
         "final_regnal_year": "578年"
     },
     {
-        "id": 246,
+        "id": "北周-宇文贇",
         "dynasty_id": 73,
         "dynasty_name": "北周",
         "title": "周宣帝",
@@ -2000,7 +2000,7 @@
         "final_regnal_year": "579年"
     },
     {
-        "id": 247,
+        "id": "北周-宇文闡",
         "dynasty_id": 73,
         "dynasty_name": "北周",
         "title": "周靜帝",
@@ -2009,19 +2009,19 @@
         "final_regnal_year": "581年"
     },
     {
-        "id": 248,
+        "id": "其他-劉沒鐸",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉沒鐸"
     },
     {
-        "id": 249,
+        "id": "其他-？-3",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "？"
     },
     {
-        "id": 250,
+        "id": "高句麗-高安",
         "dynasty_id": 74,
         "dynasty_name": "高句麗",
         "title": "好太王",
@@ -2030,7 +2030,7 @@
         "final_regnal_year": "412年"
     },
     {
-        "id": 251,
+        "id": "高句麗-高璉",
         "dynasty_id": 74,
         "dynasty_name": "高句麗",
         "title": "長壽王",
@@ -2039,7 +2039,7 @@
         "final_regnal_year": "491年"
     },
     {
-        "id": 252,
+        "id": "高句麗-高延",
         "dynasty_id": 74,
         "dynasty_name": "高句麗",
         "title": "安原王",
@@ -2048,7 +2048,7 @@
         "final_regnal_year": "548年"
     },
     {
-        "id": 253,
+        "id": "高句麗-高陽",
         "dynasty_id": 74,
         "dynasty_name": "高句麗",
         "title": "平原王",
@@ -2057,7 +2057,7 @@
         "final_regnal_year": "590年"
     },
     {
-        "id": 254,
+        "id": "柔然-予成",
         "dynasty_id": 75,
         "dynasty_name": "柔然",
         "title": "受羅部真可汗",
@@ -2066,7 +2066,7 @@
         "final_regnal_year": "485年"
     },
     {
-        "id": 255,
+        "id": "柔然-豆崙",
         "dynasty_id": 75,
         "dynasty_name": "柔然",
         "title": "伏古敦可汗",
@@ -2075,7 +2075,7 @@
         "final_regnal_year": "492年"
     },
     {
-        "id": 256,
+        "id": "柔然-那蓋",
         "dynasty_id": 75,
         "dynasty_name": "柔然",
         "title": "候其伏代庫者可汗",
@@ -2084,7 +2084,7 @@
         "final_regnal_year": "506年"
     },
     {
-        "id": 257,
+        "id": "柔然-伏圖",
         "dynasty_id": 75,
         "dynasty_name": "柔然",
         "title": "佗汗可汗",
@@ -2093,7 +2093,7 @@
         "final_regnal_year": "508年"
     },
     {
-        "id": 258,
+        "id": "柔然-醜奴",
         "dynasty_id": 75,
         "dynasty_name": "柔然",
         "title": "豆羅伏跋豆伐可汗",
@@ -2102,7 +2102,7 @@
         "final_regnal_year": "520年"
     },
     {
-        "id": 259,
+        "id": "高昌-闞伯周",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "闞伯周",
@@ -2110,7 +2110,7 @@
         "final_regnal_year": "約477年"
     },
     {
-        "id": 260,
+        "id": "高昌-闞義成",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "闞義成",
@@ -2118,7 +2118,7 @@
         "final_regnal_year": "478年"
     },
     {
-        "id": 261,
+        "id": "高昌-闞首歸",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "闞首歸",
@@ -2126,7 +2126,7 @@
         "final_regnal_year": "488年"
     },
     {
-        "id": 262,
+        "id": "高昌-張孟明",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "張孟明",
@@ -2134,7 +2134,7 @@
         "final_regnal_year": "496年"
     },
     {
-        "id": 263,
+        "id": "高昌-馬儒",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "馬儒",
@@ -2142,7 +2142,7 @@
         "final_regnal_year": "501年"
     },
     {
-        "id": 264,
+        "id": "高昌-麴嘉",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴嘉",
@@ -2150,7 +2150,7 @@
         "final_regnal_year": "525年"
     },
     {
-        "id": 265,
+        "id": "高昌-麴光",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴光",
@@ -2158,7 +2158,7 @@
         "final_regnal_year": "530年"
     },
     {
-        "id": 266,
+        "id": "高昌-麴堅",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴堅",
@@ -2166,7 +2166,7 @@
         "final_regnal_year": "548年"
     },
     {
-        "id": 267,
+        "id": "高昌-麴玄喜",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴玄喜",
@@ -2174,7 +2174,7 @@
         "final_regnal_year": "550年"
     },
     {
-        "id": 268,
+        "id": "高昌-麴□",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴□",
@@ -2182,7 +2182,7 @@
         "final_regnal_year": "555年"
     },
     {
-        "id": 269,
+        "id": "高昌-麴寶茂",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴寶茂",
@@ -2190,7 +2190,7 @@
         "final_regnal_year": "560年"
     },
     {
-        "id": 270,
+        "id": "高昌-麴乾固",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴乾固",
@@ -2198,7 +2198,7 @@
         "final_regnal_year": "601年"
     },
     {
-        "id": 271,
+        "id": "高昌-麴伯雅",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴伯雅",
@@ -2206,7 +2206,7 @@
         "final_regnal_year": "623年"
     },
     {
-        "id": 272,
+        "id": "高昌-麴文泰",
         "dynasty_id": 76,
         "dynasty_name": "高昌",
         "name": "麴文泰",
@@ -2214,7 +2214,7 @@
         "final_regnal_year": "640年"
     },
     {
-        "id": 273,
+        "id": "隋-楊堅",
         "dynasty_id": 77,
         "dynasty_name": "隋",
         "title": "隋文帝",
@@ -2223,7 +2223,7 @@
         "final_regnal_year": "604年"
     },
     {
-        "id": 274,
+        "id": "隋-楊廣",
         "dynasty_id": 77,
         "dynasty_name": "隋",
         "title": "隋煬帝",
@@ -2232,7 +2232,7 @@
         "final_regnal_year": "618年"
     },
     {
-        "id": 275,
+        "id": "隋-楊侑",
         "dynasty_id": 77,
         "dynasty_name": "隋",
         "title": "隋恭帝",
@@ -2241,7 +2241,7 @@
         "final_regnal_year": "618年"
     },
     {
-        "id": 276,
+        "id": "隋-楊侗",
         "dynasty_id": 77,
         "dynasty_name": "隋",
         "title": "皇泰主",
@@ -2250,85 +2250,85 @@
         "final_regnal_year": "619年"
     },
     {
-        "id": 277,
+        "id": "其他-向海明",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "向海明"
     },
     {
-        "id": 278,
+        "id": "其他-劉迦論",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉迦論"
     },
     {
-        "id": 279,
+        "id": "其他-操師乞",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "操師乞"
     },
     {
-        "id": 280,
+        "id": "楚-林士弘",
         "dynasty_id": 78,
         "dynasty_name": "楚",
         "name": "林士弘"
     },
     {
-        "id": 281,
+        "id": "夏-竇建德",
         "dynasty_id": 79,
         "dynasty_name": "夏",
         "name": "竇建德"
     },
     {
-        "id": 282,
+        "id": "魏-李密",
         "dynasty_id": 80,
         "dynasty_name": "魏",
         "name": "李密"
     },
     {
-        "id": 283,
+        "id": "漢-劉武周",
         "dynasty_id": 81,
         "dynasty_name": "漢",
         "name": "劉武周"
     },
     {
-        "id": 284,
+        "id": "其他-郭子和",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "郭子和"
     },
     {
-        "id": 285,
+        "id": "秦-薛舉",
         "dynasty_id": 82,
         "dynasty_name": "秦",
         "name": "薛舉"
     },
     {
-        "id": 286,
+        "id": "涼-李軌",
         "dynasty_id": 83,
         "dynasty_name": "涼",
         "name": "李軌"
     },
     {
-        "id": 287,
+        "id": "梁-蕭銑",
         "dynasty_id": 84,
         "dynasty_name": "梁",
         "name": "蕭銑"
     },
     {
-        "id": 288,
+        "id": "其他-曹武徹",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "曹武徹"
     },
     {
-        "id": 289,
+        "id": "梁-梁師都",
         "dynasty_id": 85,
         "dynasty_name": "梁",
         "name": "梁師都"
     },
     {
-        "id": 290,
+        "id": "唐-李淵",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐高祖",
@@ -2337,7 +2337,7 @@
         "final_regnal_year": "626年"
     },
     {
-        "id": 291,
+        "id": "唐-李世民",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐太宗",
@@ -2346,7 +2346,7 @@
         "final_regnal_year": "649年"
     },
     {
-        "id": 292,
+        "id": "唐-李治",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐高宗",
@@ -2355,7 +2355,7 @@
         "final_regnal_year": "683年"
     },
     {
-        "id": 293,
+        "id": "唐-李顯",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐中宗",
@@ -2364,7 +2364,7 @@
         "final_regnal_year": "684年"
     },
     {
-        "id": 294,
+        "id": "唐-李旦",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐睿宗",
@@ -2373,7 +2373,7 @@
         "final_regnal_year": "690年；684年九月後，武后臨朝稱制"
     },
     {
-        "id": 295,
+        "id": "武周-武曌",
         "dynasty_id": 87,
         "dynasty_name": "武周",
         "name": "武曌",
@@ -2381,7 +2381,7 @@
         "final_regnal_year": "705年"
     },
     {
-        "id": 296,
+        "id": "唐-李顯-2",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐中宗",
@@ -2390,7 +2390,7 @@
         "final_regnal_year": "710年"
     },
     {
-        "id": 297,
+        "id": "唐-李重茂",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐殤帝",
@@ -2399,7 +2399,7 @@
         "final_regnal_year": "710年"
     },
     {
-        "id": 298,
+        "id": "唐-李旦-2",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐睿宗",
@@ -2408,7 +2408,7 @@
         "final_regnal_year": "712年"
     },
     {
-        "id": 299,
+        "id": "唐-李隆基",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐玄宗",
@@ -2417,7 +2417,7 @@
         "final_regnal_year": "756年"
     },
     {
-        "id": 300,
+        "id": "唐-李亨",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐肅宗",
@@ -2426,7 +2426,7 @@
         "final_regnal_year": "762年"
     },
     {
-        "id": 301,
+        "id": "唐-李豫",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐代宗",
@@ -2435,7 +2435,7 @@
         "final_regnal_year": "779年"
     },
     {
-        "id": 302,
+        "id": "唐-李适",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐德宗",
@@ -2444,7 +2444,7 @@
         "final_regnal_year": " 805年"
     },
     {
-        "id": 303,
+        "id": "唐-李誦",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐順宗",
@@ -2453,7 +2453,7 @@
         "final_regnal_year": "805年"
     },
     {
-        "id": 304,
+        "id": "唐-李純",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐憲宗",
@@ -2462,7 +2462,7 @@
         "final_regnal_year": "820年"
     },
     {
-        "id": 305,
+        "id": "唐-李恆",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐穆宗",
@@ -2471,7 +2471,7 @@
         "final_regnal_year": "824年"
     },
     {
-        "id": 306,
+        "id": "唐-李湛",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐敬宗",
@@ -2480,7 +2480,7 @@
         "final_regnal_year": "826年"
     },
     {
-        "id": 307,
+        "id": "唐-李昂",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐文宗",
@@ -2489,7 +2489,7 @@
         "final_regnal_year": "840年"
     },
     {
-        "id": 308,
+        "id": "唐-李炎",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐武宗",
@@ -2498,7 +2498,7 @@
         "final_regnal_year": " 846年"
     },
     {
-        "id": 309,
+        "id": "唐-李忱",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐宣宗",
@@ -2507,7 +2507,7 @@
         "final_regnal_year": "859年"
     },
     {
-        "id": 310,
+        "id": "唐-李漼",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐懿宗",
@@ -2516,7 +2516,7 @@
         "final_regnal_year": "873年"
     },
     {
-        "id": 311,
+        "id": "唐-李儇",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐僖宗",
@@ -2525,7 +2525,7 @@
         "final_regnal_year": "888年"
     },
     {
-        "id": 312,
+        "id": "唐-李曄",
         "dynasty_id": 86,
         "dynasty_name": "唐",
         "title": "唐昭宗",
@@ -2534,181 +2534,181 @@
         "final_regnal_year": "904年"
     },
     {
-        "id": 313,
+        "id": "許-宇文化及",
         "dynasty_id": 88,
         "dynasty_name": "許",
         "name": "宇文化及"
     },
     {
-        "id": 314,
+        "id": "楚-朱粲",
         "dynasty_id": 89,
         "dynasty_name": "楚",
         "name": "朱粲"
     },
     {
-        "id": 315,
+        "id": "燕-高開道",
         "dynasty_id": 90,
         "dynasty_name": "燕",
         "name": "高開道"
     },
     {
-        "id": 316,
+        "id": "其他-高曇晟",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "高曇晟"
     },
     {
-        "id": 317,
+        "id": "鄭-王世充",
         "dynasty_id": 91,
         "dynasty_name": "鄭",
         "name": "王世充"
     },
     {
-        "id": 318,
+        "id": "梁-沈法興",
         "dynasty_id": 92,
         "dynasty_name": "梁",
         "name": "沈法興"
     },
     {
-        "id": 319,
+        "id": "吳-李子通",
         "dynasty_id": 93,
         "dynasty_name": "吳",
         "name": "李子通"
     },
     {
-        "id": 320,
+        "id": "其他-劉黑闥",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉黑闥"
     },
     {
-        "id": 321,
+        "id": "宋-輔公祏",
         "dynasty_id": 94,
         "dynasty_name": "宋",
         "name": "輔公祏"
     },
     {
-        "id": 322,
+        "id": "其他-王摩沙",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王摩沙"
     },
     {
-        "id": 323,
+        "id": "唐-李重福",
         "dynasty_id": 95,
         "dynasty_name": "唐",
         "name": "李重福"
     },
     {
-        "id": 324,
+        "id": "大燕-安祿山",
         "dynasty_id": 96,
         "dynasty_name": "大燕",
         "name": "安祿山"
     },
     {
-        "id": 325,
+        "id": "大燕-安慶緒",
         "dynasty_id": 96,
         "dynasty_name": "大燕",
         "name": "安慶緒"
     },
     {
-        "id": 326,
+        "id": "大燕-史思明",
         "dynasty_id": 96,
         "dynasty_name": "大燕",
         "name": "史思明"
     },
     {
-        "id": 327,
+        "id": "大燕-史朝義",
         "dynasty_id": 96,
         "dynasty_name": "大燕",
         "name": "史朝義"
     },
     {
-        "id": 328,
+        "id": "梁-段子璋",
         "dynasty_id": 97,
         "dynasty_name": "梁",
         "name": "段子璋"
     },
     {
-        "id": 329,
+        "id": "其他-李珍",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李珍"
     },
     {
-        "id": 330,
+        "id": "其他-袁晁",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "袁晁"
     },
     {
-        "id": 331,
+        "id": "其他-李承宏",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李承宏"
     },
     {
-        "id": 332,
+        "id": "秦-朱泚",
         "dynasty_id": 98,
         "dynasty_name": "秦",
         "name": "朱泚"
     },
     {
-        "id": 333,
+        "id": "漢-朱泚",
         "dynasty_id": 99,
         "dynasty_name": "漢",
         "name": "朱泚"
     },
     {
-        "id": 334,
+        "id": "楚-李希烈",
         "dynasty_id": 100,
         "dynasty_name": "楚",
         "name": "李希烈"
     },
     {
-        "id": 335,
+        "id": "其他-裘甫",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "裘甫"
     },
     {
-        "id": 336,
+        "id": "其他-黃巢",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黃巢"
     },
     {
-        "id": 337,
+        "id": "大齊-黃巢",
         "dynasty_id": 101,
         "dynasty_name": "大齊",
         "name": "黃巢"
     },
     {
-        "id": 338,
+        "id": "其他-秦宗權",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "秦宗權"
     },
     {
-        "id": 339,
+        "id": "唐-李熅",
         "dynasty_id": 102,
         "dynasty_name": "唐",
         "name": "李熅"
     },
     {
-        "id": 340,
+        "id": "大越羅平-董昌",
         "dynasty_id": 103,
         "dynasty_name": "大越羅平",
         "name": "董昌"
     },
     {
-        "id": 341,
+        "id": "其他-李縝",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李縝"
     },
     {
-        "id": 342,
+        "id": "吐蕃-可黎可足贊普",
         "dynasty_id": 104,
         "dynasty_name": "吐蕃",
         "name": "可黎可足贊普",
@@ -2716,7 +2716,7 @@
         "final_regnal_year": "838年"
     },
     {
-        "id": 343,
+        "id": "于闐-尉遲烏僧波",
         "dynasty_id": 105,
         "dynasty_name": "于闐",
         "name": "尉遲烏僧波",
@@ -2724,7 +2724,7 @@
         "final_regnal_year": "966年"
     },
     {
-        "id": 344,
+        "id": "于闐-尉遲蘇拉",
         "dynasty_id": 105,
         "dynasty_name": "于闐",
         "name": "尉遲蘇拉",
@@ -2732,7 +2732,7 @@
         "final_regnal_year": "977年"
     },
     {
-        "id": 345,
+        "id": "于闐-尉遲達磨",
         "dynasty_id": 105,
         "dynasty_name": "于闐",
         "name": "尉遲達磨",
@@ -2740,7 +2740,7 @@
         "final_regnal_year": "985年"
     },
     {
-        "id": 346,
+        "id": "于闐-尉遲僧伽羅摩",
         "dynasty_id": 105,
         "dynasty_name": "于闐",
         "name": "尉遲僧伽羅摩",
@@ -2748,13 +2748,13 @@
         "final_regnal_year": "999年"
     },
     {
-        "id": 347,
+        "id": "于闐-？",
         "dynasty_id": 105,
         "dynasty_name": "于闐",
         "name": "？"
     },
     {
-        "id": 348,
+        "id": "渤海-大祚榮",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海高王",
@@ -2763,7 +2763,7 @@
         "final_regnal_year": "719年"
     },
     {
-        "id": 349,
+        "id": "渤海-大武藝",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海武王",
@@ -2772,7 +2772,7 @@
         "final_regnal_year": "737年"
     },
     {
-        "id": 350,
+        "id": "渤海-大欽茂",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海文王",
@@ -2781,7 +2781,7 @@
         "final_regnal_year": "793年"
     },
     {
-        "id": 351,
+        "id": "渤海-大華璵",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海成王",
@@ -2790,7 +2790,7 @@
         "final_regnal_year": "794年"
     },
     {
-        "id": 352,
+        "id": "渤海-大嵩璘",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海康王",
@@ -2799,7 +2799,7 @@
         "final_regnal_year": "808年"
     },
     {
-        "id": 353,
+        "id": "渤海-大元瑜",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海定王",
@@ -2808,7 +2808,7 @@
         "final_regnal_year": "812年"
     },
     {
-        "id": 354,
+        "id": "渤海-大言義",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海僖王",
@@ -2817,7 +2817,7 @@
         "final_regnal_year": "817年"
     },
     {
-        "id": 355,
+        "id": "渤海-大明忠",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海簡王",
@@ -2826,7 +2826,7 @@
         "final_regnal_year": "818年"
     },
     {
-        "id": 356,
+        "id": "渤海-大仁秀",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "title": "渤海宣王",
@@ -2835,7 +2835,7 @@
         "final_regnal_year": "830年"
     },
     {
-        "id": 357,
+        "id": "渤海-大彝震",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "name": "大彝震",
@@ -2843,7 +2843,7 @@
         "final_regnal_year": "857年"
     },
     {
-        "id": 358,
+        "id": "渤海-大虔晃",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "name": "大虔晃",
@@ -2851,7 +2851,7 @@
         "final_regnal_year": "871年"
     },
     {
-        "id": 359,
+        "id": "渤海-大玄錫",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "name": "大玄錫",
@@ -2859,7 +2859,7 @@
         "final_regnal_year": "893年"
     },
     {
-        "id": 360,
+        "id": "渤海-大瑋瑎",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "name": "大瑋瑎",
@@ -2867,7 +2867,7 @@
         "final_regnal_year": "906年"
     },
     {
-        "id": 361,
+        "id": "渤海-大諲譔",
         "dynasty_id": 106,
         "dynasty_name": "渤海",
         "name": "大諲譔",
@@ -2875,7 +2875,7 @@
         "final_regnal_year": "926年"
     },
     {
-        "id": 362,
+        "id": "東丹-耶律倍",
         "dynasty_id": 107,
         "dynasty_name": "東丹",
         "name": "耶律倍",
@@ -2883,7 +2883,7 @@
         "final_regnal_year": "937年"
     },
     {
-        "id": 363,
+        "id": "南詔-閣羅鳳",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "閣羅鳳",
@@ -2891,7 +2891,7 @@
         "final_regnal_year": "779年"
     },
     {
-        "id": 364,
+        "id": "南詔-異牟尋",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "異牟尋",
@@ -2899,7 +2899,7 @@
         "final_regnal_year": "808年"
     },
     {
-        "id": 365,
+        "id": "南詔-尋閣勸",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "尋閣勸",
@@ -2907,7 +2907,7 @@
         "final_regnal_year": "809年"
     },
     {
-        "id": 366,
+        "id": "南詔-勸龍晟",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "勸龍晟",
@@ -2915,7 +2915,7 @@
         "final_regnal_year": "816年"
     },
     {
-        "id": 367,
+        "id": "南詔-勸利晟",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "勸利晟",
@@ -2923,7 +2923,7 @@
         "final_regnal_year": "823年"
     },
     {
-        "id": 368,
+        "id": "南詔-勸豐祐",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "勸豐祐",
@@ -2931,7 +2931,7 @@
         "final_regnal_year": "859年"
     },
     {
-        "id": 369,
+        "id": "南詔-世隆",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "世隆",
@@ -2939,7 +2939,7 @@
         "final_regnal_year": "877年"
     },
     {
-        "id": 370,
+        "id": "南詔-隆舜",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "隆舜",
@@ -2947,7 +2947,7 @@
         "final_regnal_year": "897年"
     },
     {
-        "id": 371,
+        "id": "南詔-舜化貞",
         "dynasty_id": 109,
         "dynasty_name": "南詔",
         "name": "舜化貞",
@@ -2955,7 +2955,7 @@
         "final_regnal_year": "902年"
     },
     {
-        "id": 372,
+        "id": "大長和-鄭買嗣",
         "dynasty_id": 110,
         "dynasty_name": "大長和",
         "name": "鄭買嗣",
@@ -2963,7 +2963,7 @@
         "final_regnal_year": "909年"
     },
     {
-        "id": 373,
+        "id": "大長和-鄭仁旻",
         "dynasty_id": 110,
         "dynasty_name": "大長和",
         "name": "鄭仁旻",
@@ -2971,7 +2971,7 @@
         "final_regnal_year": "926年"
     },
     {
-        "id": 374,
+        "id": "大長和-鄭隆亶",
         "dynasty_id": 110,
         "dynasty_name": "大長和",
         "name": "鄭隆亶",
@@ -2979,7 +2979,7 @@
         "final_regnal_year": "928年"
     },
     {
-        "id": 375,
+        "id": "大天興-趙善政",
         "dynasty_id": 111,
         "dynasty_name": "大天興",
         "name": "趙善政",
@@ -2987,7 +2987,7 @@
         "final_regnal_year": "929年"
     },
     {
-        "id": 376,
+        "id": "大義寧-楊干貞",
         "dynasty_id": 112,
         "dynasty_name": "大義寧",
         "name": "楊干貞",
@@ -2995,7 +2995,7 @@
         "final_regnal_year": "937年"
     },
     {
-        "id": 377,
+        "id": "大理-段思平",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理太祖",
@@ -3004,7 +3004,7 @@
         "final_regnal_year": "944年"
     },
     {
-        "id": 378,
+        "id": "大理-段思英",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理文經帝",
@@ -3013,7 +3013,7 @@
         "final_regnal_year": "945年"
     },
     {
-        "id": 379,
+        "id": "大理-段思良",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理聖慈帝",
@@ -3022,7 +3022,7 @@
         "final_regnal_year": "951年"
     },
     {
-        "id": 380,
+        "id": "大理-段思聰",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理廣慈帝",
@@ -3031,7 +3031,7 @@
         "final_regnal_year": "968年"
     },
     {
-        "id": 381,
+        "id": "大理-段素順",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理應道帝",
@@ -3040,7 +3040,7 @@
         "final_regnal_year": "985年"
     },
     {
-        "id": 382,
+        "id": "大理-段素英",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理昭明帝",
@@ -3049,7 +3049,7 @@
         "final_regnal_year": "1009年"
     },
     {
-        "id": 383,
+        "id": "大理-段素廉",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理宣肅帝",
@@ -3058,7 +3058,7 @@
         "final_regnal_year": "1022年"
     },
     {
-        "id": 384,
+        "id": "大理-段素隆",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理秉義帝",
@@ -3067,7 +3067,7 @@
         "final_regnal_year": "1026年"
     },
     {
-        "id": 385,
+        "id": "大理-段素真",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理聖德帝",
@@ -3076,7 +3076,7 @@
         "final_regnal_year": "1041年"
     },
     {
-        "id": 386,
+        "id": "大理-段素興",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理天明帝",
@@ -3085,7 +3085,7 @@
         "final_regnal_year": "1044年"
     },
     {
-        "id": 387,
+        "id": "大理-段思廉",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理世宗",
@@ -3094,7 +3094,7 @@
         "final_regnal_year": "1074年"
     },
     {
-        "id": 388,
+        "id": "大理-段廉義",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理上德帝",
@@ -3103,7 +3103,7 @@
         "final_regnal_year": "1080年"
     },
     {
-        "id": 389,
+        "id": "大理-段壽輝",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理上明帝",
@@ -3112,7 +3112,7 @@
         "final_regnal_year": "1081年"
     },
     {
-        "id": 390,
+        "id": "大理-段正明",
         "dynasty_id": 113,
         "dynasty_name": "大理",
         "title": "大理保定帝",
@@ -3121,7 +3121,7 @@
         "final_regnal_year": "1094年"
     },
     {
-        "id": 391,
+        "id": "大中-高升泰",
         "dynasty_id": 114,
         "dynasty_name": "大中",
         "name": "高升泰",
@@ -3129,7 +3129,7 @@
         "final_regnal_year": "1095年"
     },
     {
-        "id": 392,
+        "id": "後大理-段正淳",
         "dynasty_id": 115,
         "dynasty_name": "後大理",
         "title": "大理中宗",
@@ -3138,7 +3138,7 @@
         "final_regnal_year": "1108年"
     },
     {
-        "id": 393,
+        "id": "後大理-段正嚴",
         "dynasty_id": 115,
         "dynasty_name": "後大理",
         "title": "大理憲宗",
@@ -3147,7 +3147,7 @@
         "final_regnal_year": "1147年"
     },
     {
-        "id": 394,
+        "id": "後大理-段正興",
         "dynasty_id": 115,
         "dynasty_name": "後大理",
         "title": "大理景宗",
@@ -3156,7 +3156,7 @@
         "final_regnal_year": "1147年─1171年"
     },
     {
-        "id": 395,
+        "id": "後大理-段智興",
         "dynasty_id": 115,
         "dynasty_name": "後大理",
         "title": "大理宣宗",
@@ -3165,7 +3165,7 @@
         "final_regnal_year": "1200年"
     },
     {
-        "id": 396,
+        "id": "後大理-段智廉",
         "dynasty_id": 115,
         "dynasty_name": "後大理",
         "title": "大理亨天帝",
@@ -3174,7 +3174,7 @@
         "final_regnal_year": "1204年"
     },
     {
-        "id": 397,
+        "id": "後大理-段智祥",
         "dynasty_id": 115,
         "dynasty_name": "後大理",
         "title": "大理神宗",
@@ -3183,7 +3183,7 @@
         "final_regnal_year": "1238年"
     },
     {
-        "id": 398,
+        "id": "後大理-段祥興",
         "dynasty_id": 115,
         "dynasty_name": "後大理",
         "title": "大理孝義帝",
@@ -3192,7 +3192,7 @@
         "final_regnal_year": "1251年"
     },
     {
-        "id": 399,
+        "id": "後大理-大理天定賢王段興智",
         "dynasty_id": 115,
         "dynasty_name": "後大理",
         "name": "大理天定賢王段興智",
@@ -3200,37 +3200,37 @@
         "final_regnal_year": "1254年"
     },
     {
-        "id": 400,
+        "id": "其他-段思曠",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "段思曠"
     },
     {
-        "id": 401,
+        "id": "其他-高貞明",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "高貞明"
     },
     {
-        "id": 402,
+        "id": "其他-高妙音護",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "高妙音護"
     },
     {
-        "id": 403,
+        "id": "其他-楊義貞",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "楊義貞"
     },
     {
-        "id": 404,
+        "id": "其他-？-4",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "？"
     },
     {
-        "id": 405,
+        "id": "後梁-朱溫",
         "dynasty_id": 116,
         "dynasty_name": "後梁",
         "title": "梁太祖",
@@ -3239,7 +3239,7 @@
         "final_regnal_year": "912年"
     },
     {
-        "id": 406,
+        "id": "後梁-朱友珪",
         "dynasty_id": 116,
         "dynasty_name": "後梁",
         "title": "梁郢王",
@@ -3248,7 +3248,7 @@
         "final_regnal_year": "913年"
     },
     {
-        "id": 407,
+        "id": "後梁-朱友貞",
         "dynasty_id": 116,
         "dynasty_name": "後梁",
         "title": "梁末帝",
@@ -3257,25 +3257,25 @@
         "final_regnal_year": "923年"
     },
     {
-        "id": 408,
+        "id": "岐-李茂貞",
         "dynasty_id": 117,
         "dynasty_name": "岐",
         "name": "李茂貞"
     },
     {
-        "id": 409,
+        "id": "其他-張承奉",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張承奉"
     },
     {
-        "id": 410,
+        "id": "大燕-劉守光",
         "dynasty_id": 118,
         "dynasty_name": "大燕",
         "name": "劉守光"
     },
     {
-        "id": 411,
+        "id": "河東-李克用",
         "dynasty_id": 119,
         "dynasty_name": "河東",
         "name": "李克用",
@@ -3283,7 +3283,7 @@
         "final_regnal_year": "908年"
     },
     {
-        "id": 412,
+        "id": "河東-李存勖",
         "dynasty_id": 119,
         "dynasty_name": "河東",
         "name": "李存勖",
@@ -3291,7 +3291,7 @@
         "final_regnal_year": "926年"
     },
     {
-        "id": 413,
+        "id": "後唐-李存勖",
         "dynasty_id": 120,
         "dynasty_name": "後唐",
         "title": "唐莊宗",
@@ -3300,7 +3300,7 @@
         "final_regnal_year": "926年"
     },
     {
-        "id": 414,
+        "id": "後唐-李嗣源",
         "dynasty_id": 120,
         "dynasty_name": "後唐",
         "title": "唐明宗",
@@ -3309,7 +3309,7 @@
         "final_regnal_year": "933年"
     },
     {
-        "id": 415,
+        "id": "後唐-李從厚",
         "dynasty_id": 120,
         "dynasty_name": "後唐",
         "title": "唐閔帝",
@@ -3318,7 +3318,7 @@
         "final_regnal_year": "934年"
     },
     {
-        "id": 416,
+        "id": "後唐-李從珂",
         "dynasty_id": 120,
         "dynasty_name": "後唐",
         "title": "唐末帝",
@@ -3327,7 +3327,7 @@
         "final_regnal_year": "936年"
     },
     {
-        "id": 417,
+        "id": "後晉-石敬瑭",
         "dynasty_id": 121,
         "dynasty_name": "後晉",
         "title": "晉高祖",
@@ -3336,7 +3336,7 @@
         "final_regnal_year": "942年"
     },
     {
-        "id": 418,
+        "id": "後晉-石重貴",
         "dynasty_id": 121,
         "dynasty_name": "後晉",
         "title": "晉出帝",
@@ -3345,13 +3345,13 @@
         "final_regnal_year": "946年"
     },
     {
-        "id": 419,
+        "id": "其他-劉知遠",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉知遠"
     },
     {
-        "id": 420,
+        "id": "後漢-劉知遠",
         "dynasty_id": 122,
         "dynasty_name": "後漢",
         "title": "漢高祖",
@@ -3360,7 +3360,7 @@
         "final_regnal_year": "948年"
     },
     {
-        "id": 421,
+        "id": "後漢-劉承祐",
         "title": "漢隱帝",
         "name": "劉承祐",
         "dynasty_id": 122,
@@ -3369,7 +3369,7 @@
         "final_regnal_year": "951年"
     },
     {
-        "id": 422,
+        "id": "後周-郭威",
         "dynasty_id": 123,
         "dynasty_name": "後周",
         "title": "周太祖",
@@ -3378,7 +3378,7 @@
         "final_regnal_year": "954年"
     },
     {
-        "id": 423,
+        "id": "吳-楊渥",
         "dynasty_id": 124,
         "dynasty_name": "吳",
         "title": "吳烈祖",
@@ -3387,7 +3387,7 @@
         "final_regnal_year": "908年"
     },
     {
-        "id": 424,
+        "id": "吳-楊隆演",
         "dynasty_id": 124,
         "dynasty_name": "吳",
         "title": "吳高祖",
@@ -3396,7 +3396,7 @@
         "final_regnal_year": "920年"
     },
     {
-        "id": 425,
+        "id": "吳-楊溥",
         "dynasty_id": 124,
         "dynasty_name": "吳",
         "title": "吳睿帝",
@@ -3405,7 +3405,7 @@
         "final_regnal_year": "937年"
     },
     {
-        "id": 426,
+        "id": "南唐-李昪",
         "dynasty_id": 125,
         "dynasty_name": "南唐",
         "title": "唐烈祖",
@@ -3414,7 +3414,7 @@
         "final_regnal_year": "943年"
     },
     {
-        "id": 427,
+        "id": "南唐-李璟",
         "dynasty_id": 125,
         "dynasty_name": "南唐",
         "title": "唐元宗",
@@ -3423,7 +3423,7 @@
         "final_regnal_year": "961年"
     },
     {
-        "id": 428,
+        "id": "南唐-李煜",
         "dynasty_id": 125,
         "dynasty_name": "南唐",
         "title": "唐後主",
@@ -3432,7 +3432,7 @@
         "final_regnal_year": "975年"
     },
     {
-        "id": 429,
+        "id": "吳越-錢鏐",
         "dynasty_id": 126,
         "dynasty_name": "吳越",
         "title": "吳越太祖",
@@ -3441,7 +3441,7 @@
         "final_regnal_year": "932年"
     },
     {
-        "id": 430,
+        "id": "吳越-錢元瓘",
         "dynasty_id": 126,
         "dynasty_name": "吳越",
         "title": "吳越世宗",
@@ -3450,7 +3450,7 @@
         "final_regnal_year": "941年"
     },
     {
-        "id": 431,
+        "id": "吳越-錢弘佐",
         "dynasty_id": 126,
         "dynasty_name": "吳越",
         "title": "吳越成宗",
@@ -3459,7 +3459,7 @@
         "final_regnal_year": "947年"
     },
     {
-        "id": 432,
+        "id": "吳越-吳越忠遜王錢弘倧",
         "dynasty_id": 126,
         "dynasty_name": "吳越",
         "name": "吳越忠遜王錢弘倧",
@@ -3467,7 +3467,7 @@
         "final_regnal_year": "947年"
     },
     {
-        "id": 433,
+        "id": "吳越-吳越忠懿王錢弘俶",
         "dynasty_id": 126,
         "dynasty_name": "吳越",
         "name": "吳越忠懿王錢弘俶",
@@ -3475,7 +3475,7 @@
         "final_regnal_year": "978年"
     },
     {
-        "id": 434,
+        "id": "楚-馬殷",
         "dynasty_id": 127,
         "dynasty_name": "楚",
         "title": "楚武穆王",
@@ -3484,7 +3484,7 @@
         "final_regnal_year": "930年"
     },
     {
-        "id": 435,
+        "id": "楚-馬希聲",
         "dynasty_id": 127,
         "dynasty_name": "楚",
         "title": "楚衡陽王",
@@ -3493,7 +3493,7 @@
         "final_regnal_year": "932年"
     },
     {
-        "id": 436,
+        "id": "楚-馬希範",
         "dynasty_id": 127,
         "dynasty_name": "楚",
         "title": "楚文昭王",
@@ -3502,7 +3502,7 @@
         "final_regnal_year": "947年"
     },
     {
-        "id": 437,
+        "id": "楚-馬希廣",
         "dynasty_id": 127,
         "dynasty_name": "楚",
         "title": "楚廢王",
@@ -3511,7 +3511,7 @@
         "final_regnal_year": "950年"
     },
     {
-        "id": 438,
+        "id": "楚-馬希萼",
         "dynasty_id": 127,
         "dynasty_name": "楚",
         "title": "楚恭孝王",
@@ -3520,7 +3520,7 @@
         "final_regnal_year": "951年"
     },
     {
-        "id": 439,
+        "id": "閩-王審知",
         "dynasty_id": 128,
         "dynasty_name": "閩",
         "title": "閩太祖",
@@ -3529,7 +3529,7 @@
         "final_regnal_year": "925年"
     },
     {
-        "id": 440,
+        "id": "閩-王延翰",
         "dynasty_id": 128,
         "dynasty_name": "閩",
         "title": "閩嗣王",
@@ -3538,7 +3538,7 @@
         "final_regnal_year": "926年"
     },
     {
-        "id": 441,
+        "id": "閩-王延鈞",
         "dynasty_id": 128,
         "dynasty_name": "閩",
         "title": "閩惠宗",
@@ -3547,7 +3547,7 @@
         "final_regnal_year": "935年"
     },
     {
-        "id": 442,
+        "id": "閩-王繼鵬",
         "dynasty_id": 128,
         "dynasty_name": "閩",
         "title": "閩康宗",
@@ -3556,7 +3556,7 @@
         "final_regnal_year": "939年"
     },
     {
-        "id": 443,
+        "id": "閩-王延羲",
         "dynasty_id": 128,
         "dynasty_name": "閩",
         "title": "閩景宗",
@@ -3565,7 +3565,7 @@
         "final_regnal_year": "944年"
     },
     {
-        "id": 444,
+        "id": "閩-王延政",
         "dynasty_id": 128,
         "dynasty_name": "閩",
         "title": "閩天德帝",
@@ -3574,25 +3574,25 @@
         "final_regnal_year": "945年"
     },
     {
-        "id": 445,
+        "id": "閩-朱文進",
         "dynasty_id": 129,
         "dynasty_name": "閩",
         "name": "朱文進"
     },
     {
-        "id": 446,
+        "id": "其他-卓儼明",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "卓儼明"
     },
     {
-        "id": 447,
+        "id": "其他-李仁達",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李仁達"
     },
     {
-        "id": 448,
+        "id": "南漢-劉龑",
         "dynasty_id": 130,
         "dynasty_name": "南漢",
         "title": "漢高祖",
@@ -3601,7 +3601,7 @@
         "final_regnal_year": "942年"
     },
     {
-        "id": 449,
+        "id": "南漢-劉玢",
         "dynasty_id": 130,
         "dynasty_name": "南漢",
         "title": "漢殤帝",
@@ -3610,7 +3610,7 @@
         "final_regnal_year": "943年"
     },
     {
-        "id": 450,
+        "id": "南漢-劉晟",
         "dynasty_id": 130,
         "dynasty_name": "南漢",
         "title": "漢中宗",
@@ -3619,7 +3619,7 @@
         "final_regnal_year": "958年"
     },
     {
-        "id": 451,
+        "id": "南漢-劉鋹",
         "dynasty_id": 130,
         "dynasty_name": "南漢",
         "title": "漢後主",
@@ -3628,19 +3628,19 @@
         "final_regnal_year": "971年"
     },
     {
-        "id": 452,
+        "id": "其他-劉隱",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉隱"
     },
     {
-        "id": 453,
+        "id": "中天八國-張遇賢",
         "dynasty_id": 131,
         "dynasty_name": "中天八國",
         "name": "張遇賢"
     },
     {
-        "id": 454,
+        "id": "前蜀-王建",
         "dynasty_id": 132,
         "dynasty_name": "前蜀",
         "title": "蜀高祖",
@@ -3649,7 +3649,7 @@
         "final_regnal_year": "918年"
     },
     {
-        "id": 455,
+        "id": "前蜀-王衍",
         "dynasty_id": 132,
         "dynasty_name": "前蜀",
         "title": "蜀後主",
@@ -3658,7 +3658,7 @@
         "final_regnal_year": "925年"
     },
     {
-        "id": 456,
+        "id": "後蜀-孟知祥",
         "dynasty_id": 133,
         "dynasty_name": "後蜀",
         "title": "蜀高祖",
@@ -3667,7 +3667,7 @@
         "final_regnal_year": "934年"
     },
     {
-        "id": 457,
+        "id": "後蜀-孟昶",
         "dynasty_id": 133,
         "dynasty_name": "後蜀",
         "title": "蜀後主",
@@ -3676,7 +3676,7 @@
         "final_regnal_year": "965年"
     },
     {
-        "id": 458,
+        "id": "荊南-高季興",
         "dynasty_id": 134,
         "dynasty_name": "荊南",
         "title": "楚武信王",
@@ -3685,7 +3685,7 @@
         "final_regnal_year": "929年"
     },
     {
-        "id": 459,
+        "id": "荊南-南平文獻王高從誨",
         "dynasty_id": 134,
         "dynasty_name": "荊南",
         "name": "南平文獻王高從誨",
@@ -3693,7 +3693,7 @@
         "final_regnal_year": "948年"
     },
     {
-        "id": 460,
+        "id": "荊南-南平貞懿王高保融",
         "dynasty_id": 134,
         "dynasty_name": "荊南",
         "name": "南平貞懿王高保融",
@@ -3701,7 +3701,7 @@
         "final_regnal_year": "960年"
     },
     {
-        "id": 461,
+        "id": "荊南-高保勗",
         "dynasty_id": 134,
         "dynasty_name": "荊南",
         "name": "高保勗",
@@ -3709,7 +3709,7 @@
         "final_regnal_year": "962年"
     },
     {
-        "id": 462,
+        "id": "荊南-高繼沖",
         "dynasty_id": 134,
         "dynasty_name": "荊南",
         "name": "高繼沖",
@@ -3717,7 +3717,7 @@
         "final_regnal_year": "963年"
     },
     {
-        "id": 463,
+        "id": "北漢-劉旻",
         "dynasty_id": 135,
         "dynasty_name": "北漢",
         "title": "漢世祖",
@@ -3726,7 +3726,7 @@
         "final_regnal_year": "954年"
     },
     {
-        "id": 464,
+        "id": "北漢-劉鈞",
         "dynasty_id": 135,
         "dynasty_name": "北漢",
         "title": "漢睿宗",
@@ -3735,7 +3735,7 @@
         "final_regnal_year": "968年"
     },
     {
-        "id": 465,
+        "id": "北漢-劉繼元",
         "dynasty_id": 135,
         "dynasty_name": "北漢",
         "title": "漢英武帝",
@@ -3744,7 +3744,7 @@
         "final_regnal_year": "979年"
     },
     {
-        "id": 466,
+        "id": "北宋-趙匡胤",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋太祖",
@@ -3753,7 +3753,7 @@
         "final_regnal_year": "976年"
     },
     {
-        "id": 467,
+        "id": "北宋-趙光義",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋太宗",
@@ -3762,7 +3762,7 @@
         "final_regnal_year": "997年"
     },
     {
-        "id": 468,
+        "id": "北宋-趙恆",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋真宗",
@@ -3771,7 +3771,7 @@
         "final_regnal_year": "1022年"
     },
     {
-        "id": 469,
+        "id": "北宋-趙禎",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋仁宗",
@@ -3780,7 +3780,7 @@
         "final_regnal_year": "1063年"
     },
     {
-        "id": 470,
+        "id": "北宋-趙曙",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋英宗",
@@ -3789,7 +3789,7 @@
         "final_regnal_year": "1067年"
     },
     {
-        "id": 471,
+        "id": "北宋-趙頊",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋神宗",
@@ -3798,7 +3798,7 @@
         "final_regnal_year": "1085年"
     },
     {
-        "id": 472,
+        "id": "北宋-趙煦",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋哲宗",
@@ -3807,7 +3807,7 @@
         "final_regnal_year": "1100年"
     },
     {
-        "id": 473,
+        "id": "北宋-趙佶",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋徽宗",
@@ -3816,7 +3816,7 @@
         "final_regnal_year": "1125年"
     },
     {
-        "id": 474,
+        "id": "北宋-趙桓",
         "dynasty_id": 136,
         "dynasty_name": "北宋",
         "title": "宋欽宗",
@@ -3825,61 +3825,61 @@
         "final_regnal_year": "1127年"
     },
     {
-        "id": 475,
+        "id": "大蜀-李順",
         "dynasty_id": 137,
         "dynasty_name": "大蜀",
         "name": "李順"
     },
     {
-        "id": 476,
+        "id": "大蜀-王均",
         "dynasty_id": 138,
         "dynasty_name": "大蜀",
         "name": "王均"
     },
     {
-        "id": 477,
+        "id": "其他-王倫",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王倫"
     },
     {
-        "id": 478,
+        "id": "安陽-王則",
         "dynasty_id": 139,
         "dynasty_name": "安陽",
         "name": "王則"
     },
     {
-        "id": 479,
+        "id": "南天-儂智高",
         "dynasty_id": 140,
         "dynasty_name": "南天",
         "name": "儂智高"
     },
     {
-        "id": 480,
+        "id": "大南-儂智高",
         "dynasty_id": 141,
         "dynasty_name": "大南",
         "name": "儂智高"
     },
     {
-        "id": 481,
+        "id": "其他-趙諗",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "趙諗"
     },
     {
-        "id": 482,
+        "id": "其他-方臘",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "方臘"
     },
     {
-        "id": 483,
+        "id": "其他-？-5",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "？"
     },
     {
-        "id": 484,
+        "id": "南宋-趙構",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋高宗",
@@ -3888,7 +3888,7 @@
         "final_regnal_year": "1162年"
     },
     {
-        "id": 485,
+        "id": "南宋-趙昚",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋孝宗",
@@ -3897,7 +3897,7 @@
         "final_regnal_year": "1189年"
     },
     {
-        "id": 486,
+        "id": "南宋-趙惇",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋光宗",
@@ -3906,7 +3906,7 @@
         "final_regnal_year": "1194年"
     },
     {
-        "id": 487,
+        "id": "南宋-趙擴",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋寧宗",
@@ -3915,7 +3915,7 @@
         "final_regnal_year": "1224年"
     },
     {
-        "id": 488,
+        "id": "南宋-趙昀",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋理宗",
@@ -3924,7 +3924,7 @@
         "final_regnal_year": "1264年"
     },
     {
-        "id": 489,
+        "id": "南宋-趙禥",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋度宗",
@@ -3933,7 +3933,7 @@
         "final_regnal_year": "1274年"
     },
     {
-        "id": 490,
+        "id": "南宋-趙㬎",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋恭帝",
@@ -3942,7 +3942,7 @@
         "final_regnal_year": "1276年"
     },
     {
-        "id": 491,
+        "id": "南宋-趙昰",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋端宗",
@@ -3951,7 +3951,7 @@
         "final_regnal_year": "1278年"
     },
     {
-        "id": 492,
+        "id": "南宋-趙昺",
         "dynasty_id": 142,
         "dynasty_name": "南宋",
         "title": "宋少帝",
@@ -3960,97 +3960,97 @@
         "final_regnal_year": "1279年"
     },
     {
-        "id": 493,
+        "id": "南宋-趙旉",
         "dynasty_id": 143,
         "dynasty_name": "南宋",
         "name": "趙旉"
     },
     {
-        "id": 494,
+        "id": "其他-鍾相",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "鍾相"
     },
     {
-        "id": 495,
+        "id": "其他-陳萬",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "陳萬"
     },
     {
-        "id": 496,
+        "id": "其他-李合戎、雷進",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李合戎、雷進"
     },
     {
-        "id": 497,
+        "id": "其他-雷進",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "雷進"
     },
     {
-        "id": 498,
+        "id": "其他-李婆備",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李婆備"
     },
     {
-        "id": 499,
+        "id": "大齊-劉豫",
         "dynasty_id": 144,
         "dynasty_name": "大齊",
         "name": "劉豫"
     },
     {
-        "id": 500,
+        "id": "其他-楊么",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "楊么"
     },
     {
-        "id": 501,
+        "id": "其他-王法恩",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王法恩"
     },
     {
-        "id": 502,
+        "id": "自杞國-阿謝",
         "dynasty_id": 145,
         "dynasty_name": "自杞國",
         "name": "阿謝"
     },
     {
-        "id": 503,
+        "id": "其他-李接",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李接"
     },
     {
-        "id": 504,
+        "id": "其他-吳曦",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "吳曦"
     },
     {
-        "id": 505,
+        "id": "其他-廖森",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "廖森"
     },
     {
-        "id": 506,
+        "id": "其他-李子揚",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李子揚"
     },
     {
-        "id": 507,
+        "id": "其他-徐真一",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "徐真一"
     },
     {
-        "id": 508,
+        "id": "遼-耶律億",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼太祖",
@@ -4059,7 +4059,7 @@
         "final_regnal_year": "926年"
     },
     {
-        "id": 509,
+        "id": "遼-耶律德光",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼太宗",
@@ -4068,7 +4068,7 @@
         "final_regnal_year": "947年"
     },
     {
-        "id": 510,
+        "id": "遼-耶律阮",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼世宗",
@@ -4077,7 +4077,7 @@
         "final_regnal_year": "951年"
     },
     {
-        "id": 511,
+        "id": "遼-耶律璟",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼穆宗",
@@ -4086,7 +4086,7 @@
         "final_regnal_year": "969年"
     },
     {
-        "id": 512,
+        "id": "遼-耶律賢",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼景宗",
@@ -4095,7 +4095,7 @@
         "final_regnal_year": "982年"
     },
     {
-        "id": 513,
+        "id": "遼-耶律隆緒",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼聖宗",
@@ -4104,7 +4104,7 @@
         "final_regnal_year": "1031年"
     },
     {
-        "id": 514,
+        "id": "遼-耶律宗真",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼興宗",
@@ -4113,7 +4113,7 @@
         "final_regnal_year": "1055年"
     },
     {
-        "id": 515,
+        "id": "遼-耶律洪基",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼道宗",
@@ -4122,7 +4122,7 @@
         "final_regnal_year": "1101年"
     },
     {
-        "id": 516,
+        "id": "遼-耶律延禧",
         "dynasty_id": 146,
         "dynasty_name": "遼",
         "title": "遼天祚帝",
@@ -4131,7 +4131,7 @@
         "final_regnal_year": "1125年"
     },
     {
-        "id": 517,
+        "id": "北遼-耶律淳",
         "dynasty_id": 147,
         "dynasty_name": "北遼",
         "title": "遼宣宗",
@@ -4140,7 +4140,7 @@
         "final_regnal_year": "1122年"
     },
     {
-        "id": 518,
+        "id": "北遼-遼德妃蕭普賢女",
         "dynasty_id": 147,
         "dynasty_name": "北遼",
         "name": "遼德妃蕭普賢女",
@@ -4148,7 +4148,7 @@
         "final_regnal_year": "1122年"
     },
     {
-        "id": 519,
+        "id": "西北遼-耶律雅里",
         "dynasty_id": 148,
         "dynasty_name": "西北遼",
         "title": "遼梁王",
@@ -4157,31 +4157,31 @@
         "final_regnal_year": "1123年"
     },
     {
-        "id": 520,
+        "id": "其他-大延琳",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "大延琳"
     },
     {
-        "id": 521,
+        "id": "其他-高永昌",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "高永昌"
     },
     {
-        "id": 522,
+        "id": "其他-回離保",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "回離保"
     },
     {
-        "id": 523,
+        "id": "其他-蕭幹",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "蕭幹"
     },
     {
-        "id": 524,
+        "id": "西遼-耶律大石",
         "dynasty_id": 149,
         "dynasty_name": "西遼",
         "title": "遼德宗",
@@ -4190,7 +4190,7 @@
         "final_regnal_year": "1143年"
     },
     {
-        "id": 525,
+        "id": "西遼-遼感天后蕭塔不煙",
         "dynasty_id": 149,
         "dynasty_name": "西遼",
         "name": "遼感天后蕭塔不煙",
@@ -4198,7 +4198,7 @@
         "final_regnal_year": "1150年"
     },
     {
-        "id": 526,
+        "id": "西遼-耶律夷列",
         "dynasty_id": 149,
         "dynasty_name": "西遼",
         "title": "遼仁宗",
@@ -4207,7 +4207,7 @@
         "final_regnal_year": "1163年"
     },
     {
-        "id": 527,
+        "id": "西遼-遼承天后耶律普速完",
         "dynasty_id": 149,
         "dynasty_name": "西遼",
         "name": "遼承天后耶律普速完",
@@ -4215,7 +4215,7 @@
         "final_regnal_year": "1177年"
     },
     {
-        "id": 528,
+        "id": "西遼-耶律直魯古",
         "dynasty_id": 149,
         "dynasty_name": "西遼",
         "title": "遼末主",
@@ -4224,7 +4224,7 @@
         "final_regnal_year": "1211年"
     },
     {
-        "id": 529,
+        "id": "西夏-李元昊",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏景宗",
@@ -4233,7 +4233,7 @@
         "final_regnal_year": "1048年"
     },
     {
-        "id": 530,
+        "id": "西夏-李諒祚",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏毅宗",
@@ -4242,7 +4242,7 @@
         "final_regnal_year": "1067年"
     },
     {
-        "id": 531,
+        "id": "西夏-李秉常",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏惠宗",
@@ -4251,7 +4251,7 @@
         "final_regnal_year": "1086年"
     },
     {
-        "id": 532,
+        "id": "西夏-李乾順",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏崇宗",
@@ -4260,7 +4260,7 @@
         "final_regnal_year": "1139年"
     },
     {
-        "id": 533,
+        "id": "西夏-李仁孝",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏仁宗",
@@ -4269,7 +4269,7 @@
         "final_regnal_year": "1193年"
     },
     {
-        "id": 534,
+        "id": "西夏-李純祐",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏桓宗",
@@ -4278,7 +4278,7 @@
         "final_regnal_year": "1206年"
     },
     {
-        "id": 535,
+        "id": "西夏-李安全",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏襄宗",
@@ -4287,7 +4287,7 @@
         "final_regnal_year": "1211年"
     },
     {
-        "id": 536,
+        "id": "西夏-李遵頊",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏神宗",
@@ -4296,7 +4296,7 @@
         "final_regnal_year": "1223年"
     },
     {
-        "id": 537,
+        "id": "西夏-李德旺",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏獻宗",
@@ -4305,7 +4305,7 @@
         "final_regnal_year": "1226年"
     },
     {
-        "id": 538,
+        "id": "西夏-李睍",
         "dynasty_id": 150,
         "dynasty_name": "西夏",
         "title": "夏末主",
@@ -4314,7 +4314,7 @@
         "final_regnal_year": "1227年"
     },
     {
-        "id": 539,
+        "id": "金-完顏旻",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金太祖",
@@ -4323,7 +4323,7 @@
         "final_regnal_year": "1123年"
     },
     {
-        "id": 540,
+        "id": "金-完顏晟",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金太宗",
@@ -4332,7 +4332,7 @@
         "final_regnal_year": " 1135年"
     },
     {
-        "id": 541,
+        "id": "金-完顏亶",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金熙宗",
@@ -4341,7 +4341,7 @@
         "final_regnal_year": "1149年"
     },
     {
-        "id": 542,
+        "id": "金-完顏亮",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金海陵王",
@@ -4350,7 +4350,7 @@
         "final_regnal_year": "1161年"
     },
     {
-        "id": 543,
+        "id": "金-完顏雍",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金世宗",
@@ -4359,7 +4359,7 @@
         "final_regnal_year": "1189年"
     },
     {
-        "id": 544,
+        "id": "金-完顏璟",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金章宗",
@@ -4368,7 +4368,7 @@
         "final_regnal_year": "1208年"
     },
     {
-        "id": 545,
+        "id": "金-完顏永濟",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金衛紹王",
@@ -4377,7 +4377,7 @@
         "final_regnal_year": "1213年"
     },
     {
-        "id": 546,
+        "id": "金-完顏珣",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金宣宗",
@@ -4386,7 +4386,7 @@
         "final_regnal_year": "1224年"
     },
     {
-        "id": 547,
+        "id": "金-完顏守緒",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金哀宗",
@@ -4395,7 +4395,7 @@
         "final_regnal_year": "1234年"
     },
     {
-        "id": 548,
+        "id": "金-完顏承麟",
         "dynasty_id": 151,
         "dynasty_name": "金",
         "title": "金末帝",
@@ -4404,103 +4404,103 @@
         "final_regnal_year": "1234年"
     },
     {
-        "id": 549,
+        "id": "其他-熬羅孛極烈",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "熬羅孛極烈"
     },
     {
-        "id": 550,
+        "id": "其他-？-6",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "？"
     },
     {
-        "id": 551,
+        "id": "其他-完顏允文",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "完顏允文"
     },
     {
-        "id": 552,
+        "id": "其他-？-7",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "？"
     },
     {
-        "id": 553,
+        "id": "其他-移剌窩斡",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "移剌窩斡"
     },
     {
-        "id": 554,
+        "id": "其他-耶律德壽",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "耶律德壽"
     },
     {
-        "id": 555,
+        "id": "東遼-耶律留哥",
         "dynasty_id": 152,
         "dynasty_name": "東遼",
         "name": "耶律留哥"
     },
     {
-        "id": 556,
+        "id": "其他-劉永昌",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉永昌"
     },
     {
-        "id": 557,
+        "id": "其他-楊安兒",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "楊安兒"
     },
     {
-        "id": 558,
+        "id": "東夏-蒲鮮萬奴",
         "dynasty_id": 153,
         "dynasty_name": "東夏",
         "name": "蒲鮮萬奴"
     },
     {
-        "id": 559,
+        "id": "其他-張鯨",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張鯨"
     },
     {
-        "id": 560,
+        "id": "其他-張致",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張致"
     },
     {
-        "id": 561,
+        "id": "其他-郝定",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "郝定"
     },
     {
-        "id": 562,
+        "id": "東遼-耶律廝不",
         "dynasty_id": 152,
         "dynasty_name": "東遼",
         "name": "耶律廝不"
     },
     {
-        "id": 563,
+        "id": "東遼-耶律乞奴",
         "dynasty_id": 152,
         "dynasty_name": "東遼",
         "name": "耶律乞奴"
     },
     {
-        "id": 564,
+        "id": "東遼-耶律金山",
         "dynasty_id": 152,
         "dynasty_name": "東遼",
         "name": "耶律金山"
     },
     {
-        "id": 565,
+        "id": "元-忽必烈",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元世祖",
@@ -4509,7 +4509,7 @@
         "final_regnal_year": "1294年"
     },
     {
-        "id": 566,
+        "id": "元-鐵穆耳",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元成宗",
@@ -4518,7 +4518,7 @@
         "final_regnal_year": "1307年"
     },
     {
-        "id": 567,
+        "id": "元-海山",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元武宗",
@@ -4527,7 +4527,7 @@
         "final_regnal_year": "1311年"
     },
     {
-        "id": 568,
+        "id": "元-愛育黎拔力八達",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元仁宗",
@@ -4536,7 +4536,7 @@
         "final_regnal_year": "1320年"
     },
     {
-        "id": 569,
+        "id": "元-碩德八剌",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元英宗",
@@ -4545,7 +4545,7 @@
         "final_regnal_year": "1323年"
     },
     {
-        "id": 570,
+        "id": "元-也孫鐵木兒",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元泰定帝",
@@ -4554,7 +4554,7 @@
         "final_regnal_year": "1328年"
     },
     {
-        "id": 571,
+        "id": "元-阿剌吉八",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元天順帝",
@@ -4563,7 +4563,7 @@
         "final_regnal_year": "1328年"
     },
     {
-        "id": 572,
+        "id": "元-圖帖睦爾",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元文宗",
@@ -4572,7 +4572,7 @@
         "final_regnal_year": "1332年"
     },
     {
-        "id": 573,
+        "id": "元-妥懽帖睦爾",
         "dynasty_id": 154,
         "dynasty_name": "元",
         "title": "元惠宗",
@@ -4581,7 +4581,7 @@
         "final_regnal_year": "1370年"
     },
     {
-        "id": 574,
+        "id": "北元-愛猷識理達臘",
         "dynasty_id": 155,
         "dynasty_name": "北元",
         "title": "元昭宗",
@@ -4590,7 +4590,7 @@
         "final_regnal_year": "1378年"
     },
     {
-        "id": 575,
+        "id": "北元-脫古思帖木兒",
         "dynasty_id": 155,
         "dynasty_name": "北元",
         "title": "元後主",
@@ -4599,133 +4599,133 @@
         "final_regnal_year": "1388年"
     },
     {
-        "id": 576,
+        "id": "其他-杜可用",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "杜可用"
     },
     {
-        "id": 577,
+        "id": "其他-陳吊眼",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "陳吊眼"
     },
     {
-        "id": 578,
+        "id": "其他-林桂方、趙良鈐",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "林桂方、趙良鈐"
     },
     {
-        "id": 579,
+        "id": "其他-黃華",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黃華"
     },
     {
-        "id": 580,
+        "id": "其他-黎德、區將軍",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黎德、區將軍"
     },
     {
-        "id": 581,
+        "id": "大興-楊鎮龍",
         "dynasty_id": 156,
         "dynasty_name": "大興",
         "name": "楊鎮龍"
     },
     {
-        "id": 582,
+        "id": "羅平-陳空崖",
         "dynasty_id": 157,
         "dynasty_name": "羅平",
         "name": "陳空崖"
     },
     {
-        "id": 583,
+        "id": "其他-陳慶安",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "陳慶安"
     },
     {
-        "id": 584,
+        "id": "其他-周子旺",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "周子旺"
     },
     {
-        "id": 585,
+        "id": "其他-朱光卿",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱光卿"
     },
     {
-        "id": 586,
+        "id": "宋-徐壽輝",
         "dynasty_id": 158,
         "dynasty_name": "宋",
         "name": "徐壽輝"
     },
     {
-        "id": 587,
+        "id": "其他-趙普勝",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "趙普勝"
     },
     {
-        "id": 588,
+        "id": "大周-張士誠",
         "dynasty_id": 159,
         "dynasty_name": "大周",
         "name": "張士誠"
     },
     {
-        "id": 589,
+        "id": "宋-韓林兒",
         "dynasty_id": 160,
         "dynasty_name": "宋",
         "name": "韓林兒"
     },
     {
-        "id": 590,
+        "id": "漢-陳友諒",
         "dynasty_id": 161,
         "dynasty_name": "漢",
         "name": "陳友諒"
     },
     {
-        "id": 591,
+        "id": "漢-陳理",
         "dynasty_id": 161,
         "dynasty_name": "漢",
         "name": "陳理"
     },
     {
-        "id": 592,
+        "id": "其他-明玉珍",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "明玉珍"
     },
     {
-        "id": 593,
+        "id": "大夏-明玉珍",
         "dynasty_id": 162,
         "dynasty_name": "大夏",
         "name": "明玉珍"
     },
     {
-        "id": 594,
+        "id": "大夏-明昇",
         "dynasty_id": 162,
         "dynasty_name": "大夏",
         "name": "明昇"
     },
     {
-        "id": 595,
+        "id": "其他-朱元璋",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱元璋"
     },
     {
-        "id": 596,
+        "id": "其他-把匝剌瓦爾密",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "把匝剌瓦爾密"
     },
     {
-        "id": 597,
+        "id": "明-朱元璋",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明太祖",
@@ -4734,7 +4734,7 @@
         "final_regnal_year": "1398年"
     },
     {
-        "id": 598,
+        "id": "明-朱允炆",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明惠宗",
@@ -4743,7 +4743,7 @@
         "final_regnal_year": "1402年"
     },
     {
-        "id": 599,
+        "id": "明-朱棣",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明成祖",
@@ -4752,7 +4752,7 @@
         "final_regnal_year": "1424年"
     },
     {
-        "id": 600,
+        "id": "明-朱高熾",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明仁宗",
@@ -4761,7 +4761,7 @@
         "final_regnal_year": "1425年"
     },
     {
-        "id": 601,
+        "id": "明-朱瞻基",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明宣宗",
@@ -4770,7 +4770,7 @@
         "final_regnal_year": "1435年"
     },
     {
-        "id": 602,
+        "id": "明-朱祁鎮",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明英宗",
@@ -4779,7 +4779,7 @@
         "final_regnal_year": "1449年"
     },
     {
-        "id": 603,
+        "id": "明-朱祁鈺",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明代宗",
@@ -4788,7 +4788,7 @@
         "final_regnal_year": "1457年"
     },
     {
-        "id": 604,
+        "id": "明-朱祁鎮-2",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明英宗",
@@ -4797,7 +4797,7 @@
         "final_regnal_year": "1464年"
     },
     {
-        "id": 605,
+        "id": "明-朱見深",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明憲宗",
@@ -4806,7 +4806,7 @@
         "final_regnal_year": "1487年"
     },
     {
-        "id": 606,
+        "id": "明-朱祐樘",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明孝宗",
@@ -4815,7 +4815,7 @@
         "final_regnal_year": "1505年"
     },
     {
-        "id": 607,
+        "id": "明-朱厚照",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明武宗",
@@ -4824,7 +4824,7 @@
         "final_regnal_year": "1521年"
     },
     {
-        "id": 608,
+        "id": "明-朱厚熜",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明世宗",
@@ -4833,7 +4833,7 @@
         "final_regnal_year": "1566年"
     },
     {
-        "id": 609,
+        "id": "明-朱載坖",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明穆宗",
@@ -4842,7 +4842,7 @@
         "final_regnal_year": "1572年"
     },
     {
-        "id": 610,
+        "id": "明-朱祤鈞",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明神宗",
@@ -4851,7 +4851,7 @@
         "final_regnal_year": "1620年"
     },
     {
-        "id": 611,
+        "id": "明-朱常洛",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明光宗",
@@ -4860,7 +4860,7 @@
         "final_regnal_year": "1620年"
     },
     {
-        "id": 612,
+        "id": "明-朱由校",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明熹宗",
@@ -4869,7 +4869,7 @@
         "final_regnal_year": "1627年"
     },
     {
-        "id": 613,
+        "id": "明-朱由檢",
         "dynasty_id": 163,
         "dynasty_name": "明",
         "title": "明思宗",
@@ -4878,247 +4878,247 @@
         "final_regnal_year": "1644年"
     },
     {
-        "id": 614,
+        "id": "其他-彭玉琳",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "彭玉琳"
     },
     {
-        "id": 615,
+        "id": "其他-田九成",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "田九成"
     },
     {
-        "id": 616,
+        "id": "其他-范玉",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "范玉"
     },
     {
-        "id": 617,
+        "id": "其他-黎餓",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黎餓"
     },
     {
-        "id": 618,
+        "id": "其他-明本",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "明本"
     },
     {
-        "id": 619,
+        "id": "太平-陳鑑胡",
         "dynasty_id": 164,
         "dynasty_name": "太平",
         "name": "陳鑑胡"
     },
     {
-        "id": 620,
+        "id": "其他-黃蕭養",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黃蕭養"
     },
     {
-        "id": 621,
+        "id": "明-朱徽煠",
         "dynasty_id": 165,
         "dynasty_name": "明",
         "name": "朱徽煠"
     },
     {
-        "id": 622,
+        "id": "元-也先",
         "dynasty_id": 166,
         "dynasty_name": "元",
         "name": "也先"
     },
     {
-        "id": 623,
+        "id": "其他-李珍-2",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李珍"
     },
     {
-        "id": 624,
+        "id": "極樂-王斌",
         "dynasty_id": 167,
         "dynasty_name": "極樂",
         "name": "王斌"
     },
     {
-        "id": 625,
+        "id": "其他-李添保",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李添保"
     },
     {
-        "id": 626,
+        "id": "其他-李真、宋普貴",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李真、宋普貴"
     },
     {
-        "id": 627,
+        "id": "漢-劉通",
         "dynasty_id": 168,
         "dynasty_name": "漢",
         "name": "劉通"
     },
     {
-        "id": 628,
+        "id": "其他-曹甫",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "曹甫"
     },
     {
-        "id": 629,
+        "id": "明-朱宸濠",
         "dynasty_id": 169,
         "dynasty_name": "明",
         "name": "朱宸濠"
     },
     {
-        "id": 630,
+        "id": "其他-段鋹",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "段鋹"
     },
     {
-        "id": 631,
+        "id": "其他-樊紳",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "樊紳"
     },
     {
-        "id": 632,
+        "id": "其他-田斌",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "田斌"
     },
     {
-        "id": 633,
+        "id": "飛龍-張璉",
         "dynasty_id": 170,
         "dynasty_name": "飛龍",
         "name": "張璉"
     },
     {
-        "id": 634,
+        "id": "其他-馬相",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "馬相"
     },
     {
-        "id": 635,
+        "id": "大唐-蔡伯貫",
         "dynasty_id": 171,
         "dynasty_name": "大唐",
         "name": "蔡伯貫"
     },
     {
-        "id": 636,
+        "id": "其他-僧省悟",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "僧省悟"
     },
     {
-        "id": 637,
+        "id": "其他-李新",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李新"
     },
     {
-        "id": 638,
+        "id": "其他-李文",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李文"
     },
     {
-        "id": 639,
+        "id": "大梁-奢崇明",
         "dynasty_id": 172,
         "dynasty_name": "大梁",
         "name": "奢崇明"
     },
     {
-        "id": 640,
+        "id": "其他-劉應選",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉應選"
     },
     {
-        "id": 641,
+        "id": "其他-徐鴻儒",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "徐鴻儒"
     },
     {
-        "id": 642,
+        "id": "其他-鄭振明",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "鄭振明"
     },
     {
-        "id": 643,
+        "id": "其他-万俟德",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "万俟德"
     },
     {
-        "id": 644,
+        "id": "其他-楊桓、楊從儒",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "楊桓、楊從儒"
     },
     {
-        "id": 645,
+        "id": "其他-不可考",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "不可考"
     },
     {
-        "id": 646,
+        "id": "其他-張惟元",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張惟元"
     },
     {
-        "id": 647,
+        "id": "其他-李盛明",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李盛明"
     },
     {
-        "id": 648,
+        "id": "其他-高迎祥",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "高迎祥"
     },
     {
-        "id": 649,
+        "id": "其他-張普薇",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張普薇"
     },
     {
-        "id": 650,
+        "id": "大順-李自成",
         "dynasty_id": 173,
         "dynasty_name": "大順",
         "name": "李自成"
     },
     {
-        "id": 651,
+        "id": "其他-朱慈烺",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱慈烺"
     },
     {
-        "id": 652,
+        "id": "其他-朱慈炯",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱慈炯"
     },
     {
-        "id": 653,
+        "id": "大西-張獻忠",
         "dynasty_id": 174,
         "dynasty_name": "大西",
         "name": "張獻忠"
     },
     {
-        "id": 654,
+        "id": "南明-朱由崧",
         "dynasty_id": 175,
         "dynasty_name": "南明",
         "title": "明安宗",
@@ -5127,7 +5127,7 @@
         "final_regnal_year": "1645年"
     },
     {
-        "id": 655,
+        "id": "南明-朱聿鍵",
         "dynasty_id": 175,
         "dynasty_name": "南明",
         "title": "明紹宗",
@@ -5136,7 +5136,7 @@
         "final_regnal_year": "1646年"
     },
     {
-        "id": 656,
+        "id": "南明-朱由榔",
         "dynasty_id": 175,
         "dynasty_name": "南明",
         "title": "明昭宗",
@@ -5145,43 +5145,43 @@
         "final_regnal_year": "1662年"
     },
     {
-        "id": 657,
+        "id": "南明-朱亨嘉",
         "dynasty_id": 176,
         "dynasty_name": "南明",
         "name": "朱亨嘉"
     },
     {
-        "id": 658,
+        "id": "其他-朱常瀛",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱常瀛"
     },
     {
-        "id": 659,
+        "id": "南明-朱以海",
         "dynasty_id": 177,
         "dynasty_name": "南明",
         "name": "朱以海"
     },
     {
-        "id": 660,
+        "id": "其他-？-8",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "？"
     },
     {
-        "id": 661,
+        "id": "南明-朱聿𨮁",
         "dynasty_id": 178,
         "dynasty_name": "南明",
         "name": "朱聿𨮁"
     },
     {
-        "id": 662,
+        "id": "南明-朱常清",
         "dynasty_id": 179,
         "dynasty_name": "南明",
         "name": "朱常清"
     },
     {
-        "id": 663,
+        "id": "明鄭-鄭成功",
         "dynasty_id": 180,
         "dynasty_name": "明鄭",
         "title": "延平武王",
@@ -5190,7 +5190,7 @@
         "final_regnal_year": "1662年"
     },
     {
-        "id": 664,
+        "id": "明鄭-鄭經",
         "dynasty_id": 180,
         "dynasty_name": "明鄭",
         "title": "延平文王",
@@ -5199,7 +5199,7 @@
         "final_regnal_year": "1681年"
     },
     {
-        "id": 665,
+        "id": "明鄭-鄭克塽",
         "dynasty_id": 180,
         "dynasty_name": "明鄭",
         "name": "鄭克塽",
@@ -5207,13 +5207,13 @@
         "final_regnal_year": "1683年"
     },
     {
-        "id": 666,
+        "id": "後漢-劉公顯",
         "dynasty_id": 181,
         "dynasty_name": "後漢",
         "name": "劉公顯"
     },
     {
-        "id": 667,
+        "id": "後金-努爾哈赤",
         "dynasty_id": 182,
         "dynasty_name": "後金",
         "name": "努爾哈赤",
@@ -5221,7 +5221,7 @@
         "final_regnal_year": "1626年"
     },
     {
-        "id": 668,
+        "id": "後金-皇太極",
         "dynasty_id": 182,
         "dynasty_name": "後金",
         "name": "皇太極",
@@ -5229,7 +5229,7 @@
         "final_regnal_year": "1643年"
     },
     {
-        "id": 669,
+        "id": "清-皇太極",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清太宗",
@@ -5238,7 +5238,7 @@
         "final_regnal_year": "1643年"
     },
     {
-        "id": 670,
+        "id": "清-福臨",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清世祖",
@@ -5247,7 +5247,7 @@
         "final_regnal_year": "1661年"
     },
     {
-        "id": 671,
+        "id": "清-玄燁",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清聖祖",
@@ -5256,7 +5256,7 @@
         "final_regnal_year": "1722年"
     },
     {
-        "id": 672,
+        "id": "清-胤禛",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清世宗",
@@ -5265,7 +5265,7 @@
         "final_regnal_year": "1735年"
     },
     {
-        "id": 673,
+        "id": "清-弘曆",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清高宗",
@@ -5274,7 +5274,7 @@
         "final_regnal_year": "1796年"
     },
     {
-        "id": 674,
+        "id": "清-顒琰",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清仁宗",
@@ -5283,7 +5283,7 @@
         "final_regnal_year": "1820年"
     },
     {
-        "id": 675,
+        "id": "清-旻寧",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清宣宗",
@@ -5292,7 +5292,7 @@
         "final_regnal_year": "1850年"
     },
     {
-        "id": 676,
+        "id": "清-奕詝",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清文宗",
@@ -5301,7 +5301,7 @@
         "final_regnal_year": "1861年"
     },
     {
-        "id": 677,
+        "id": "清-載淳",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清穆宗",
@@ -5310,7 +5310,7 @@
         "final_regnal_year": "1875年"
     },
     {
-        "id": 678,
+        "id": "清-載湉",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清德宗",
@@ -5319,7 +5319,7 @@
         "final_regnal_year": "1908年"
     },
     {
-        "id": 679,
+        "id": "清-溥儀",
         "dynasty_id": 183,
         "dynasty_name": "清",
         "title": "清宣統帝",
@@ -5328,469 +5328,469 @@
         "final_regnal_year": "1911年"
     },
     {
-        "id": 680,
+        "id": "其他-秦尚行",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "秦尚行"
     },
     {
-        "id": 681,
+        "id": "其他-劉守分",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉守分"
     },
     {
-        "id": 682,
+        "id": "大順-宮文彩",
         "dynasty_id": 184,
         "dynasty_name": "大順",
         "name": "宮文彩"
     },
     {
-        "id": 683,
+        "id": "其他-胡守龍",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "胡守龍"
     },
     {
-        "id": 684,
+        "id": "其他-蔣爾恂",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "蔣爾恂"
     },
     {
-        "id": 685,
+        "id": "其他-王光代",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王光代"
     },
     {
-        "id": 686,
+        "id": "其他-張華山",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張華山"
     },
     {
-        "id": 687,
+        "id": "其他-郭應銓",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "郭應銓"
     },
     {
-        "id": 688,
+        "id": "其他-孫可望",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "孫可望"
     },
     {
-        "id": 689,
+        "id": "其他-金聲桓",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "金聲桓"
     },
     {
-        "id": 690,
+        "id": "其他-朱鴻基",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱鴻基"
     },
     {
-        "id": 691,
+        "id": "其他-虞允",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "虞允"
     },
     {
-        "id": 692,
+        "id": "其他-蕭惟堂",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "蕭惟堂"
     },
     {
-        "id": 693,
+        "id": "其他-王耀祖",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王耀祖"
     },
     {
-        "id": 694,
+        "id": "其他-楊起隆",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "楊起隆"
     },
     {
-        "id": 695,
+        "id": "吳周-吳三桂",
         "dynasty_id": 185,
         "dynasty_name": "吳周",
         "name": "吳三桂"
     },
     {
-        "id": 696,
+        "id": "吳周-吳世璠",
         "dynasty_id": 185,
         "dynasty_name": "吳周",
         "name": "吳世璠"
     },
     {
-        "id": 697,
+        "id": "其他-耿精忠",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "耿精忠"
     },
     {
-        "id": 698,
+        "id": "其他-魏枝葉",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "魏枝葉"
     },
     {
-        "id": 699,
+        "id": "其他-李天極、朱六非",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李天極、朱六非"
     },
     {
-        "id": 700,
+        "id": "其他-錢寶通",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "錢寶通"
     },
     {
-        "id": 701,
+        "id": "其他-張念一",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張念一"
     },
     {
-        "id": 702,
+        "id": "大明-朱一貴",
         "dynasty_id": 186,
         "dynasty_name": "大明",
         "name": "朱一貴"
     },
     {
-        "id": 703,
+        "id": "其他-林爽文",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "林爽文"
     },
     {
-        "id": 704,
+        "id": "其他-陳周全",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "陳周全"
     },
     {
-        "id": 705,
+        "id": "其他-聶傑人、張正謨",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "聶傑人、張正謨"
     },
     {
-        "id": 706,
+        "id": "其他-林之華、覃加耀",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "林之華、覃加耀"
     },
     {
-        "id": 707,
+        "id": "其他-王聰兒",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王聰兒"
     },
     {
-        "id": 708,
+        "id": "其他-王囊仙",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王囊仙"
     },
     {
-        "id": 709,
+        "id": "其他-韋朝元",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "韋朝元"
     },
     {
-        "id": 710,
+        "id": "其他-黎樹",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黎樹"
     },
     {
-        "id": 711,
+        "id": "其他-王大叔",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王大叔"
     },
     {
-        "id": 712,
+        "id": "其他-蔡牽",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "蔡牽"
     },
     {
-        "id": 713,
+        "id": "其他-陳紀傳",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "陳紀傳"
     },
     {
-        "id": 714,
+        "id": "大明-李文成",
         "dynasty_id": 187,
         "dynasty_name": "大明",
         "name": "李文成"
     },
     {
-        "id": 715,
+        "id": "後明-朱毛俚",
         "dynasty_id": 188,
         "dynasty_name": "後明",
         "name": "朱毛俚"
     },
     {
-        "id": 716,
+        "id": "其他-馬進忠",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "馬進忠"
     },
     {
-        "id": 717,
+        "id": "其他-楊良斌",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "楊良斌"
     },
     {
-        "id": 718,
+        "id": "其他-趙金龍",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "趙金龍"
     },
     {
-        "id": 719,
+        "id": "其他-張丙、許成",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "張丙、許成"
     },
     {
-        "id": 720,
+        "id": "其他-黃城",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黃城"
     },
     {
-        "id": 721,
+        "id": "其他-梁辦、吳扁、陳委",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "梁辦、吳扁、陳委"
     },
     {
-        "id": 722,
+        "id": "其他-劉仲、蔡恭",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉仲、蔡恭"
     },
     {
-        "id": 723,
+        "id": "其他-藍正樽",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "藍正樽"
     },
     {
-        "id": 724,
+        "id": "太平天國-洪秀全",
         "dynasty_id": 189,
         "dynasty_name": "太平天國",
         "name": "洪秀全"
     },
     {
-        "id": 725,
+        "id": "其他-彭運洪",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "彭運洪"
     },
     {
-        "id": 726,
+        "id": "其他-黃德美",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黃德美"
     },
     {
-        "id": 727,
+        "id": "其他-林恭",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "林恭"
     },
     {
-        "id": 728,
+        "id": "其他-劉麗川",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "劉麗川"
     },
     {
-        "id": 729,
+        "id": "其他-林萬青",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "林萬青"
     },
     {
-        "id": 730,
+        "id": "其他-陳開",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "陳開"
     },
     {
-        "id": 731,
+        "id": "大成-陳開",
         "dynasty_id": 190,
         "dynasty_name": "大成",
         "name": "陳開"
     },
     {
-        "id": 732,
+        "id": "其他-楊龍喜",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "楊龍喜"
     },
     {
-        "id": 733,
+        "id": "其他-朱洪英、胡有祿",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱洪英、胡有祿"
     },
     {
-        "id": 734,
+        "id": "其他-鄺經全至",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "鄺經全至"
     },
     {
-        "id": 735,
+        "id": "其他-杜文秀",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "杜文秀"
     },
     {
-        "id": 736,
+        "id": "其他-朱明月",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱明月"
     },
     {
-        "id": 737,
+        "id": "其他-李永和",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "李永和"
     },
     {
-        "id": 738,
+        "id": "其他-宋繼鵬",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "宋繼鵬"
     },
     {
-        "id": 739,
+        "id": "其他-黃正倫",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "黃正倫"
     },
     {
-        "id": 740,
+        "id": "其他-王守清",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "王守清"
     },
     {
-        "id": 741,
+        "id": "其他-穆生華",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "穆生華"
     },
     {
-        "id": 742,
+        "id": "臺灣民主國-唐景崧、劉永福",
         "dynasty_id": 191,
         "dynasty_name": "臺灣民主國",
         "name": "唐景崧、劉永福"
     },
     {
-        "id": 743,
+        "id": "其他-朱紅燈",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "朱紅燈"
     },
     {
-        "id": 744,
+        "id": "其他-溥儁",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "溥儁"
     },
     {
-        "id": 745,
+        "id": "其他-大開、陳魁鰲",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "大開、陳魁鰲"
     },
     {
-        "id": 746,
+        "id": "其他-龔春臺",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "龔春臺"
     },
     {
-        "id": 747,
+        "id": "大蒙古國-八世哲布尊丹巴呼圖克圖",
         "dynasty_id": 192,
         "dynasty_name": "大蒙古國",
         "name": "八世哲布尊丹巴呼圖克圖"
     },
     {
-        "id": 748,
+        "id": "中華帝國-袁世凱",
         "dynasty_id": 193,
         "dynasty_name": "中華帝國",
         "name": "袁世凱"
     },
     {
-        "id": 749,
+        "id": "其他-呂光",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "呂光"
     },
     {
-        "id": 750,
+        "id": "大清-察都·若巴",
         "dynasty_id": 194,
         "dynasty_name": "大清",
         "name": "察都·若巴"
     },
     {
-        "id": 751,
+        "id": "滿洲國-溥儀",
         "dynasty_id": 195,
         "dynasty_name": "滿洲國",
         "name": "溥儀"
     },
     {
-        "id": 752,
+        "id": "其他-聶真娃",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "聶真娃"
     },
     {
-        "id": 753,
+        "id": "其他-韓欲明",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "韓欲明"
     },
     {
-        "id": 754,
+        "id": "新明國-馬士偉",
         "dynasty_id": 196,
         "dynasty_name": "新明國",
         "name": "馬士偉"
     },
     {
-        "id": 755,
+        "id": "其他-薛幹臣",
         "dynasty_id": 198,
         "dynasty_name": "其他",
         "name": "薛幹臣"
     },
     {
-        "id": 756,
+        "id": "滿洲國-溥儀-2",
         "dynasty_id": 197,
         "dynasty_name": "滿洲國",
         "name": "溥儀"
     },
     {
-        "id": 757,
+        "id": "其他-？-9",
         "name": "？",
         "dynasty_id": 198,
         "dynasty_name": "其他"

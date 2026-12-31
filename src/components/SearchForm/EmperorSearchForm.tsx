@@ -69,7 +69,7 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
         .map((emperor) => [emperor[1], emperor])
     ).values(),
   ].map((emperor) => ({
-    value: String(emperor[0]),
+    value: emperor[0],
     label: emperor[1],
   }));
 
