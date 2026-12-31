@@ -13,6 +13,39 @@ export function formatEraYear(year: number): string {
   return `${tensText}${DIGITS[(year % 10) - 1] ?? ''}年`;
 }
 
+/** Formats a number up to 9999, e.g. 25 as 二十五 and 1300 as 一千三百 */
+export function toChineseNumber(value: number): string {
+  let text = '';
+  [1000, 100, 10, 1].forEach((unit, index) => {
+    const digit = Math.floor(value / unit) % 10;
+    if (digit > 0) {
+      text += DIGITS[digit - 1] + ['千', '百', '十', ''][index];
+    } else if (text && !text.endsWith('零') && value % unit > 0) {
+      // Zeros are only written between other digits, e.g. 一千零五
+      text += '零';
+    }
+  });
+  return text.replace(/^一十/, '十') || '零';
+}
+
+/** Writes the numbers of a text for vertical columns, e.g. 前140年 as 前一四〇年 and 12月 as 十二月 */
+export const toChineseDigits = (text: string) =>
+  text.replace(/\d+(年?)/g, (match, suffix) => {
+    const digits = match.slice(0, match.length - suffix.length);
+    // Years are written digit by digit
+    return suffix || digits.length > 2
+      ? [...digits].map((digit) => `〇${DIGITS}`[Number(digit)]).join('') + suffix
+      : toChineseNumber(Number(digits));
+  });
+
+/** Formats a period for vertical columns, e.g. 前一四〇年至前一三五年 */
+export function formatPeriod(start: string, end: string): string {
+  if (start === end) {
+    return start === '？' ? '起訖年份不詳' : toChineseDigits(start);
+  }
+  return `${toChineseDigits(start)}至${toChineseDigits(end)}`;
+}
+
 /** Formats a year of the common era. BC years are negative. */
 export const formatCommonYear = (year: number) => (year < 0 ? `公元前${-year}年` : `公元${year}年`);
 

@@ -1,0 +1,32 @@
+.footer {
+  margin-top: 64px;
+}
+
+.painting {
+  display: block;
+  width: 100%;
+  height: max(480px, 35.4vw);
+  object-fit: cover;
+  object-position: 60% 100%;
+}
+
+.credit {
+  max-width: 1240px;
+  padding: 18px 24px 22px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+
+.credit a {
+  color: inherit;
+}
+
+@media (max-width: 1000px) {
+  .painting {
+    height: 260px;
+  }
+
+  .credit {
+    padding: 14px 16px 20px;
+  }
+}

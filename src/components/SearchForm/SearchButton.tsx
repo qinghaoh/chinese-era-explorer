@@ -4,19 +4,12 @@ import { IconSearch } from '@tabler/icons-react';
 interface SearchButtonProps {
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
+  size?: 'md' | 'lg';
 }
 
-function SearchButton({ type = 'button', disabled }: SearchButtonProps) {
+function SearchButton({ type = 'button', disabled, size = 'md' }: SearchButtonProps) {
   return (
-    <Button
-      type={type}
-      disabled={disabled}
-      color="#288c80"
-      radius="md"
-      leftSection={<IconSearch size={18} />}
-      autoContrast
-      size="md"
-    >
+    <Button type={type} disabled={disabled} leftSection={<IconSearch size={18} />} size={size}>
       搜索
     </Button>
   );

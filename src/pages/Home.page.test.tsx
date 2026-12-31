@@ -1,5 +1,5 @@
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { act, render, screen, userEvent, waitFor } from '@test-utils';
+import { act, render, screen, userEvent, waitFor, within } from '@test-utils';
 import { HomePage } from './Home.page';
 
 const NO_RESULTS = '沒有找到符合條件的年號';
@@ -7,7 +7,7 @@ const WAIT = { timeout: 10000 };
 
 const submit = () => userEvent.click(screen.getByRole('button', { name: '搜索' }));
 const openTab = (name: string) => userEvent.click(screen.getByRole('tab', { name }));
-const findEra = (name: string) => screen.findByRole('heading', { name, level: 1 }, WAIT);
+const findEra = (name: string) => screen.findByRole('heading', { name, level: 3 }, WAIT);
 
 async function renderPage(url = '/') {
   const router = createMemoryRouter([{ path: '/', element: <HomePage /> }], {
@@ -40,13 +40,13 @@ describe('HomePage', () => {
   it('converts a year of an era', async () => {
     await renderPage();
     await searchName('康熙十二年');
-    expect(await screen.findByText('康熙十二年 = 公元1673年', {}, WAIT)).toBeInTheDocument();
+    expect(await screen.findByText('康熙十二年，即公元一六七三年', {}, WAIT)).toBeInTheDocument();
   }, 20000);
 
   it('shows the year of each era when a single year is searched', async () => {
     await renderPage('/?from=1673&to=1673');
-    expect(await screen.findByText('康熙十二年 = 公元1673年', {}, WAIT)).toBeInTheDocument();
-    expect(await screen.findByText('永曆二十七年 = 公元1673年', {}, WAIT)).toBeInTheDocument();
+    expect(await screen.findByText('康熙十二年，即公元一六七三年', {}, WAIT)).toBeInTheDocument();
+    expect(await screen.findByText('永曆二十七年，即公元一六七三年', {}, WAIT)).toBeInTheDocument();
   }, 20000);
 
   it('tells the user when nothing is found', async () => {
@@ -87,16 +87,38 @@ describe('HomePage', () => {
     await userEvent.click(await screen.findByRole('button', { name: '3' }, WAIT));
     expect(screen.getByRole('button', { name: '3' })).toHaveAttribute('aria-current', 'page');
 
+    await searchName('建');
+    expect(await screen.findByRole('heading', { name: /^搜索結果/ }, WAIT)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '1' })).toHaveAttribute('aria-current', 'page');
+
+    // A single page has no buttons
     await searchName('咸豐');
     expect(await findEra('咸豐')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '1' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByRole('navigation', { name: '分頁' })).not.toBeInTheDocument();
+  }, 20000);
+
+  it('opens a well-known era from the list below the search', async () => {
+    await renderPage();
+    const nav = await screen.findByRole('navigation', { name: '著名年號' }, WAIT);
+    const scroll = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
+    await userEvent.click(within(nav).getByRole('link', { name: /^康熙/ }));
+    expect(await findEra('康熙')).toBeInTheDocument();
+    // The results are above the links
+    expect(scroll).toHaveBeenCalledOnce();
+    scroll.mockRestore();
+    expect(screen.getByLabelText('年號')).toHaveValue('康熙');
+    expect(screen.getByRole('heading', { name: /^康熙\s*共.*條$/, level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: '著名年號' })).toBeInTheDocument();
   }, 20000);
 
   describe('links', () => {
     it('opens a search by name', async () => {
+      const scroll = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
       await renderPage('/?name=咸豐');
       expect(await findEra('咸豐')).toBeInTheDocument();
       expect(screen.getByLabelText('年號')).toHaveValue('咸豐');
+      expect(scroll).not.toHaveBeenCalled();
+      scroll.mockRestore();
     }, 20000);
 
     it('opens a search by years', async () => {
@@ -153,7 +175,7 @@ describe('HomePage', () => {
       expect(await findBlock(/^東晉 隆安，/)).toBeInTheDocument();
       expect(screen.getByText('公元400年：11 個年號')).toBeInTheDocument();
       expect(
-        await screen.findByText('隆安四年 = 公元400年', { selector: 'p' }, WAIT)
+        await screen.findByText('隆安四年，即公元四〇〇年', { selector: 'p' }, WAIT)
       ).toBeVisible();
       // The results of the search are not displayed below the timeline
       expect(screen.queryByRole('heading', { name: '咸豐' })).not.toBeInTheDocument();
@@ -171,7 +193,7 @@ describe('HomePage', () => {
       await renderPage('/?timeline=300..440&year=400');
       await userEvent.click(await findBlock(/^前秦 建元，/));
       expect(await findEra('建元')).toBeInTheDocument();
-      expect(screen.getByText('建元元年 = 公元365年', { selector: 'p' })).toBeInTheDocument();
+      expect(screen.getByText('建元元年，即公元三六五年', { selector: 'p' })).toBeInTheDocument();
       await userEvent.click(screen.getByRole('button', { name: /^興寧三年/ }));
       expect(await findEra('興寧')).toBeInTheDocument();
     }, 20000);

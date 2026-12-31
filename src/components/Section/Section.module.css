@@ -1,0 +1,48 @@
+.section {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 34px;
+  padding-top: 84px;
+}
+
+.title {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-brush);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.title small {
+  margin-block-start: 0;
+  margin-inline-start: 16px;
+  font-family: var(--mantine-font-family);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .section {
+    display: block;
+    padding-top: 50px;
+  }
+
+  .title {
+    margin-bottom: 22px;
+    font-size: 32px;
+    writing-mode: horizontal-tb;
+  }
+
+  .title small {
+    font-size: 16px;
+  }
+}

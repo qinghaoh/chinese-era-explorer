@@ -1,6 +1,10 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Container, Grid, Group, Text, Title } from '@mantine/core';
+import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
+import { Text } from '@mantine/core';
+import Hero from '../components/Hero/Hero';
+import Footer from '../components/Footer/Footer';
+import Section from '../components/Section/Section';
+import FamousEras from '../components/FamousEras/FamousEras';
 import { ChineseEra, Emperor, Search, TimelineView } from '../types';
 import {
   parseSearch,
@@ -9,11 +13,11 @@ import {
   toTimelineParams,
 } from '../utils/searchParams';
 import { findEras } from '../utils/searchUtils';
+import classes from './Home.module.css';
 
 const SearchTabs = lazy(() => import('../components/SearchForm/SearchTabs'));
-const ChineseEraCard = lazy(() => import('../components/EraComponents/ChineseEraCard'));
 const Timeline = lazy(() => import('../components/Timeline/Timeline'));
-const Pagination = lazy(() => import('../components/EraComponents/Pagination'));
+const EraResults = lazy(() => import('../components/EraComponents/EraResults'));
 
 export function HomePage() {
   // Data loaded from JSON files
@@ -39,9 +43,6 @@ export function HomePage() {
       });
   }, []);
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(10);
-
   // Searching before the data is loaded would wrongly report no results
   const isDataLoaded = erasData.length > 0 && emperorsData.length > 0;
 
@@ -66,9 +67,16 @@ export function HomePage() {
     [search, isDataLoaded, erasData, emperorsData]
   );
 
+  // The links are below the results, so show the form and the results after each search.
+  // A shared link opens at the top, and the back button returns to the previous position.
+  const mainRef = useRef<HTMLElement>(null);
+  const { key: locationKey } = useLocation();
+  const navigationType = useNavigationType();
   useEffect(() => {
-    setCurrentPage(1);
-  }, [search]);
+    if (search && navigationType !== 'POP') {
+      mainRef.current?.scrollIntoView();
+    }
+  }, [locationKey]);
 
   const handleSearch = (newSearch: Search) => {
     const newParams = new URLSearchParams(toSearchParams(newSearch));
@@ -92,32 +100,14 @@ export function HomePage() {
     setSearchParams(toTimelineParams(view), { replace: true });
   };
 
-  const handleItemsPerPageChange = (value: number) => {
-    setItemsPerPage(value);
-    setCurrentPage(1);
-  };
-
-  // Pagination controls
-  const lastPageIndex = currentPage * itemsPerPage;
-  const firstPageIndex = lastPageIndex - itemsPerPage;
-  const currentEraResults = (eraResults ?? []).slice(firstPageIndex, lastPageIndex);
-
-  // Function to change page
-  const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
-
   if (error) {
     return <div>Error: {error}</div>; // Displaying the error in the UI
   }
 
   return (
     <>
-      <Container size="xl" mt={40}>
-        <Group justify="center" mb="lg">
-          <Title py="xl" my="xl">
-            中國年號查詢
-          </Title>
-        </Group>
-
+      <Hero />
+      <main ref={mainRef} className={classes.main}>
         <Suspense fallback={<div>搜索界面加載中...</div>}>
           {isDataLoaded ? (
             <SearchTabs
@@ -143,40 +133,29 @@ export function HomePage() {
         </Suspense>
 
         {eraResults?.length === 0 && (
-          <Text ta="center" role="status">
+          <Text ta="center" size="xl" my={48} role="status">
             沒有找到符合條件的年號
           </Text>
         )}
 
-        {!timelineView && (
-          <>
-            <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} my="xl">
-              {currentEraResults.map(({ era, year }) => {
-                const emperor = emperorsById.get(era.emperor_id);
-                return (
-                  emperor && (
-                    <Grid.Col span={{ base: 12, md: 6, lg: 4 }} key={era.id}>
-                      <Suspense fallback={<div>搜索結果加載中...</div>}>
-                        <ChineseEraCard era={era} emperor={emperor} year={year} />
-                      </Suspense>
-                    </Grid.Col>
-                  )
-                );
-              })}
-            </Grid>
-
-            <Suspense fallback={<div>頁碼加載中...</div>}>
-              <Pagination
-                itemsPerPage={itemsPerPage}
-                totalItems={eraResults?.length ?? 0}
-                paginate={paginate}
-                currentPage={currentPage}
-                setItemsPerPage={handleItemsPerPageChange}
-              />
-            </Suspense>
-          </>
+        {eraResults && eraResults.length > 0 && (
+          <Suspense fallback={<div>搜索結果加載中...</div>}>
+            <EraResults
+              // Returns to the first page on a new search
+              key={searchParams.toString()}
+              results={eraResults}
+              emperorsById={emperorsById}
+            />
+          </Suspense>
         )}
-      </Container>
+
+        {isDataLoaded && !timelineView && (
+          <Section title="著名年號">
+            <FamousEras eras={erasData} emperorsById={emperorsById} />
+          </Section>
+        )}
+      </main>
+      <Footer />
     </>
   );
 }

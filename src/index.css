@@ -1,0 +1,41 @@
+@import url('./assets/fonts/fonts.css');
+
+:root {
+  /* Ink, old silk and paper, and the mineral pigments cinnabar and azurite */
+  --ink: #1a1611;
+  --ink-soft: #40372a;
+  --silk: #b8a583;
+  --paper: #e4d8bd;
+  --paper-light: #eee5cf;
+  --cinnabar: #a2392b;
+  --cinnabar-dark: #74190e;
+  --azurite: #1f5673;
+  --font-brush: 'Era Brush', 'Era Brush More', 'Era Serif', 'Era Serif More', 'Kaiti TC', DFKai-SB,
+    serif;
+}
+
+/* The surfaces of the Mantine components */
+:root[data-mantine-color-scheme='light'] {
+  --mantine-color-default: var(--paper);
+  --mantine-color-default-hover: var(--paper-light);
+  --mantine-color-default-border: transparent;
+  --mantine-color-body: var(--paper-light);
+  --mantine-color-placeholder: #6b5c42;
+  --mantine-color-error: var(--cinnabar-dark);
+}
+
+body {
+  overflow-x: clip;
+  color: var(--ink);
+  background: var(--silk);
+}
+
+::selection {
+  color: #fff;
+  background: var(--cinnabar);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
