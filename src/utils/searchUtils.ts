@@ -27,7 +27,10 @@ export function findErasByYears(
   });
 }
 
-/** Finds eras by dynasty and emperor id. An empty id matches everything. */
+/**
+ * Finds eras by dynasty and emperor id. An empty id matches everything.
+ * If the emperor reigned more than once, the eras of all the reigns are included.
+ */
 export function findErasByEmperor(
   eras: ChineseEra[],
   emperors: Emperor[],
@@ -38,9 +41,19 @@ export function findErasByEmperor(
     return eras;
   }
 
+  const selected = emperors.find((emperor) => emperor.id === emperorId);
+
+  // Without a title, emperors with the same name can be different people.
+  const isSelected = (emperor: Emperor) =>
+    emperor.id === emperorId ||
+    (!!selected?.title &&
+      emperor.title === selected.title &&
+      emperor.name === selected.name &&
+      emperor.dynasty_id === selected.dynasty_id);
+
   return emperors
     .filter((emperor) =>
-      emperorId ? emperor.id === emperorId : String(emperor.dynasty_id) === dynastyId
+      emperorId ? isSelected(emperor) : String(emperor.dynasty_id) === dynastyId
     )
     .flatMap((emperor) => eras.filter((era) => era.emperor_id === emperor.id));
 }

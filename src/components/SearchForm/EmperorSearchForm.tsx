@@ -62,16 +62,11 @@ const EmperorSearchForm: React.FC<EmperorSearchProps> = ({ onSubmit }) => {
   }, [dynastiesData]);
 
   // Dynamic options for the emperor select based on selected dynasty
-  const emperorOptions = [
-    ...new Map(
-      (dynastiesData.find((d) => String(d.id) === form.values.dynasty)?.emperors || [])
-        .filter((emperor) => emperor[1] !== '？')
-        .map((emperor) => [emperor[1], emperor])
-    ).values(),
-  ].map((emperor) => ({
-    value: emperor[0],
-    label: emperor[1],
-  }));
+  const emperorOptions = (
+    dynastiesData.find((d) => String(d.id) === form.values.dynasty)?.emperors || []
+  )
+    .filter(([, label]) => label !== '？')
+    .map(([value, label]) => ({ value, label }));
 
   if (error) {
     return <div>Error: {error}</div>; // Displaying the error in the UI
