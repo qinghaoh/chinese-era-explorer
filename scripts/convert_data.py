@@ -223,6 +223,34 @@ def is_duplicate_emperor(curr_emperor, emperors):
     ) == emperors[-1].get("title", "")
 
 
+def load_other_dynasties() -> dict[tuple[str, str], dict[str, str]]:
+    """
+    Reads the dynasties of the emperors in the "others" CSV files.
+
+    - era: only set if the dynasty depends on the era, e.g. 朱泚 had two dynasties
+    - joins_existing: "yes" if the emperor succeeded in a dynasty that is already listed
+    """
+    path = Path(__file__).resolve().parent / "other_dynasties.csv"
+    with open(path, encoding="utf-8-sig") as file:
+        rows = list(csv.DictReader(file))
+    assignments = {(row["emperor"], row["era"]): row for row in rows}
+    if len(assignments) != len(rows):
+        raise ValueError(f"{path.name} lists an emperor twice")
+    return assignments
+
+
+OTHER_DYNASTIES = load_other_dynasties()
+used_other_dynasties = set()
+
+
+def find_other_dynasty(emperor_name: str, era_name: str):
+    for key in ((emperor_name, era_name), (emperor_name, "")):
+        if key in OTHER_DYNASTIES:
+            used_other_dynasties.add(key)
+            return OTHER_DYNASTIES[key]
+    return None
+
+
 def handle_other_dynasties(
     row_data: dict[str, str],
     emperor: dict[str, str],
@@ -242,8 +270,7 @@ def handle_other_dynasties(
         dynasty_name,
         display_name=None,
         element=None,
-        to_create_dynasty=True,
-        offset=1,
+        joins_existing=False,
     ):
         global dynasty_id, emperor_id
         nonlocal is_matched
@@ -269,7 +296,7 @@ def handle_other_dynasties(
 
             curr_emperor["dynasty_name"] = dynasty_name
 
-            if to_create_dynasty:
+            if not joins_existing:
                 curr_emperor["dynasty_id"] = dynasty_id
                 dynasty = {
                     "id": dynasty_id,
@@ -295,8 +322,10 @@ def handle_other_dynasties(
                 dynasties.append(dynasty)
                 dynasty_id += 1
             else:
-                curr_emperor["dynasty_id"] = dynasty_id - offset
-                dynasties[-offset]["emperors"].append(
+                # The latest dynasty with the name, e.g. 陳理 joins 漢 of 陳友諒
+                existing = next(d for d in reversed(dynasties) if d["name"] == dynasty_name)
+                curr_emperor["dynasty_id"] = existing["id"]
+                existing["emperors"].append(
                     [
                         curr_emperor["id"],
                         (
@@ -315,163 +344,6 @@ def handle_other_dynasties(
 
         return dynasty
 
-    # The emperor has more than dynasties. For example, 朱泚.
-    # This function also applies to 黃巢, who has one dynasty and one "other" dynasty.
-    def move_emperor_based_on_dynasty_dicts(
-        emperor_name: str, eras: dict[str, str], dynasty_display_names: dict[str, str]
-    ):
-        for era, dynasty_name in eras.items():
-            if row_data["name"] == era:
-                move_emperor_to_dynasty(
-                    emperor_name,
-                    dynasty_name,
-                    dynasty_display_names.get(dynasty_name, ""),
-                )
-                break
-
-    # The emperors are in succession of the given dynasty
-    # `offset` represents the number of dynasties separating the current emperor's dynasty
-    # from its first occurrence.
-    def move_successive_emperors_to_dynasty(
-        successive_emperors: list[str],
-        dynasty_name,
-        display_name="",
-        to_force_existing_dynasty=False,
-        offset=1,
-    ):
-        for idx, emperor_name in enumerate(successive_emperors):
-            if emperor and emperor["name"] == emperor_name:
-                if to_force_existing_dynasty:
-                    pass
-                move_emperor_to_dynasty(
-                    emperor_name,
-                    dynasty_name,
-                    display_name,
-                    None,
-                    False if to_force_existing_dynasty else idx == 0,
-                    offset,
-                )
-
-    move_emperor_to_dynasty("公孫述", "成家")
-    move_emperor_to_dynasty("劉盆子", "漢", "漢（赤眉軍）")
-    move_emperor_to_dynasty("公孫淵", "燕", "燕（公孫淵）")
-    move_emperor_to_dynasty("司馬倫", "晉", "晉（司馬倫）", "金")
-    move_emperor_to_dynasty("劉尼、張昌", "漢", "漢（劉尼）")
-    move_emperor_to_dynasty("司馬保", "晉", "晉（司馬保）", "金")
-    move_emperor_to_dynasty("句渠知", "大秦", "秦（句渠知）")
-    move_emperor_to_dynasty("張琚", "秦", "秦（張琚）")
-    move_emperor_to_dynasty("張育", "蜀", "蜀（張育）")
-    move_emperor_to_dynasty("張大豫", "涼", "涼（張大豫）")
-    move_emperor_to_dynasty("竇衝", "秦", "秦（竇衝）")
-    move_successive_emperors_to_dynasty(["翟遼", "翟釗"], "魏", "翟魏")
-    move_successive_emperors_to_dynasty(["桓玄", "桓謙"], "楚", "桓楚")
-    move_emperor_to_dynasty("慕容詳", "燕", "燕（慕容詳）")
-    move_emperor_to_dynasty("慕容麟", "燕", "燕（慕容麟）")
-    move_emperor_to_dynasty("蘭汗", "燕", "燕（蘭汗）")
-    move_emperor_to_dynasty("李寶", "涼", "後西涼")
-    move_emperor_to_dynasty("程道養", "蜀", "蜀（程道養）")
-    move_emperor_to_dynasty("楊難當", "大秦", "秦（楊難當）")
-    move_emperor_to_dynasty("劉渾", "楚", "楚（劉渾）")
-    move_emperor_to_dynasty("劉子勛", "宋", "宋（劉子勛）", "水")
-    move_emperor_to_dynasty("唐㝢之", "吳", "吳（唐㝢之）")
-    move_emperor_to_dynasty("元愉", "魏", "魏（元愉）", "水")
-    move_emperor_to_dynasty("莫折念生", "秦", "秦（莫折念生）")
-    move_emperor_to_dynasty("葛榮", "齊", "齊（葛榮）")
-    move_emperor_to_dynasty("蕭寶夤", "齊", "齊（蕭寶夤）")
-    move_emperor_to_dynasty("邢杲", "漢", "漢（邢杲）")
-    move_emperor_to_dynasty("万俟醜奴", "大趙", "趙（万俟醜奴）")
-    move_emperor_to_dynasty("元顥", "魏", "魏（元顥）", "水")
-    move_emperor_to_dynasty("元悅", "魏", "魏（元悅）", "水")
-    move_emperor_to_dynasty("蕭正德", "梁", "蕭正德", "火")
-    move_emperor_to_dynasty("侯景", "漢", "漢（侯景）")
-    move_emperor_to_dynasty("蕭紀", "梁", "梁（蕭紀）", "火")
-    move_emperor_to_dynasty("蕭莊", "梁", "梁（蕭莊）", "火")
-    move_emperor_to_dynasty("高紹義", "齊", "齊（高紹義）", "木")
-    move_emperor_to_dynasty("林士弘", "楚", "楚（林士弘）")
-    move_emperor_to_dynasty("竇建德", "夏", "夏（竇建德）")
-    move_emperor_to_dynasty("李密", "魏", "魏（李密）")
-    move_emperor_to_dynasty("劉武周", "漢", "漢（劉武周）")
-    move_emperor_to_dynasty("薛舉", "秦", "秦（薛舉）")
-    move_emperor_to_dynasty("李軌", "涼", "涼（李軌）")
-    move_emperor_to_dynasty("蕭銑", "梁", "梁（蕭銑）", "火")
-    move_emperor_to_dynasty("梁師都", "梁", "梁（梁師都）")
-    move_emperor_to_dynasty("宇文化及", "許", "許（宇文化及）")
-    move_emperor_to_dynasty("王世充", "鄭", "鄭（王世充）")
-    move_emperor_to_dynasty("朱粲", "楚", "楚（朱粲）")
-    move_emperor_to_dynasty("高開道", "燕", "燕（高開道）")
-    move_emperor_to_dynasty("沈法興", "梁", "梁（沈法興）")
-    move_emperor_to_dynasty("李子通", "吳", "吳（李子通）")
-    move_emperor_to_dynasty("輔公祏", "宋", "宋（輔公祏）")
-    move_emperor_to_dynasty("李重福", "唐", "唐（李重福）", "土")
-    move_successive_emperors_to_dynasty(
-        ["安祿山", "安慶緒", "史思明", "史朝義"], "大燕", "大燕（安祿山）"
-    )
-    move_emperor_to_dynasty("段子璋", "梁", "梁（段子璋）")
-    move_emperor_based_on_dynasty_dicts(
-        "朱泚", {"應天": "秦", "天皇": "漢"}, {"秦": "秦（朱泚）", "漢": "漢（朱泚）"}
-    )
-    move_emperor_to_dynasty("李希烈", "楚", "楚（李希烈）")
-    move_emperor_based_on_dynasty_dicts(
-        "黃巢", {"金統": "大齊"}, {"大齊": "大齊（黃巢）"}
-    )
-    move_emperor_to_dynasty("劉守光", "大燕", "大燕（劉守光）")
-    move_emperor_to_dynasty("李熅", "唐", "唐（李熅）", "土")
-    move_emperor_to_dynasty("董昌", "大越羅平")
-    move_emperor_to_dynasty("李茂貞", "岐")
-    move_emperor_to_dynasty("朱文進", "閩", "閩（朱文進）")
-    move_emperor_to_dynasty("張遇賢", "中天八國")
-    move_emperor_to_dynasty("李順", "大蜀", "蜀（李順）")
-    move_emperor_to_dynasty("王均", "大蜀", "蜀（王均）")
-    move_emperor_to_dynasty("王則", "安陽")
-    move_emperor_based_on_dynasty_dicts("儂智高", {"景瑞": "南天", "啟曆": "大南"}, {})
-    move_emperor_to_dynasty("趙旉", "南宋", "南宋（趙旉）", "火")
-    move_emperor_to_dynasty("劉豫", "大齊", "齊（劉豫）")
-    move_emperor_to_dynasty("阿謝", "自杞國")
-    move_emperor_to_dynasty("耶律留哥", "東遼")
-    move_emperor_to_dynasty("蒲鮮萬奴", "東夏")
-    move_successive_emperors_to_dynasty(
-        ["耶律廝不", "耶律乞奴", "耶律金山"], "東遼", "", True, 2
-    )
-    move_emperor_to_dynasty("楊鎮龍", "大興")
-    move_emperor_to_dynasty("陳空崖", "羅平")
-    move_emperor_to_dynasty("徐壽輝", "宋", "宋（徐壽輝）")
-    move_emperor_to_dynasty("張士誠", "大周", "大周（張士誠）")
-    move_emperor_to_dynasty("韓林兒", "宋", "宋（韓林兒）")
-    move_successive_emperors_to_dynasty(["陳友諒", "陳理"], "漢", "陳漢")
-    move_emperor_based_on_dynasty_dicts("明玉珍", {"天統": "大夏"}, {"大夏": "明夏"})
-    move_successive_emperors_to_dynasty(["明昇"], "大夏", "", True)
-    move_emperor_to_dynasty("陳鑑胡", "太平")
-    move_emperor_to_dynasty("朱徽煠", "明", "明（朱徽煠）")
-    move_emperor_to_dynasty("也先", "元", "元（瓦剌）")
-    move_emperor_to_dynasty("王斌", "極樂")
-    move_emperor_to_dynasty("劉通", "漢", "漢（劉通）")
-    move_emperor_to_dynasty("朱宸濠", "明", "明（朱宸濠）")
-    move_emperor_to_dynasty("張璉", "飛龍")
-    move_emperor_to_dynasty("蔡伯貫", "大唐", "唐（蔡伯貫）")
-    move_emperor_to_dynasty("奢崇明", "大梁", "梁（奢崇明）")
-    # 大順 （1643年—1646年）
-    # 《甲申纪事》“贼云以水德王，衣服尚蓝。故军中俱穿蓝，官帽亦用蓝。”
-    move_emperor_to_dynasty("李自成", "大順", None, "水")
-    move_emperor_to_dynasty("張獻忠", "大西")
-    move_emperor_to_dynasty("劉公顯", "後漢", "後漢（劉公顯）")
-    move_emperor_to_dynasty("朱亨嘉", "南明", "南明（朱亨嘉）")
-    move_emperor_to_dynasty("朱以海", "南明", "南明（朱以海）")
-    move_emperor_to_dynasty("朱聿𨮁", "南明", "南明（朱聿𨮁）")
-    move_emperor_to_dynasty("朱常清", "南明", "南明（朱常清）")
-    move_emperor_to_dynasty("宮文彩", "大順", "大順（宮文彩）")
-    move_successive_emperors_to_dynasty(["吳三桂", "吳世璠"], "吳周")
-    move_emperor_to_dynasty("朱一貴", "大明", "明（朱一貴）")
-    move_emperor_to_dynasty("李文成", "大明", "明（李文成）")
-    move_emperor_to_dynasty("朱毛俚", "後明", "明（朱毛俚）")
-    move_emperor_to_dynasty("洪秀全", "太平天國")
-    move_emperor_based_on_dynasty_dicts(
-        "陳開", {"洪德": "大成"}, {"大成": "大成（陳開）"}
-    )
-    move_emperor_to_dynasty("唐景崧、劉永福", "臺灣民主國")
-    move_emperor_to_dynasty("八世哲布尊丹巴呼圖克圖", "大蒙古國", "博克多汗國")
-    move_emperor_to_dynasty("袁世凱", "中華帝國")
-    move_emperor_to_dynasty("察都·若巴", "大清", "清（察都·若巴）")
-    move_emperor_to_dynasty("馬士偉", "新明國")
     if emperor["name"] == "溥儀" and row_data["name"] == "宣統":
         # 張勳復辟: 溥儀 was restored as the emperor of 清 from 1917-07-01 to 1917-07-12
         qing = next(d for d in dynasties if d["name"] == "清")
@@ -489,7 +361,15 @@ def handle_other_dynasties(
         emperor_id += 1
         is_matched = True
     else:
-        move_emperor_to_dynasty("溥儀", "滿洲國")
+        assignment = find_other_dynasty(emperor["name"], row_data["name"])
+        if assignment:
+            move_emperor_to_dynasty(
+                emperor["name"],
+                assignment["dynasty"],
+                assignment["display_name"],
+                assignment["element"],
+                assignment["joins_existing"] == "yes",
+            )
 
     # This line MUST BE before the invokes of add_emperor_from_remark()
     data_copy.append(row_data)
@@ -938,6 +818,10 @@ def main():
         era_data, emperor_data = process_era_file(filepath, attributes, dynasties)
         eras.extend(era_data)
         emperors.extend(emperor_data)
+
+    unused = OTHER_DYNASTIES.keys() - used_other_dynasties
+    if unused:
+        raise ValueError(f"No era matches these rows of other_dynasties.csv: {unused}")
 
     # Special cases
     # Process eras with unknown emperors

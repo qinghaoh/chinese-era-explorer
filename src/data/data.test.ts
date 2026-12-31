@@ -26,6 +26,13 @@ describe('generated data', () => {
     ).toEqual([]);
   });
 
+  it('has an emperor and an era for every dynasty', () => {
+    const emperorIds = new Set(eras.map((era) => era.emperor_id));
+    expect(
+      dynasties.filter((dynasty) => !dynasty.emperors.some(([id]) => emperorIds.has(id)))
+    ).toEqual([]);
+  });
+
   it('uses readable emperor ids that do not depend on the order', () => {
     expect(
       emperors.filter(({ id, dynasty_name, name }) => {
