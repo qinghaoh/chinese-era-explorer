@@ -48,3 +48,7 @@ python scripts/optimize_assets.py
 
 - 年號數據改編自中文維基百科的[中国年号列表](https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E5%B9%B4%E5%8F%B7%E5%88%97%E8%A1%A8)，並作了更正和結構調整。維基百科的文字及由其改編的數據以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) 授權條款提供。
 - 各朝代的德運參考了中文維基百科的[五德終始說](https://zh.wikipedia.org/wiki/%E4%BA%94%E5%BE%B7%E7%B5%82%E5%A7%8B%E8%AA%AA)、羅新《王化與山險》（2019）和劉浦江《正統與華夷：中國傳統政治文化研究》（2017）。
+
+## 版權
+
+© 2024–2026 qinghaoh。保留所有權利。此聲明僅適用於代碼；數據、字體和圖片適用各自的授權條款。

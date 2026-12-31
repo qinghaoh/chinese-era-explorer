@@ -48,3 +48,7 @@ To add an avatar, first save it as a PNG in `src/assets/avatars`, named after th
 
 - The era names are adapted from [中国年号列表](https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E5%B9%B4%E5%8F%B7%E5%88%97%E8%A1%A8) on Chinese Wikipedia, with corrections and changes to the structure. The Wikipedia text and the data adapted from it are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The elements (德運) of the dynasties are based on [五德終始說](https://zh.wikipedia.org/wiki/%E4%BA%94%E5%BE%B7%E7%B5%82%E5%A7%8B%E8%AA%AA) on Chinese Wikipedia, 羅新《王化與山險》 (2019) and 劉浦江《正統與華夷：中國傳統政治文化研究》 (2017).
+
+## Copyright
+
+© 2024–2026 qinghaoh. All rights reserved. This applies to the code only; the data, font and images have their own terms.
