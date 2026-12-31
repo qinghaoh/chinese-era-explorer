@@ -1,4 +1,5 @@
-import { Converter } from 'opencc-js';
+// Only includes the Traditional to Simplified dictionaries, which are much smaller
+import { Converter } from 'opencc-js/t2cn';
 import { ChineseEra, Emperor } from '../types';
 import { extractYearFromChineseDateString } from './dateUtils';
 
