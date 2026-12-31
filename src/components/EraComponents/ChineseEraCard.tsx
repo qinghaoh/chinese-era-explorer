@@ -3,7 +3,7 @@ import { Card, Text, Title, Group, Box, Avatar } from '@mantine/core';
 import { ChineseEra, ElementType, Emperor } from '../../types';
 import styles from './ChineseEraCard.module.css';
 import { elementColors, textColorForBackground } from '@/utils/colorUtils';
-import { formatCommonYear, formatEraYear, toYearOfEra } from '@/utils/yearUtils';
+import { formatCommonYear, formatYearOfEra } from '@/utils/yearUtils';
 import oldPaper from '../../assets/images/grunge-stained-old-paper-texture.webp';
 
 interface ChineseEraCardProps {
@@ -14,7 +14,7 @@ interface ChineseEraCardProps {
 }
 
 const ChineseEraCard: React.FC<ChineseEraCardProps> = ({ era, emperor, year }) => {
-  const yearOfEra = year === undefined ? null : toYearOfEra(era, year);
+  const yearOfEra = year === undefined ? null : formatYearOfEra(era, year);
 
   const backgroundColor = era.element ? elementColors[era.element as ElementType] : 'transparent';
   const textColor = era.element ? textColorForBackground[era.element as ElementType] : 'black';
@@ -55,8 +55,7 @@ const ChineseEraCard: React.FC<ChineseEraCardProps> = ({ era, emperor, year }) =
 
         {year !== undefined && yearOfEra !== null && (
           <Text size="lg" fw={700} ta="center">
-            {era.name}
-            {formatEraYear(yearOfEra)} = {formatCommonYear(year)}
+            {yearOfEra} = {formatCommonYear(year)}
           </Text>
         )}
 

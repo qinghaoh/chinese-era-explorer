@@ -16,7 +16,8 @@ export function formatEraYear(year: number): string {
 /** Formats a year of the common era. BC years are negative. */
 export const formatCommonYear = (year: number) => (year < 0 ? `公元前${-year}年` : `公元${year}年`);
 
-function parseNumber(text: string): number | null {
+/** Parses a number up to 99, e.g. 元, 12, 十二 or 廿三. Returns null if it is not a number. */
+export function parseNumber(text: string): number | null {
   if (text === '元') {
     return 1;
   }
@@ -53,8 +54,8 @@ export function parseEraYear(text: string): { name: string; yearOfEra: number } 
 }
 
 // There is no year 0: 1 BC is followed by 1 AD
-const toOrdinal = (year: number) => (year < 0 ? year + 1 : year);
-const fromOrdinal = (ordinal: number) => (ordinal <= 0 ? ordinal - 1 : ordinal);
+export const toOrdinal = (year: number) => (year < 0 ? year + 1 : year);
+export const fromOrdinal = (ordinal: number) => (ordinal <= 0 ? ordinal - 1 : ordinal);
 
 // The longest era, 康熙, had 61 years. Limits the years of eras with an unknown end.
 const MAX_YEARS = 61;
@@ -85,4 +86,13 @@ export function toCommonYear(era: ChineseEra, yearOfEra: number): number | null 
   }
   const year = fromOrdinal(toOrdinal(range[0]) + yearOfEra - (era.first_year ?? 1));
   return year >= range[0] && year <= range[1] ? year : null;
+}
+
+/** Formats a year with the name of the era, e.g. 康熙十二年. Returns null if it was not in use. */
+export function formatYearOfEra(era: ChineseEra, year: number): string | null {
+  const yearOfEra = toYearOfEra(era, year);
+  // The names of some eras are lost. A year after the question marks would be misleading.
+  return yearOfEra === null || /^？+$/.test(era.name)
+    ? null
+    : `${era.name}${formatEraYear(yearOfEra)}`;
 }

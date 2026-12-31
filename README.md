@@ -12,8 +12,9 @@ This tool supports these searches:
 - Convert a year of an era, e.g. `康熙十二年` to 1673
 - Search by year range. For a single year, the results show the year of each era
 - Search by dynasty/emperor
+- Timeline of overlapping dynasties and eras. Drag to move, use Ctrl + scroll wheel to zoom, and click a year to list every era in use
 
-Each search has its own link, which you can bookmark or share.
+Each search and each view of the timeline has its own link, which you can bookmark or share.
 
 The conversion matches whole years. The Chinese year starts in January or February, so the last weeks of a year of an era can belong to the next year of the common era.
 

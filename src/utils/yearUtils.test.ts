@@ -5,6 +5,7 @@ import { extractYearFromChineseDateString } from './dateUtils';
 import {
   formatCommonYear,
   formatEraYear,
+  formatYearOfEra,
   parseEraYear,
   toCommonYear,
   toYearOfEra,
@@ -98,6 +99,18 @@ describe('conversion', () => {
     expect(toCommonYear(era, 61)).toBe(1036);
     expect(toCommonYear(era, 62)).toBeNull();
     expect(toYearOfEra(era, 975)).toBeNull();
+  });
+});
+
+describe('formatYearOfEra', () => {
+  it('formats a year with the name of the era', () => {
+    expect(formatYearOfEra(makeEra('1662年', '1722年'), 1673)).toBe('甲十二年');
+    expect(formatYearOfEra(makeEra('1662年', '1722年'), 1723)).toBeNull();
+  });
+
+  it('does not count the years of an era without a known name', () => {
+    expect(formatYearOfEra({ ...makeEra('907年', '926年'), name: '？？' }, 918)).toBeNull();
+    expect(formatYearOfEra({ ...makeEra('568年', '？'), name: '景□' }, 571)).toBe('景□四年');
   });
 });
 

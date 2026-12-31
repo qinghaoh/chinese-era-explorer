@@ -38,6 +38,13 @@ export interface SearchResult {
   year?: number;
 }
 
+/** The years displayed on the timeline, and the selected year. BC years are negative. */
+export interface TimelineView {
+  startYear: number;
+  endYear: number;
+  year: number;
+}
+
 /** BC years are negative. An empty dynasty or emperor matches everything. */
 export type Search =
   | { type: 'name'; name: string }

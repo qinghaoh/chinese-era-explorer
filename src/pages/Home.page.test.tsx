@@ -140,4 +140,78 @@ describe('HomePage', () => {
       expect(screen.queryByRole('heading', { name: '咸豐' })).not.toBeInTheDocument();
     }, 20000);
   });
+
+  describe('timeline', () => {
+    const findBlock = (name: string | RegExp) => screen.findByRole('button', { name }, WAIT);
+    const getParams = (router: Awaited<ReturnType<typeof renderPage>>) =>
+      Object.fromEntries(new URLSearchParams(router.state.location.search));
+
+    it('opens in its own tab and shows the eras in use', async () => {
+      const router = await renderPage('/?name=咸豐');
+      await findEra('咸豐');
+      await openTab('時間軸');
+      expect(await findBlock(/^東晉 隆安，/)).toBeInTheDocument();
+      expect(screen.getByText('公元400年：11 個年號')).toBeInTheDocument();
+      expect(
+        await screen.findByText('隆安四年 = 公元400年', { selector: 'p' }, WAIT)
+      ).toBeVisible();
+      // The results of the search are not displayed below the timeline
+      expect(screen.queryByRole('heading', { name: '咸豐' })).not.toBeInTheDocument();
+      await waitFor(() => expect(getParams(router)).toEqual({ timeline: '300..440', year: '400' }));
+
+      await act(() => router.navigate(-1));
+      expect(await findEra('咸豐')).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: '按年號搜索' })).toHaveAttribute(
+        'aria-selected',
+        'true'
+      );
+    }, 20000);
+
+    it('selects an era on the chart and in the list', async () => {
+      await renderPage('/?timeline=300..440&year=400');
+      await userEvent.click(await findBlock(/^前秦 建元，/));
+      expect(await findEra('建元')).toBeInTheDocument();
+      expect(screen.getByText('建元元年 = 公元365年', { selector: 'p' })).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: /^興寧三年/ }));
+      expect(await findEra('興寧')).toBeInTheDocument();
+    }, 20000);
+
+    it('jumps to periods and years', async () => {
+      const router = await renderPage('/?timeline=300..440&year=400');
+      await userEvent.click(await findBlock('三國'));
+      expect(await findBlock(/^蜀漢 建興，/)).toBeInTheDocument();
+      await waitFor(() => expect(getParams(router)).toEqual({ timeline: '220..280', year: '230' }));
+
+      const input = screen.getByLabelText('年份');
+      await userEvent.type(input, '2000');
+      await userEvent.click(screen.getByRole('button', { name: '跳至年份' }));
+      expect(screen.getByText('請輸入前140至1945之間的年份')).toBeInTheDocument();
+      await userEvent.clear(input);
+      await userEvent.type(input, '前139');
+      await userEvent.click(screen.getByRole('button', { name: '跳至年份' }));
+      expect(await findEra('建元')).toBeInTheDocument();
+      expect(screen.getByText('公元前139年：1 個年號')).toBeInTheDocument();
+    }, 20000);
+
+    it('shows the short-lived regimes on request', async () => {
+      await renderPage('/?timeline=600..640&year=618');
+      await findBlock(/^唐 武德，/);
+      expect(screen.queryByRole('group', { name: '起事與割據政權' })).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole('checkbox', { name: /顯示起事與割據政權/ }));
+      expect(await findBlock(/^永平 魏（李密），/)).toBeInTheDocument();
+    }, 20000);
+
+    it('returns to the same years after a search form', async () => {
+      const router = await renderPage('/?timeline=600..640&year=618');
+      await findBlock(/^唐 武德，/);
+      await userEvent.click(screen.getByRole('button', { name: '較晚' }));
+      await waitFor(() => expect(getParams(router).timeline).toBe('616..656'));
+      await openTab('按朝代/君主搜索');
+      expect(router.state.location.search).toBe('');
+      expect(screen.getByRole('textbox', { name: '朝代' })).toBeVisible();
+      await openTab('時間軸');
+      expect(await findBlock(/^唐 貞觀，/)).toBeInTheDocument();
+      expect(getParams(router)).toEqual({ timeline: '616..656', year: '618' });
+    }, 20000);
+  });
 });

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Search } from '../types';
-import { parseSearch, toSearchParams } from './searchParams';
+import { parseSearch, parseTimeline, toSearchParams, toTimelineParams } from './searchParams';
 
 const parse = (query: string) => parseSearch(new URLSearchParams(query));
 
@@ -22,4 +22,30 @@ describe('search params', () => {
       expect(parse(query)).toBeNull();
     }
   );
+});
+
+describe('timeline params', () => {
+  const parseView = (query: string) => parseTimeline(new URLSearchParams(query));
+
+  it('converts from and to a view', () => {
+    const view = { startYear: -140, endYear: 220, year: -104 };
+    const params = toTimelineParams(view);
+    expect(params).toEqual({ timeline: '-140..220', year: '-104' });
+    expect(parseTimeline(new URLSearchParams(params))).toEqual(view);
+  });
+
+  it.each([
+    ['timeline=', {}],
+    ['timeline=&year=618', { year: 618 }],
+    ['timeline=300..440', { startYear: 300, endYear: 440 }],
+    ['timeline=440..300&year=0', {}],
+    ['timeline=0..300&year=abc', {}],
+    ['timeline=abc', {}],
+  ])('ignores missing and invalid years in "%s"', (query, view) => {
+    expect(parseView(query)).toEqual(view);
+  });
+
+  it('returns null without a timeline', () => {
+    expect(parseView('name=永樂')).toBeNull();
+  });
 });
