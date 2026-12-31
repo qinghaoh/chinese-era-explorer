@@ -16,7 +16,7 @@ const ChineseEraCard: React.FC<ChineseEraCardProps> = ({ era, emperor }) => {
 
   const [avatarSrc, setAvatarSrc] = useState(null);
   useEffect(() => {
-    import(`../../assets/avatars/${emperor.id}.png`)
+    import(`../../assets/avatars/${emperor.id}.webp`)
       .then((module) => setAvatarSrc(module.default))
       .catch(() => setAvatarSrc(null));
   }, [emperor.id]);

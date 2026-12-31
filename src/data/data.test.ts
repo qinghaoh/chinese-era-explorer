@@ -3,6 +3,7 @@ import dynasties from './dynasties.json';
 import emperors from './emperors.json';
 import eras from './eras.json';
 import { extractYearFromChineseDateString } from '../utils/dateUtils';
+import fontChars from '../../scripts/fonts/Chinese_characters.txt?raw';
 
 describe('generated data', () => {
   it.each([
@@ -23,6 +24,14 @@ describe('generated data', () => {
     expect(
       emperors.filter((emperor) => dynastyNames.get(emperor.dynasty_id) !== emperor.dynasty_name)
     ).toEqual([]);
+  });
+
+  it('has every dynasty name character in the font', () => {
+    // If this fails, run scripts/optimize_assets.py
+    const missing = emperors
+      .flatMap((emperor) => [...emperor.dynasty_name])
+      .filter((char) => !fontChars.includes(char));
+    expect(missing).toEqual([]);
   });
 
   it('has well-formed years', () => {
