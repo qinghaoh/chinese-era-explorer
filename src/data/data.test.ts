@@ -10,7 +10,7 @@ describe('generated data', () => {
     ['eras', eras],
     ['emperors', emperors],
     ['dynasties', dynasties],
-  ])('has unique ids in %s', (_, items: { id: number }[]) => {
+  ])('has unique ids in %s', (_, items: { id: number | string }[]) => {
     expect(new Set(items.map((item) => item.id)).size).toBe(items.length);
   });
 
@@ -24,6 +24,24 @@ describe('generated data', () => {
     expect(
       emperors.filter((emperor) => dynastyNames.get(emperor.dynasty_id) !== emperor.dynasty_name)
     ).toEqual([]);
+  });
+
+  it('uses readable emperor ids that do not depend on the order', () => {
+    expect(
+      emperors.filter(({ id, dynasty_name, name }) => {
+        const key = `${dynasty_name}-${name}`;
+        return id !== key && !(id.startsWith(`${key}-`) && /^\d+$/.test(id.slice(key.length + 1)));
+      })
+    ).toEqual([]);
+  });
+
+  it('has an emperor for every avatar', () => {
+    const ids = new Set(emperors.map((emperor) => emperor.id));
+    const avatars = Object.keys(import.meta.glob('../assets/avatars/*.webp')).map((path) =>
+      path.replace(/^.*\/|\.webp$/g, '')
+    );
+    expect(avatars.length).toBeGreaterThan(0);
+    expect(avatars.filter((id) => !ids.has(id))).toEqual([]);
   });
 
   it('has every dynasty name character in the font', () => {

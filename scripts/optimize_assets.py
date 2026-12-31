@@ -8,6 +8,7 @@ Run this script after adding an avatar or changing the dynasty names:
 
 - Avatars: every PNG in src/assets/avatars is converted to a small WebP with the
   same name. The site only uses the WebP, so the PNG can be deleted afterwards.
+  Name the file after the emperor's id in src/data/emperors.json, e.g. 明-朱元璋.png.
 - Font: scripts/fonts/Chinese_characters.ttf is reduced to the characters used in
   the dynasty names, which is the only text displayed in this font.
 - Card background: the texture in scripts/images is converted to a smaller WebP.
