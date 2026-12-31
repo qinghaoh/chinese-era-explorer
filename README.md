@@ -8,9 +8,11 @@
 
 This tool supports three search methods:
 
-- Search by era name
+- Search by era name, or part of it
 - Search by year range
 - Search by dynasty/emperor
+
+Each search has its own link, which you can bookmark or share.
 
 Welcome to explore and learn about the Chinese historical era names!
 

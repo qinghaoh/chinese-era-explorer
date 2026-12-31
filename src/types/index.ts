@@ -13,7 +13,7 @@ export interface ChineseEra {
 export interface Emperor {
   /** Dynasty and name, e.g. 明-朱元璋. Also the name of the avatar file. */
   id: string;
-  dynasty_id: number;
+  dynasty_id: string;
   dynasty_name: string;
   title?: string;
   name: string;
@@ -22,9 +22,16 @@ export interface Emperor {
 }
 
 export interface Dynasty {
-  id: number;
+  /** The displayed name, e.g. 明 or 漢（赤眉軍） */
+  id: string;
   name: string;
   emperors: [string, string][];
   group: string;
   display_name?: string;
 }
+
+/** BC years are negative. An empty dynasty or emperor matches everything. */
+export type Search =
+  | { type: 'name'; name: string }
+  | { type: 'years'; startYear: number; endYear: number }
+  | { type: 'emperor'; dynasty: string; emperor: string };

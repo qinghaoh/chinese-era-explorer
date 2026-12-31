@@ -1,7 +1,9 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Container, Grid, Group, Text, Title } from '@mantine/core';
-import { ChineseEra, Emperor } from '../types';
-import { findErasByEmperor, findErasByName, findErasByYears } from '../utils/searchUtils';
+import { ChineseEra, Emperor, Search } from '../types';
+import { parseSearch, toSearchParams } from '../utils/searchParams';
+import { findEras } from '../utils/searchUtils';
 
 const SearchTabs = lazy(() => import('../components/SearchForm/SearchTabs'));
 const ChineseEraCard = lazy(() => import('../components/EraComponents/ChineseEraCard'));
@@ -31,8 +33,6 @@ export function HomePage() {
       });
   }, []);
 
-  // null until the first search
-  const [eraResults, setEraResults] = useState<ChineseEra[] | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
 
@@ -45,20 +45,26 @@ export function HomePage() {
     [emperorsData]
   );
 
-  // Handlers
-  const showResults = (foundEras: ChineseEra[]) => {
-    setEraResults(foundEras);
+  // The search is stored in the address of the page, so that it can be shared and the
+  // back button returns to the previous search.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = useMemo(() => parseSearch(searchParams), [searchParams]);
+
+  // null without a search
+  const eraResults = useMemo(
+    () => (search && isDataLoaded ? findEras(search, erasData, emperorsData) : null),
+    [search, isDataLoaded, erasData, emperorsData]
+  );
+
+  useEffect(() => {
     setCurrentPage(1);
+  }, [search]);
+
+  const handleSearch = (newSearch: Search) => {
+    const newParams = new URLSearchParams(toSearchParams(newSearch));
+    // Repeating a search should not add another step to the browser history
+    setSearchParams(newParams, { replace: newParams.toString() === searchParams.toString() });
   };
-
-  const handleChineseEraNameSearch = (eraInput: string) =>
-    showResults(findErasByName(erasData, eraInput));
-
-  const handleDatesSearch = (startYear: number, endYear: number) =>
-    showResults(findErasByYears(erasData, startYear, endYear));
-
-  const handleEmperorsSearch = (dynastyInput: string, emperorInput: string) =>
-    showResults(findErasByEmperor(erasData, emperorsData, dynastyInput, emperorInput));
 
   const handleItemsPerPageChange = (value: number) => {
     setItemsPerPage(value);
@@ -88,11 +94,7 @@ export function HomePage() {
 
         <Suspense fallback={<div>搜索界面加載中...</div>}>
           {isDataLoaded ? (
-            <SearchTabs
-              onSearchChineseEraName={handleChineseEraNameSearch}
-              onSearchDates={handleDatesSearch}
-              onSearchEmperors={handleEmperorsSearch}
-            />
+            <SearchTabs search={search} onSearch={handleSearch} />
           ) : (
             <div>搜索界面加載中...</div>
           )}

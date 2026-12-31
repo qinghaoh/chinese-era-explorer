@@ -60,6 +60,12 @@ describe('generated data', () => {
     expect(missing).toEqual([]);
   });
 
+  it('uses the displayed names as dynasty ids', () => {
+    expect(
+      dynasties.filter((dynasty) => dynasty.id !== (dynasty.display_name ?? dynasty.name))
+    ).toEqual([]);
+  });
+
   it('has well-formed years', () => {
     // Every number must be followed by '年' or '月', e.g. not '1854八月'
     expect(eras.filter((era) => /\d(?![\d年月])/.test(`${era.start} ${era.end}`))).toEqual([]);

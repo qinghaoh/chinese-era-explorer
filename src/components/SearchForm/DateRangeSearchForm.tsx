@@ -1,9 +1,12 @@
+import { useEffect } from 'react';
 import { useForm } from '@mantine/form';
 import { Box, Group, Stack } from '@mantine/core';
 import YearInput from '../EraComponents/YearInput';
 import SearchButton from './SearchButton';
+import { Search } from '@/types';
 
 interface DateRangeSearchFormProps {
+  search: Search | null;
   onSubmit: (startYear: number, endYear: number) => void;
 }
 
@@ -15,7 +18,7 @@ const computeYear = (year: number, era: string) =>
 const validateYear = (year: number | string) =>
   typeof year === 'number' && year !== 0 ? null : '請輸入年份';
 
-const DateRangeSearchForm: React.FC<DateRangeSearchFormProps> = ({ onSubmit }) => {
+const DateRangeSearchForm: React.FC<DateRangeSearchFormProps> = ({ search, onSubmit }) => {
   const form = useForm({
     initialValues: {
       startYear: 1,
@@ -37,6 +40,17 @@ const DateRangeSearchForm: React.FC<DateRangeSearchFormProps> = ({ onSubmit }) =
       },
     },
   });
+
+  useEffect(() => {
+    if (search?.type === 'years') {
+      form.setValues({
+        startYear: Math.abs(search.startYear),
+        startEra: search.startYear < 0 ? '公元前' : '公元',
+        endYear: Math.abs(search.endYear),
+        endEra: search.endYear < 0 ? '公元前' : '公元',
+      });
+    }
+  }, [search]);
 
   const handleSubmit = (values: typeof form.values) => {
     onSubmit(

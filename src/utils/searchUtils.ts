@@ -1,17 +1,34 @@
 // Only includes the Traditional to Simplified dictionaries, which are much smaller
 import { Converter } from 'opencc-js/t2cn';
-import { ChineseEra, Emperor } from '../types';
+import { ChineseEra, Emperor, Search } from '../types';
 import { extractYearFromChineseDateString } from './dateUtils';
 
 const toSimplified = Converter({ from: 't', to: 'cn' });
 
 // Compare names in Simplified Chinese. Converting to Traditional is ambiguous
 // (e.g. '咸' can become '鹹'), so it may not produce the variant used in the data.
-const normalizeName = (name: string) => toSimplified(name.trim());
+// Each character is converted separately, because the result can depend on the rest of
+// the name (e.g. '乾' in '乾隆'), which would prevent partial matches.
+const normalizeName = (name: string) => [...name.trim()].map(toSimplified).join('');
 
+/** Finds eras whose name contains the given text. Exact matches come first. */
 export function findErasByName(eras: ChineseEra[], name: string): ChineseEra[] {
   const target = normalizeName(name);
-  return target ? eras.filter((era) => normalizeName(era.name) === target) : [];
+  if (!target) {
+    return [];
+  }
+
+  const exactMatches: ChineseEra[] = [];
+  const partialMatches: ChineseEra[] = [];
+  eras.forEach((era) => {
+    const eraName = normalizeName(era.name);
+    if (eraName === target) {
+      exactMatches.push(era);
+    } else if (eraName.includes(target)) {
+      partialMatches.push(era);
+    }
+  });
+  return [...exactMatches, ...partialMatches];
 }
 
 /** Finds eras overlapping the inclusive year range. BC years are negative. */
@@ -52,8 +69,17 @@ export function findErasByEmperor(
       emperor.dynasty_id === selected.dynasty_id);
 
   return emperors
-    .filter((emperor) =>
-      emperorId ? isSelected(emperor) : String(emperor.dynasty_id) === dynastyId
-    )
+    .filter((emperor) => (emperorId ? isSelected(emperor) : emperor.dynasty_id === dynastyId))
     .flatMap((emperor) => eras.filter((era) => era.emperor_id === emperor.id));
+}
+
+export function findEras(search: Search, eras: ChineseEra[], emperors: Emperor[]): ChineseEra[] {
+  switch (search.type) {
+    case 'name':
+      return findErasByName(eras, search.name);
+    case 'years':
+      return findErasByYears(eras, search.startYear, search.endYear);
+    default:
+      return findErasByEmperor(eras, emperors, search.dynasty, search.emperor);
+  }
 }

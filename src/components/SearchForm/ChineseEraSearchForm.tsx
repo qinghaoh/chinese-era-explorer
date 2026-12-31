@@ -1,13 +1,15 @@
 import { Group, TextInput, Box } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import React from 'react';
+import React, { useEffect } from 'react';
 import SearchButton from './SearchButton';
+import { Search } from '@/types';
 
 interface ChineseEraSearchFormProps {
+  search: Search | null;
   onSubmit: (chineseEraName: string) => void; // Simplified onSubmit to only pass the value
 }
 
-const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ onSubmit }) => {
+const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ search, onSubmit }) => {
   const form = useForm({
     initialValues: {
       chinesesEraName: '',
@@ -23,6 +25,12 @@ const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ onSubmit })
     },
   });
 
+  useEffect(() => {
+    if (search?.type === 'name') {
+      form.setValues({ chinesesEraName: search.name });
+    }
+  }, [search]);
+
   const handleSubmit = (values: typeof form.values) => {
     onSubmit(values.chinesesEraName);
   };
@@ -33,7 +41,7 @@ const ChineseEraSearchForm: React.FC<ChineseEraSearchFormProps> = ({ onSubmit })
         <TextInput
           size="md"
           label="年號"
-          placeholder="請輸入年號..."
+          placeholder="例如：永樂、永"
           {...form.getInputProps('chinesesEraName')}
         />
         <Group justify="flex-end" my="md">
